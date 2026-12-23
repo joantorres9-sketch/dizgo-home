@@ -439,6 +439,19 @@ footer{background:var(--s1);border-top:1px solid var(--b1);padding:52px 0 28px}
   .btypes{grid-template-columns:1fr}
   .bkok .acts .btn{width:100%}
 }
+
+/* ── Refresco visual 2026-12 ── */
+.logo-t span{color:var(--gold)}
+.dico{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;background:color-mix(in srgb,currentColor 12%,transparent);border:1px solid color-mix(in srgb,currentColor 28%,transparent)}
+.iggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+.igc{position:relative;display:block;border-radius:18px;overflow:hidden;border:1px solid var(--b2);background:var(--s1);transition:transform .25s,border-color .25s,box-shadow .25s}
+.igc img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.igc:hover{transform:translateY(-4px);border-color:rgba(232,160,32,.5);box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.igc-cap{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px}
+.igc-cap strong{font-family:'Manrope',sans-serif;font-size:14px;color:var(--t1)}
+.igc-cap span{font-size:12px;color:var(--t2)}
+@media(max-width:980px){.iggrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.iggrid{grid-template-columns:1fr 1fr;gap:12px}.igc-cap{padding:10px 12px}}
 </style>
 </head>
 <body>
@@ -454,7 +467,7 @@ footer{background:var(--s1);border-top:1px solid var(--b1);padding:52px 0 28px}
 <nav id="nav">
   <div class="wrap">
     <div class="ni">
-      <a href="#" class="logo"><div class="logo-i">DZ</div>DI<span>Z</span>GO</a>
+      <a href="#" class="logo"><div class="logo-i">DZ</div><span class="logo-t">DI<span>Z</span>GO</span></a>
       <div class="nl">
         <a href="#app">La App</a>
         <a href="#academia">Academia</a>
@@ -509,9 +522,9 @@ footer{background:var(--s1);border-top:1px solid var(--b1);padding:52px 0 28px}
         </h1>
         <p class="hero-sub fu d2">DIZGO es la plataforma de gestión financiera para tiendas de <strong>e-commerce y dropshipping</strong> en LATAM. Planea, ejecuta, verifica y mejora con datos reales. Metodología PHVA.</p>
         <div class="hero-acts fu d3">
-          <a href="https://app.dizgo.app" class="btn bapp">🚀 Entrar a la App</a>
-          <a href="https://app.dizgo.app" class="btn bac">🎓 Entrar a la Academia</a>
-          <a href="#diagnostico" class="btn bgr">📊 Diagnóstico Gratis</a>
+          <a href="#diagnostico" class="btn bg">Diagnóstico gratis →</a>
+          <a href="https://app.dizgo.app" class="btn bo">Entrar a la App</a>
+          <a href="#consultoria" class="btn bo">Agendar asesoría</a>
         </div>
         <div class="hero-stats fu d4">
           <div><div class="hs-num">13+</div><div class="hs-lbl">Años de experiencia</div></div>
@@ -569,6 +582,38 @@ footer{background:var(--s1);border-top:1px solid var(--b1);padding:52px 0 28px}
   </div>
 </div>
 
+<!-- ═══ CONTENIDO / INSTAGRAM ═══ -->
+<section class="sec" id="contenido">
+  <div class="wrap">
+    <div class="sl fu"><span class="tag tg">Contenido gratuito</span></div>
+    <h2 class="h2 fu d1">Lo que tu tienda no ve,<br><span class="ac">lo explicamos en 7 diapositivas</span></h2>
+    <p class="lead fu d2" style="margin-top:12px">Cada semana publicamos casos, costos ocultos e indicadores de e-commerce real en LATAM. Guárdalos y aplícalos a tu tienda.</p>
+    <div class="iggrid">
+      <a class="igc fu d1" href="https://www.instagram.com/joan.torres.m/" target="_blank" rel="noopener">
+        <img src="/assets/ig/costos-ocultos/01.png" alt="Carrusel DIZGO: Tu e-commerce vende… pero ¿gana?" loading="lazy" width="1080" height="1350">
+        <div class="igc-cap"><strong>Tu e-commerce vende… pero ¿gana?</strong><span>5 costos ocultos del contraentrega</span></div>
+      </a>
+      <a class="igc fu d2" href="https://www.instagram.com/joan.torres.m/" target="_blank" rel="noopener">
+        <img src="/assets/ig/whatsapp/01.png" alt="Carrusel DIZGO: La decisión más rentable no fue publicidad" loading="lazy" width="1080" height="1350">
+        <div class="igc-cap"><strong>La decisión más rentable no fue publicidad</strong><span>Confirmación automática por WhatsApp</span></div>
+      </a>
+      <a class="igc fu d3" href="https://www.instagram.com/joan.torres.m/" target="_blank" rel="noopener">
+        <img src="/assets/ig/costos-ocultos/06.png" alt="Carrusel DIZGO: Zonas “rentables” que dan pérdida" loading="lazy" width="1080" height="1350">
+        <div class="igc-cap"><strong>Zonas “rentables” que dan pérdida</strong><span>Efectividad de entrega por ciudad</span></div>
+      </a>
+      <a class="igc fu d4" href="https://www.instagram.com/joan.torres.m/" target="_blank" rel="noopener">
+        <img src="/assets/ig/whatsapp/06.png" alt="Carrusel DIZGO: El número que debes medir" loading="lazy" width="1080" height="1350">
+        <div class="igc-cap"><strong>El número que debes medir</strong><span>% de pedidos confirmados antes de 2 h</span></div>
+      </a>
+    </div>
+    <div style="text-align:center;margin-top:36px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a href="https://www.instagram.com/joan.torres.m/" target="_blank" rel="noopener" class="btn bg">Seguir en Instagram</a>
+      <a href="https://www.tiktok.com/@joan.torres.m" target="_blank" rel="noopener" class="btn bo">TikTok</a>
+      <a href="https://www.linkedin.com/in/joantorres9/" target="_blank" rel="noopener" class="btn bo">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
 <!-- ═══ DIFERENCIALES ═══ -->
 <section class="sec" id="diferenciadores">
   <div class="wrap">
@@ -576,12 +621,12 @@ footer{background:var(--s1);border-top:1px solid var(--b1);padding:52px 0 28px}
     <h2 class="h2 fu d1">No es solo una app.<br>Es tu sistema de decisión.</h2>
     <p class="lead fu d2" style="margin-top:12px">La mayoría de tiendas venden bien pero ganan poco. DIZGO revela exactamente por qué y cómo corregirlo.</p>
     <div class="dgrid">
-      <div class="dc dg fu d1"><div style="font-size:28px;margin-bottom:10px">💰</div><div class="dnum">Di+zgo</div><h3 style="font-size:16px;margin-bottom:8px">Hallazgo de Dinero</h3><p style="font-size:13px;color:var(--t2);line-height:1.65">DIZGO = <strong>Di</strong> (Dinero) + <strong>zgo</strong> (Hallazgo). Cada módulo está diseñado para revelar el dinero que se escapa sin que lo notes.</p></div>
-      <div class="dc db fu d2"><div style="font-size:28px;margin-bottom:10px">🔄</div><div class="dnum" style="color:var(--blue2)">PHVA</div><h3 style="font-size:16px;margin-bottom:8px">Mejora Continua</h3><p style="font-size:13px;color:var(--t2);line-height:1.65">El único sistema de e-commerce construido sobre el ciclo PHVA. Planea, ejecuta, verifica y actúa — con datos, no intuición.</p></div>
-      <div class="dc dgr fu d3"><div style="font-size:28px;margin-bottom:10px">📊</div><div class="dnum" style="color:var(--grn2)">360°</div><h3 style="font-size:16px;margin-bottom:8px">Visión Integral</h3><p style="font-size:13px;color:var(--t2);line-height:1.65">Costos fijos, pauta, logística, wallet, nómina, punto de equilibrio y PyG — todo conectado en una sola plataforma.</p></div>
-      <div class="dc dr fu d1"><div style="font-size:28px;margin-bottom:10px">🚨</div><div class="dnum" style="color:var(--red2)">Alertas</div><h3 style="font-size:16px;margin-bottom:8px">Inteligencia en Tiempo Real</h3><p style="font-size:13px;color:var(--t2);line-height:1.65">DIZGO te avisa antes de que el problema crezca. CPA elevado, devoluciones altas, costos que superan proyección.</p></div>
-      <div class="dc dg fu d2"><div style="font-size:28px;margin-bottom:10px">🌎</div><div class="dnum" style="color:var(--pur)">LATAM</div><h3 style="font-size:16px;margin-bottom:8px">Construido para LATAM</h3><p style="font-size:13px;color:var(--t2);line-height:1.65">No es herramienta traducida. Construida entendiendo Dropi, Coordinadora, Servientrega, Meta Ads en pesos colombianos.</p></div>
-      <div class="dc db fu d3"><div style="font-size:28px;margin-bottom:10px">🧠</div><div class="dnum" style="color:var(--blue2)">IA</div><h3 style="font-size:16px;margin-bottom:8px">Inteligencia Aplicada</h3><p style="font-size:13px;color:var(--t2);line-height:1.65">Diagnósticos automáticos, proyecciones de escenarios y recomendaciones accionables. La IA trabaja para tu tienda.</p></div>
+      <div class="dc dg fu d1"><div class="dico" style="color:var(--gold)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M9 9.5h3a1 1 0 0 1 0 2h-2a1 1 0 0 0 0 2h3"/></svg></div><div class="dnum">Di+zgo</div><h3 style="font-size:16px;margin-bottom:8px">Hallazgo de Dinero</h3><p style="font-size:13px;color:var(--t2);line-height:1.65">DIZGO = <strong>Di</strong> (Dinero) + <strong>zgo</strong> (Hallazgo). Cada módulo está diseñado para revelar el dinero que se escapa sin que lo notes.</p></div>
+      <div class="dc db fu d2"><div class="dico" style="color:var(--blue2)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg></div><div class="dnum" style="color:var(--blue2)">PHVA</div><h3 style="font-size:16px;margin-bottom:8px">Mejora Continua</h3><p style="font-size:13px;color:var(--t2);line-height:1.65">El único sistema de e-commerce construido sobre el ciclo PHVA. Planea, ejecuta, verifica y actúa — con datos, no intuición.</p></div>
+      <div class="dc dgr fu d3"><div class="dico" style="color:var(--grn2)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M8 16v-5M13 16V8M18 16v-3"/></svg></div><div class="dnum" style="color:var(--grn2)">360°</div><h3 style="font-size:16px;margin-bottom:8px">Visión Integral</h3><p style="font-size:13px;color:var(--t2);line-height:1.65">Costos fijos, pauta, logística, wallet, nómina, punto de equilibrio y PyG — todo conectado en una sola plataforma.</p></div>
+      <div class="dc dr fu d1"><div class="dico" style="color:var(--red2)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></div><div class="dnum" style="color:var(--red2)">Alertas</div><h3 style="font-size:16px;margin-bottom:8px">Inteligencia en Tiempo Real</h3><p style="font-size:13px;color:var(--t2);line-height:1.65">DIZGO te avisa antes de que el problema crezca. CPA elevado, devoluciones altas, costos que superan proyección.</p></div>
+      <div class="dc dg fu d2"><div class="dico" style="color:var(--pur)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><div class="dnum" style="color:var(--pur)">LATAM</div><h3 style="font-size:16px;margin-bottom:8px">Construido para LATAM</h3><p style="font-size:13px;color:var(--t2);line-height:1.65">No es herramienta traducida. Construida entendiendo Dropi, Coordinadora, Servientrega, Meta Ads en pesos colombianos.</p></div>
+      <div class="dc db fu d3"><div class="dico" style="color:var(--blue2)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg></div><div class="dnum" style="color:var(--blue2)">IA</div><h3 style="font-size:16px;margin-bottom:8px">Inteligencia Aplicada</h3><p style="font-size:13px;color:var(--t2);line-height:1.65">Diagnósticos automáticos, proyecciones de escenarios y recomendaciones accionables. La IA trabaja para tu tienda.</p></div>
     </div>
   </div>
 </section>
