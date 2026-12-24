@@ -23,7 +23,7 @@ ssh root@IP_DEL_VPS
 **2. Descarga el kit y ejecútalo** (todavía en HTTP; el sitio real sigue en Vercel):
 
 ```bash
-git clone -q -b claude/zen-lovelace-dcya4m https://github.com/joantorres9-sketch/dizgo-home.git /tmp/dizgo-kit && sudo bash /tmp/dizgo-kit/deploy/vps/instalar.sh
+git clone -q https://github.com/joantorres9-sketch/dizgo-home.git /tmp/dizgo-kit && sudo bash /tmp/dizgo-kit/deploy/vps/instalar.sh
 ```
 
 Debe terminar con `HTTP 200` en las dos pruebas.
