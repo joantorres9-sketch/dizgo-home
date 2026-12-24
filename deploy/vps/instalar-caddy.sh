@@ -19,8 +19,24 @@ command -v docker >/dev/null || { echo "No encuentro Docker."; exit 1; }
 echo "==> 1/6 Buscando el Caddy que atiende el puerto 443"
 CADDY="$(docker ps --format '{{.Names}} {{.Image}} {{.Ports}}' | awk '/caddy/ && /:443->/ {print $1; exit}')"
 [ -n "$CADDY" ] || { echo "!! No encontré un contenedor Caddy publicando el 443."; exit 2; }
-CFG="$(docker inspect -f '{{range .Mounts}}{{if eq .Destination "/etc/caddy/Caddyfile"}}{{.Source}}{{end}}{{end}}' "$CADDY")"
-[ -n "$CFG" ] && [ -f "$CFG" ] || { echo "!! $CADDY no tiene un Caddyfile montado como archivo."; exit 2; }
+# Ruta del Caddyfile DENTRO del contenedor (por defecto /etc/caddy/Caddyfile, o la que diga --config)
+CMD="$(docker inspect -f '{{join .Config.Cmd " "}} {{join .Config.Entrypoint " "}}' "$CADDY")"
+CFG_IN="$(echo "$CMD" | grep -oE -- '--config[ =][^ ]+' | head -1 | sed -E 's/--config[ =]//')"
+CFG_IN="${CFG_IN:-/etc/caddy/Caddyfile}"
+# Buscar qué carpeta/archivo del host está montado ahí (archivo directo o carpeta que lo contiene)
+CFG=""
+while IFS='|' read -r SRC DST; do
+  [ -z "$DST" ] && continue
+  if [ "$DST" = "$CFG_IN" ]; then CFG="$SRC"; break; fi
+  case "$CFG_IN" in "$DST"/*) CFG="$SRC${CFG_IN#"$DST"}"; break;; esac
+done < <(docker inspect -f '{{range .Mounts}}{{.Source}}|{{.Destination}}{{"\n"}}{{end}}' "$CADDY")
+if [ -z "$CFG" ] || [ ! -f "$CFG" ]; then
+  echo "!! No encontré en el host el Caddyfile que usa $CADDY (dentro: $CFG_IN)."
+  echo "   Montajes del contenedor:"
+  docker inspect -f '{{range .Mounts}}   {{.Type}}  {{.Source}} -> {{.Destination}}{{"\n"}}{{end}}' "$CADDY"
+  echo "   Comando: $CMD"
+  exit 2
+fi
 RED="$(docker inspect -f '{{range $k,$v := .NetworkSettings.Networks}}{{$k}} {{end}}' "$CADDY" | awk '{print $1}')"
 echo "    Caddy: $CADDY | Caddyfile: $CFG | red: $RED"
 
@@ -83,13 +99,13 @@ CAD
 fi
 
 echo "==> 5/6 Validando y recargando Caddy (sin reiniciar n8n ni el chatbot)"
-if ! docker exec "$CADDY" caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile >/dev/null 2>&1; then
+if ! docker exec "$CADDY" caddy validate --config "$CFG_IN" --adapter caddyfile >/dev/null 2>&1; then
   echo "!! El Caddyfile no validó. Restauro el respaldo y no cambio nada."
   ULT="$(ls -t "$CFG".respaldo-* | head -1)"; cat "$ULT" > "$CFG"
-  docker exec "$CADDY" caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile || true
+  docker exec "$CADDY" caddy validate --config "$CFG_IN" --adapter caddyfile || true
   exit 3
 fi
-docker exec "$CADDY" caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile
+docker exec "$CADDY" caddy reload --config "$CFG_IN" --adapter caddyfile
 echo "    Caddy recargado."
 
 echo "==> 6/6 Actualización automática cada 10 min desde GitHub"
