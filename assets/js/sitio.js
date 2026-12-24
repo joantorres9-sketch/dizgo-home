@@ -70,7 +70,7 @@ function dona(segs, a, b) {
 }
 function barras(filas) {
   const mx = Math.max(...filas.map(f => Math.abs(f.v))) || 1;
-  return filas.map(f => `<div class="fila"><span>${esc(f.n)}</span><span class="p"><i ${mk(`${f.n}: ${f.t}`)} style="width:${(Math.max(0, f.v) / mx * 48).toFixed(1)}%;background:${f.c || C.gan}"></i><b>${esc(f.t)}</b></span></div>`).join('');
+  return filas.map(f => `<div class="fila"><span>${esc(f.n)}</span><span class="p"><i ${mk(`${f.n}: ${f.t}`)} style="width:${(Math.max(0, f.v) / mx * 44).toFixed(1)}%;background:${f.c || C.gan}"></i><b>${esc(f.t)}</b></span></div>`).join('');
 }
 function escala(mn, mx) {
   const s = (mx - mn) || 1, p = 10 ** Math.floor(Math.log10(s / 4)), k = [1, 2, 5, 10].find(q => s / (q * p) <= 5) * p;
