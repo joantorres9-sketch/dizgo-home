@@ -302,6 +302,15 @@ th{color:var(--tinta);font-weight:600}
 .cw-panel{bottom:88px!important}
 .chat-abierto .ayuda-m{display:none!important}
 
+/* Método y fotos de aula */
+.met{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;align-items:center}
+.met img,.aula img{width:100%;border-radius:14px;display:block}
+.met figure,.aula figure{margin:0}
+.met figcaption,.aula figcaption{font-size:14px;color:var(--suave);margin-top:8px}
+.aula{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,3fr);gap:24px;margin-top:56px}
+.aula .pan{grid-column:1/-1}
+.aula figure:not(.pan) img{height:400px;object-fit:cover}
+
 @media(max-width:1060px){
   .nav nav,.nav .b{display:none}.menu-b{display:grid}
   .sim-c{grid-template-columns:minmax(0,340px) minmax(0,1fr)}
@@ -314,6 +323,8 @@ th{color:var(--tinta);font-weight:600}
   .caso .a,.caso .c{grid-column:1/-1;border-right:0}.caso .c{border-top:1px solid var(--linea)}
 }
 @media(max-width:760px){
+  .met{grid-template-columns:minmax(0,1fr);gap:28px}.aula{grid-template-columns:minmax(0,1fr);margin-top:36px}
+  .aula figure:not(.pan) img{height:auto}.aula .pan img{height:190px;object-fit:cover;object-position:50% 50%}
   body{font-size:16.5px}
   .w{padding:0 18px}.sec{padding:64px 0}
   .hero{padding:30px 0 60px}
