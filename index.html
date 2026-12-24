@@ -2,1936 +2,260 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DIZGO — Hallazgo de Dinero para tu Tienda | Joan Torres</title>
-<meta name="description" content="DIZGO es la plataforma de gestión financiera para e-commerce y dropshipping en LATAM. App + Academia + Consultoría con Joan Torres.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2305080F'/%3E%3Crect x='8' y='8' width='48' height='48' rx='11' fill='%23E8A020'/%3E%3Ctext x='32' y='44' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='32' text-anchor='middle' fill='%230A0D14'%3ED%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DIZGO | Rentabilidad, costos y procesos para tiendas en línea y físicas</title>
+<meta name="description" content="Calcule gratis cuánto le queda de cada venta. Simuladores de ganancia, precio y punto de equilibrio, y asesoría con Joan Torres para tiendas en línea y físicas de Latinoamérica.">
+<link rel="canonical" href="https://www.dizgo.app/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:url" content="https://www.dizgo.app/">
+<meta property="og:title" content="Su tienda vende. Descubra cuánto le queda.">
+<meta property="og:description" content="Simuladores gratuitos de ganancia, precio y punto de equilibrio para tiendas en línea y físicas.">
+<meta property="og:image" content="https://www.dizgo.app/assets/img/joan-montana.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E8A020'/%3E%3Ctext x='32' y='46' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='40' text-anchor='middle' fill='%2314232e'%3ED%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<style>
-:root{--bg:#05080F;--s1:#0C1120;--s2:#121929;--s3:#1A2235;--b1:rgba(255,255,255,.06);--b2:rgba(255,255,255,.11);--gold:#E8A020;--gold2:#FFB93E;--red:#D94040;--red2:#F05C5C;--blue:#2D7DD2;--blue2:#4A9EF5;--grn:#1E9E6B;--grn2:#2DD4A0;--pur:#9B6BFF;--t1:#EDF0F7;--t2:#8B96A8;--t3:#4A5568;--nav:70px}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:hidden}
-body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t1);line-height:1.6}
-h1,h2,h3,h4{font-family:'Manrope',sans-serif;line-height:1.15}
-a{text-decoration:none;color:inherit}
-::-webkit-scrollbar{width:4px}
-::-webkit-scrollbar-track{background:var(--bg)}
-::-webkit-scrollbar-thumb{background:var(--gold);border-radius:4px}
-
-/* ─── LAYOUT ─── */
-.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
-.sec{padding:88px 0}
-.sec-sm{padding:56px 0}
-
-/* ─── TAGS / PILLS ─── */
-.tag{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:4px 12px;border-radius:20px;border:1px solid}
-.tg{color:var(--gold);border-color:rgba(232,160,32,.3);background:rgba(232,160,32,.08)}
-.tb{color:var(--blue2);border-color:rgba(74,158,245,.25);background:rgba(74,158,245,.07)}
-.tgr{color:var(--grn2);border-color:rgba(45,212,160,.25);background:rgba(45,212,160,.07)}
-.tr{color:var(--red2);border-color:rgba(240,92,92,.25);background:rgba(240,92,92,.07)}
-.tp{color:var(--pur);border-color:rgba(155,107,255,.25);background:rgba(155,107,255,.07)}
-
-/* ─── BUTTONS ─── */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;border-radius:10px;font-family:'Manrope',sans-serif;font-weight:700;font-size:14px;cursor:pointer;border:none;transition:all .22s;letter-spacing:.2px;white-space:nowrap}
-.bg{background:linear-gradient(135deg,var(--gold),#B87A10);color:#0A0D14;box-shadow:0 4px 20px rgba(232,160,32,.28)}
-.bg:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(232,160,32,.42)}
-.bo{background:transparent;color:var(--t1);border:1px solid var(--b2)}
-.bo:hover{background:var(--s2);border-color:var(--gold);color:var(--gold)}
-.bapp{background:linear-gradient(135deg,var(--blue),#1A5CB0);color:#fff;box-shadow:0 4px 18px rgba(45,125,210,.28)}
-.bapp:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(45,125,210,.42)}
-.bac{background:linear-gradient(135deg,var(--pur),#6A3FCC);color:#fff;box-shadow:0 4px 18px rgba(155,107,255,.28)}
-.bac:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(155,107,255,.42)}
-.bwa{background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;box-shadow:0 4px 18px rgba(37,211,102,.28)}
-.bwa:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,211,102,.42)}
-.br{background:linear-gradient(135deg,var(--red),#8C1A1A);color:#fff}
-.br:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(217,64,64,.4)}
-.bgr{background:linear-gradient(135deg,var(--grn2),#189670);color:#04140E;box-shadow:0 4px 20px rgba(45,212,160,.32)}
-.bgr:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(45,212,160,.48)}
-
-/* ─── CARD ─── */
-.card{background:var(--s1);border:1px solid var(--b1);border-radius:16px;padding:26px;transition:border-color .25s,transform .25s,box-shadow .25s}
-.card:hover{border-color:rgba(232,160,32,.22);transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.25)}
-
-/* ─── SECTION LABEL ─── */
-.sl{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.sl::after{content:'';flex:1;height:1px;background:var(--b2)}
-.h2{font-size:clamp(26px,4vw,46px);font-weight:800}
-.lead{font-size:16px;color:var(--t2);line-height:1.8;max-width:620px}
-
-/* ─── FADE ANIM ─── */
-.fu{opacity:0;transform:translateY(20px);transition:opacity .55s,transform .55s}
-.fu.vis{opacity:1;transform:none}
-.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}
-
-/* ══════════════════════════════
-   BANNER ANNOUNCEMENT
-══════════════════════════════ */
-#banner{background:linear-gradient(90deg,rgba(232,160,32,.18),rgba(232,160,32,.06),rgba(45,212,160,.1));border-bottom:1px solid rgba(232,160,32,.2);padding:10px 20px;text-align:center;font-size:13px;font-weight:500;position:relative;z-index:101}
-#banner span{color:var(--gold);font-weight:700}
-#banner a{color:var(--grn2);text-decoration:underline;margin-left:8px}
-#bannerClose{position:absolute;right:16px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--t3);font-size:18px;cursor:pointer;line-height:1}
-#bannerClose:hover{color:var(--t1)}
-
-/* ─── PAÍS DEL VISITANTE (precios) ─── */
-.price-local{display:inline-flex;align-items:center;gap:5px;background:rgba(45,212,160,.1);border:1px solid rgba(45,212,160,.28);color:var(--grn2);font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:20px;margin-top:8px}
-.paisDropdownSelect{background:var(--s2);border:1px solid var(--b2);color:var(--t1);font-size:12px;border-radius:8px;padding:6px 10px;cursor:pointer}
-
-/* ══════════════════════════════
-   NAVBAR
-══════════════════════════════ */
-nav{position:fixed;top:0;left:0;right:0;height:var(--nav);z-index:100;transition:background .3s,box-shadow .3s}
-nav.sc{background:rgba(5,8,15,.94);backdrop-filter:blur(20px);box-shadow:0 1px 0 var(--b1)}
-.ni{display:flex;align-items:center;justify-content:space-between;height:var(--nav);gap:16px}
-.logo{display:flex;align-items:center;gap:9px;font-family:'Manrope',sans-serif;font-weight:800;font-size:20px;flex-shrink:0}
-.logo-i{width:36px;height:36px;background:var(--gold);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:#0A0D14}
-.logo span{color:var(--gold)}
-.nl{display:flex;align-items:center;gap:24px;font-size:13px;font-weight:500}
-.nl a{color:var(--t2);transition:color .2s;white-space:nowrap}
-.nl a:hover{color:var(--t1)}
-.nc{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.hb{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;flex-shrink:0}
-.hb span{display:block;width:22px;height:2px;background:var(--t1);border-radius:2px;transition:.3s}
-.mm{display:none;position:fixed;top:var(--nav);left:0;right:0;bottom:0;background:rgba(5,8,15,.97);backdrop-filter:blur(20px);z-index:99;padding:32px 20px;flex-direction:column;gap:20px;overflow-y:auto}
-.mm.open{display:flex}
-.mm a{font-family:'Manrope',sans-serif;font-size:20px;font-weight:700;color:var(--t2);padding:10px 0;border-bottom:1px solid var(--b1)}
-.mm-btns{display:flex;flex-direction:column;gap:10px;margin-top:8px}
-
-/* ══════════════════════════════
-   HERO
-══════════════════════════════ */
-.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden}
-.hero-bg{position:absolute;inset:0;z-index:0}
-.orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none}
-.o1{width:500px;height:500px;background:radial-gradient(circle,rgba(232,160,32,.2),transparent 70%);top:-80px;right:-60px}
-.o2{width:400px;height:400px;background:radial-gradient(circle,rgba(45,125,210,.14),transparent 70%);bottom:-80px;left:-60px}
-.o3{width:300px;height:300px;background:radial-gradient(circle,rgba(45,212,160,.08),transparent 70%);top:40%;left:40%}
-.hgrid{position:absolute;inset:0;background-image:linear-gradient(var(--b1) 1px,transparent 1px),linear-gradient(90deg,var(--b1) 1px,transparent 1px);background-size:55px 55px;opacity:.5}
-.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;padding-top:var(--nav)}
-.hero-ey{display:flex;align-items:center;gap:10px;margin-bottom:22px}
-.pdot{width:8px;height:8px;background:var(--grn2);border-radius:50%;box-shadow:0 0 8px var(--grn2);animation:pu 2s infinite}
-@keyframes pu{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.5)}}
-.hero-t{font-size:clamp(32px,4.5vw,60px);font-weight:800;line-height:1.06;letter-spacing:-1px;margin-bottom:20px}
-.hero-t .ac{color:var(--gold)}
-.hero-sub{font-size:17px;color:var(--t2);line-height:1.8;margin-bottom:32px}
-.hero-acts{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:40px}
-.hero-stats{display:flex;gap:28px;flex-wrap:wrap}
-.hs-num{font-family:'Manrope',sans-serif;font-size:26px;font-weight:800;color:var(--gold)}
-.hs-lbl{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.5px}
-/* Mockup */
-.mockup{background:var(--s1);border:1px solid var(--b2);border-radius:18px;overflow:hidden;box-shadow:0 24px 72px rgba(0,0,0,.55),0 0 0 1px rgba(232,160,32,.08)}
-.mbar{background:var(--s2);padding:12px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--b1)}
-.md{width:9px;height:9px;border-radius:50%}
-.mtitle{flex:1;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--t3)}
-.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--b1)}
-.kb{background:var(--s1);padding:14px;text-align:center}
-.kv{font-family:'Manrope',sans-serif;font-size:20px;font-weight:800}
-.kl{font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.4px;margin-top:2px}
-.kt{font-size:10px;margin-top:3px}
-.kt.up{color:var(--grn2)}.kt.dn{color:var(--red2)}
-.malert{background:rgba(232,160,32,.07);border-left:3px solid var(--gold);padding:9px 13px;font-size:11px;color:var(--gold)}
-.mchart{padding:12px 16px}
-.cbars{display:flex;align-items:flex-end;gap:3px;height:44px}
-.cb{border-radius:2px 2px 0 0;flex:1;transition:opacity .2s}
-.cb:hover{opacity:.75}
-
-/* ══════════════════════════════
-   TICKER
-══════════════════════════════ */
-.ticker{background:var(--s1);border-top:1px solid var(--b1);border-bottom:1px solid var(--b1);padding:10px 0;overflow:hidden}
-.tt{display:flex;gap:44px;animation:tk 32s linear infinite;white-space:nowrap}
-.tt:hover{animation-play-state:paused}
-.ti{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--t2);font-weight:500}
-@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-/* ══════════════════════════════
-   DIFFERENTIALS
-══════════════════════════════ */
-.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
-.dc{background:var(--s1);border:1px solid var(--b1);border-radius:16px;padding:26px;position:relative;overflow:hidden;transition:all .3s}
-.dc:hover{border-color:rgba(232,160,32,.3);transform:translateY(-4px)}
-.dc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
-.dc.dg::before{background:linear-gradient(90deg,var(--gold),var(--gold2))}
-.dc.db::before{background:linear-gradient(90deg,var(--blue),var(--blue2))}
-.dc.dgr::before{background:linear-gradient(90deg,var(--grn),var(--grn2))}
-.dc.dr::before{background:linear-gradient(90deg,var(--red),var(--red2))}
-.dc.dp::before{background:linear-gradient(90deg,var(--pur),#B98BFF)}
-.dnum{font-family:'Manrope',sans-serif;font-size:36px;font-weight:800;line-height:1;margin-bottom:6px}
-
-/* ══════════════════════════════
-   APP FEATURES
-══════════════════════════════ */
-.afw{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start;margin-top:44px}
-.fl{display:flex;flex-direction:column;gap:3px}
-.fi{display:flex;gap:12px;padding:16px;border-radius:12px;cursor:pointer;transition:background .18s;border:1px solid transparent}
-.fi:hover,.fi.act{background:var(--s2);border-color:var(--b2)}
-.fi.act .fii{background:var(--gold);color:#0A0D14}
-.fii{width:38px;height:38px;border-radius:9px;background:var(--s3);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;transition:background .18s}
-.fit{font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;margin-bottom:2px}
-.fid{font-size:12px;color:var(--t2);line-height:1.6}
-.asc{background:var(--s1);border:1px solid var(--b2);border-radius:18px;overflow:hidden;box-shadow:0 16px 48px rgba(0,0,0,.38)}
-.ash{background:var(--s2);padding:11px 16px;display:flex;align-items:center;gap:7px;border-bottom:1px solid var(--b1)}
-.asc-body{padding:18px}
-.mbadge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;background:rgba(232,160,32,.09);border:1px solid rgba(232,160,32,.18);border-radius:6px;font-size:9px;font-weight:700;color:var(--gold);letter-spacing:.5px;margin-bottom:12px}
-.row-item{display:flex;justify-content:space-between;padding:9px 12px;background:var(--s2);border-radius:8px;font-size:13px;margin-bottom:6px}
-
-/* ══════════════════════════════
-   PULSO GLOBAL (Charts)
-══════════════════════════════ */
-.ctabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:24px}
-.ct{padding:7px 16px;border-radius:8px;border:1px solid var(--b1);background:var(--s1);font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;color:var(--t2)}
-.ct:hover,.ct.on{background:var(--gold);color:#0A0D14;border-color:var(--gold)}
-.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px}
-.chart-card{background:var(--s1);border:1px solid var(--b1);border-radius:16px;padding:20px}
-.chart-title{font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;margin-bottom:4px}
-.chart-sub{font-size:11px;color:var(--t3);margin-bottom:14px}
-.stat-card{background:var(--s2);border:1px solid var(--b1);border-radius:14px;padding:18px}
-.stat-val{font-family:'Manrope',sans-serif;font-size:26px;font-weight:800;line-height:1.1;margin-bottom:6px}
-.stat-lbl{font-size:12px;color:var(--t2);line-height:1.5;margin-bottom:10px}
-.stat-src{font-size:10.5px;color:var(--t3);display:flex;align-items:center;gap:5px}
-.stat-src a{color:var(--blue2);text-decoration:none;border-bottom:1px dotted currentColor}
-.stat-src a:hover{color:var(--t1)}
-.chart-wrap{position:relative;height:180px}
-.trends-cases{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.tc{background:var(--s1);border:1px solid var(--b1);border-radius:16px;padding:20px}
-.tc h4{font-family:'Manrope',sans-serif;font-size:12px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:14px}
-.tr-item{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--b1)}
-.tr-item:last-child{border-bottom:none}
-.tr-ico{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
-.tr-type{font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px}
-.tr-txt{font-size:12px;color:var(--t2);line-height:1.6}
-.tr-imp{font-size:10px;font-weight:600;margin-top:3px}
-.case{background:var(--s2);border:1px solid var(--b1);border-radius:10px;padding:14px;margin-bottom:10px;position:relative;overflow:hidden}
-.case::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px 0 0 4px}
-.case.ok::before{background:var(--grn2)}
-.case.fail::before{background:var(--red2)}
-.case-lbl{font-size:9px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;margin-bottom:4px}
-.case-t{font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;margin-bottom:3px}
-.case-d{font-size:11px;color:var(--t2);line-height:1.6}
-
-/* ══════════════════════════════
-   ACADEMIA
-══════════════════════════════ */
-.ah{background:linear-gradient(135deg,var(--s1),var(--s2));border:1px solid var(--b2);border-radius:20px;padding:40px;position:relative;overflow:hidden;margin-bottom:36px}
-.ah::after{content:'🎓';position:absolute;right:32px;top:50%;transform:translateY(-50%);font-size:100px;opacity:.05;pointer-events:none}
-.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.mc{background:var(--s1);border:1px solid var(--b1);border-radius:14px;overflow:hidden;transition:all .3s;cursor:pointer}
-.mc:hover{border-color:rgba(232,160,32,.28);transform:translateY(-3px)}
-.mt{height:88px;display:flex;align-items:center;justify-content:center;font-size:40px}
-.mb{padding:18px}
-.mt2{font-family:'Manrope',sans-serif;font-size:14px;font-weight:700;margin-bottom:6px}
-.md2{font-size:12px;color:var(--t2);line-height:1.65;margin-bottom:12px}
-
-/* ══════════════════════════════
-   DIAGNÓSTICO
-══════════════════════════════ */
-.dc2{background:var(--s1);border:1px solid var(--b2);border-radius:22px;overflow:hidden;max-width:720px;margin:0 auto}
-.dh2{background:linear-gradient(135deg,rgba(232,160,32,.13),rgba(232,160,32,.04));padding:30px 36px;border-bottom:1px solid var(--b1)}
-.db2{padding:30px 36px}
-.dq{display:none}
-.dq.act{display:block}
-.dqn{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--t3);margin-bottom:7px}
-.dqt{font-family:'Manrope',sans-serif;font-size:19px;font-weight:700;margin-bottom:20px;line-height:1.4}
-.dqo{display:flex;flex-direction:column;gap:9px}
-.do{padding:12px 18px;border:1px solid var(--b2);border-radius:10px;cursor:pointer;transition:all .18s;font-size:13px;color:var(--t2);display:flex;gap:11px;align-items:flex-start}
-.do:hover{border-color:var(--gold);color:var(--t1);background:rgba(232,160,32,.04)}
-.do.sel{border-color:var(--gold);background:rgba(232,160,32,.07);color:var(--t1)}
-.dol{width:24px;height:24px;border-radius:6px;background:var(--s3);display:flex;align-items:center;justify-content:center;font-family:'Manrope',sans-serif;font-size:10px;font-weight:700;flex-shrink:0}
-.dpb{height:4px;background:var(--s3);border-radius:2px;margin-bottom:24px;overflow:hidden}
-.dpbar{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:2px;transition:width .45s}
-.dnav{display:flex;justify-content:space-between;align-items:center;margin-top:24px;flex-wrap:wrap;gap:10px}
-.dres{display:none;padding:32px 36px;text-align:center}
-.dres.show{display:block}
-.dsc{font-family:'Manrope',sans-serif;font-size:64px;font-weight:800;line-height:1;margin:12px 0}
-.dlv{font-size:18px;font-weight:700;margin-bottom:8px}
-.dmsg{font-size:14px;color:var(--t2);line-height:1.8;margin-bottom:28px}
-.dbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-
-/* ══════════════════════════════
-   CONSULTORÍA
-══════════════════════════════ */
-.cg{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
-.jcard{background:var(--s1);border:1px solid var(--b2);border-radius:20px;overflow:hidden}
-.jh{background:linear-gradient(135deg,rgba(217,64,64,.14),rgba(217,64,64,.04));padding:28px;text-align:center;border-bottom:1px solid var(--b1)}
-.jav{width:132px;height:132px;object-fit:cover;object-position:50% 40%;border:3px solid var(--gold);box-shadow:0 8px 30px rgba(232,160,32,.25);background:var(--s2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Manrope',sans-serif;font-size:26px;font-weight:900;color:#fff;margin:0 auto 14px}
-.jn{font-family:'Manrope',sans-serif;font-size:20px;font-weight:800;margin-bottom:4px}
-.jt{font-size:12px;color:var(--t2)}
-.jb{padding:20px}
-.cr{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--b1);font-size:12px;color:var(--t2)}
-.cr:last-child{border-bottom:none}
-.sv{display:flex;flex-direction:column;gap:12px}
-.sc2{background:var(--s1);border:1px solid var(--b1);border-radius:12px;padding:20px;transition:all .22s;cursor:pointer}
-.sc2:hover{border-color:rgba(232,160,32,.28);box-shadow:0 8px 22px rgba(0,0,0,.2)}
-.sn{font-family:'Manrope',sans-serif;font-size:15px;font-weight:700;margin-bottom:5px}
-.sd{font-size:12px;color:var(--t2);line-height:1.6;margin-bottom:12px}
-.sp{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
-.spv{font-family:'Manrope',sans-serif;font-size:17px;font-weight:800;color:var(--gold)}
-.spn{font-size:10px;color:var(--t3)}
-
-/* ══════════════════════════════
-   BOOKING
-══════════════════════════════ */
-.bk{background:var(--s1);border:1px solid var(--b2);border-radius:18px;padding:30px;max-width:620px;margin:0 auto}
-.btypes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
-.bt{background:var(--s2);border:1px solid var(--b1);border-radius:10px;padding:14px;text-align:center;cursor:pointer;transition:all .2s}
-.bt:hover,.bt.on{border-color:var(--gold);background:rgba(232,160,32,.05)}
-.bti{font-size:22px;margin-bottom:6px}
-.btn2{font-family:'Manrope',sans-serif;font-size:11px;font-weight:700}
-.btp{font-size:10px;color:var(--gold);margin-top:2px}
-.bf{display:flex;flex-direction:column;gap:12px}
-.fr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.fg{display:flex;flex-direction:column;gap:5px}
-.fl2{font-size:11px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.5px}
-.fi2{background:var(--s2);border:1px solid var(--b2);border-radius:8px;padding:11px 13px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--t1);outline:none;transition:border-color .2s;width:100%}
-.fi2:focus{border-color:var(--gold)}
-.fi2::placeholder{color:var(--t3)}
-.po{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
-.p-opt{background:var(--s2);border:1px solid var(--b1);border-radius:8px;padding:9px;text-align:center;cursor:pointer;transition:all .2s;font-size:11px;font-weight:600;color:var(--t2)}
-.p-opt:hover,.p-opt.on{border-color:var(--grn2);color:var(--grn2)}
-.p-ico{font-size:18px;display:block;margin-bottom:3px}
-.pi{padding:12px;background:rgba(45,212,160,.05);border:1px solid rgba(45,212,160,.13);border-radius:9px;font-size:12px;color:var(--t2)}
-/* ── Agendamiento de asesorías (agenda real contra app.dizgo.app) ── */
-.bk2{background:var(--s1);border:1px solid var(--b2);border-radius:18px;padding:28px;max-width:1000px;margin:0 auto;position:relative}
-.bkgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:30px}
-.bkgrid>div{min-width:0} /* sin esto la tira de días ensancha la columna y rompe el móvil */
-.bstep{font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.6px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
-.bstep b{width:20px;height:20px;border-radius:50%;background:rgba(232,160,32,.15);display:inline-flex;align-items:center;justify-content:center;font-size:10px}
-.bt .btd{font-size:10px;color:var(--t3);margin-top:2px}
-.tchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
-.tchip{padding:7px 11px;border-radius:20px;border:1px solid var(--b2);background:var(--s2);font-size:12px;color:var(--t2);cursor:pointer;transition:all .2s;font-family:inherit}
-.tchip:hover{color:var(--t1)}
-.tchip.on{border-color:var(--gold);color:var(--gold);background:rgba(232,160,32,.08)}
-.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px;scrollbar-width:thin}
-.day{flex:0 0 auto;width:62px;padding:8px 0;text-align:center;border-radius:10px;border:1px solid var(--b1);background:var(--s2);cursor:pointer;transition:all .2s;font-family:inherit;color:var(--t1)}
-.day:hover{border-color:var(--b2)}
-.day .dw{font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.4px}
-.day .dn{font-family:'Manrope',sans-serif;font-size:19px;font-weight:800;line-height:1.2}
-.day .dm{font-size:10px;color:var(--t2)}
-.day .dc2{font-size:9px;color:var(--grn2);margin-top:2px}
-.day.on{border-color:var(--gold);background:rgba(232,160,32,.08)}
-.day.on .dn{color:var(--gold)}
-.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;min-height:40px}
-.slot{padding:8px 0;text-align:center;border-radius:8px;border:1px solid var(--b2);background:var(--s2);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;color:var(--t1);transition:all .15s;line-height:1.25}
-.slot small{display:block;font-size:9.5px;font-weight:500;color:var(--t3)}
-.slot:hover{border-color:var(--gold)}
-.slot.on{background:var(--gold);color:#0A0D14;border-color:var(--gold)}
-.slot.on small{color:#3a2a05}
-.tznote{font-size:11.5px;color:var(--t3);margin-top:10px;line-height:1.5}
-.bsum{padding:12px 14px;border-radius:10px;background:rgba(232,160,32,.06);border:1px solid rgba(232,160,32,.2);font-size:13px;line-height:1.55;color:var(--t2)}
-.bsum strong{color:var(--t1)}
-.bmsg{font-size:12.5px;padding:10px 12px;border-radius:9px;background:rgba(240,92,92,.07);border:1px solid rgba(240,92,92,.22);color:var(--red2);display:none}
-.bmsg.show{display:block}
-.bmsg.info{background:rgba(74,158,245,.07);border-color:rgba(74,158,245,.22);color:var(--blue2)}
-.bchk{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--t2);cursor:pointer}
-.bchk input{accent-color:var(--gold);width:15px;height:15px}
-.skel{height:36px;border-radius:8px;background:linear-gradient(90deg,var(--s2),var(--s3),var(--s2));background-size:200% 100%;animation:sk 1.2s infinite}
-@keyframes sk{to{background-position:-200% 0}}
-.hpot{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
-.bkok{display:none;text-align:center;padding:16px 6px}
-.bkok.show{display:block}
-.bkok .code{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:600;color:var(--gold);background:rgba(232,160,32,.08);border:1px dashed rgba(232,160,32,.35);border-radius:8px;padding:6px 14px;margin:10px 0}
-.bkok .acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
-.bkprep{max-width:560px;margin:22px auto 0;text-align:left;font-size:12.5px;color:var(--t2);background:var(--s2);border:1px solid var(--b1);border-radius:12px;padding:14px 16px}
-.bkprep li{margin:4px 0 4px 18px}
-.bksteps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:1000px;margin:0 auto 18px}
-.bks{font-size:12px;color:var(--t2);background:var(--s1);border:1px solid var(--b1);border-radius:12px;padding:12px 14px}
-.bks strong{display:block;color:var(--t1);font-family:'Manrope',sans-serif;font-size:13px;margin-bottom:2px}
-
-/* ══════════════════════════════
-   COMMUNITY
-══════════════════════════════ */
-.comm{background:linear-gradient(135deg,rgba(37,211,102,.07),rgba(37,211,102,.02));border:1px solid rgba(37,211,102,.14);border-radius:20px;padding:44px;text-align:center;position:relative;overflow:hidden}
-.wb{position:absolute;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(37,211,102,.13),transparent 70%);pointer-events:none}
-.wb1{top:-40px;left:-40px}.wb2{bottom:-40px;right:-40px}
-.wc{display:flex;gap:28px;justify-content:center;margin:24px 0;flex-wrap:wrap}
-.wn{font-family:'Manrope',sans-serif;font-size:28px;font-weight:800;color:#25D366}
-.wl{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
-
-/* ══════════════════════════════
-   PRICING
-══════════════════════════════ */
-.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
-.pc{background:var(--s1);border:1px solid var(--b1);border-radius:18px;padding:28px;position:relative;transition:all .28s}
-.pc:hover{transform:translateY(-5px)}
-.pc.feat{border-color:var(--gold);background:linear-gradient(135deg,rgba(232,160,32,.07),var(--s1));box-shadow:0 18px 52px rgba(232,160,32,.13)}
-.pbdg{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--gold);color:#0A0D14;font-family:'Manrope',sans-serif;font-size:10px;font-weight:800;padding:3px 14px;border-radius:20px;letter-spacing:.5px;white-space:nowrap}
-.pn{font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;color:var(--t2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px}
-.pv{font-family:'Manrope',sans-serif;font-size:32px;font-weight:800;line-height:1;margin-bottom:3px}
-.pper{font-size:12px;color:var(--t3);margin-bottom:20px}
-.pf{display:flex;gap:9px;padding:7px 0;border-bottom:1px solid var(--b1);font-size:13px;color:var(--t2)}
-.pf:last-of-type{border:none}
-.pfc{color:var(--grn2);flex-shrink:0;margin-top:2px}
-.pfx{color:var(--t3);flex-shrink:0;margin-top:2px}
-
-/* ══════════════════════════════
-   FLOATING DUAL BUTTONS
-══════════════════════════════ */
-.floats{position:fixed;bottom:96px;right:20px;display:flex;flex-direction:column;gap:10px;z-index:90;align-items:flex-end}
-.fb{display:flex;align-items:center;gap:10px;padding:11px 18px;border-radius:50px;border:none;cursor:pointer;font-family:'Manrope',sans-serif;font-weight:700;font-size:13px;transition:all .25s;box-shadow:0 4px 18px rgba(0,0,0,.35);white-space:nowrap}
-.fb-wa{background:linear-gradient(135deg,#25D366,#128C7E);color:#fff}
-.fb-wa:hover{transform:translateX(-3px) scale(1.03);box-shadow:0 8px 26px rgba(37,211,102,.45)}
-.fb-app{background:linear-gradient(135deg,var(--blue),#1A5CB0);color:#fff}
-.fb-app:hover{transform:translateX(-3px) scale(1.03);box-shadow:0 8px 26px rgba(45,125,210,.45)}
-.fb-ac{background:linear-gradient(135deg,var(--pur),#6A3FCC);color:#fff}
-.fb-ac:hover{transform:translateX(-3px) scale(1.03);box-shadow:0 8px 26px rgba(155,107,255,.45)}
-.fb-up{background:var(--s2);border:1px solid var(--b2);color:var(--t2);width:42px;height:42px;padding:0;border-radius:50%;justify-content:center;font-size:15px}
-.fb-up:hover{border-color:var(--gold);color:var(--gold)}
-.fb-lbl{font-size:11px}
-/* Labels collapse on small */
-@media(max-width:500px){.fb-lbl{display:none}.fb{padding:12px}}
-
-/* ══════════════════════════════
-   FOOTER
-══════════════════════════════ */
-footer{background:var(--s1);border-top:1px solid var(--b1);padding:52px 0 28px}
-.fg2{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
-.fb2{font-family:'Manrope',sans-serif;font-size:22px;font-weight:800;margin-bottom:10px}
-.fb2 span{color:var(--gold)}
-.ftag{font-size:12px;color:var(--t2);line-height:1.8;margin-bottom:18px;max-width:260px}
-.fsoc{display:flex;gap:8px}
-.fsi{width:34px;height:34px;border-radius:8px;background:var(--s2);border:1px solid var(--b1);display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;transition:all .2s}
-.fsi:hover{border-color:var(--gold);background:rgba(232,160,32,.09)}
-.fc h4{font-family:'Manrope',sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--t2);margin-bottom:13px}
-.fc a{display:block;font-size:12px;color:var(--t3);margin-bottom:9px;transition:color .2s}
-.fc a:hover{color:var(--t1)}
-.fbot{display:flex;align-items:center;justify-content:space-between;padding-top:20px;border-top:1px solid var(--b1);font-size:11px;color:var(--t3);flex-wrap:wrap;gap:8px}
-
-/* ══════════════════════════════
-   RESPONSIVE
-══════════════════════════════ */
-@media(max-width:1024px){
-  .hero-inner{grid-template-columns:1fr;gap:36px}
-  .hviz{display:none}
-  .dgrid{grid-template-columns:repeat(2,1fr)}
-  .afw{grid-template-columns:1fr}
-  .charts-grid{grid-template-columns:1fr}
-  .trends-cases{grid-template-columns:1fr}
-  .mgrid{grid-template-columns:repeat(2,1fr)}
-  .cg{grid-template-columns:1fr}
-  .pg{grid-template-columns:1fr}
-  .fg2{grid-template-columns:1fr 1fr}
-  .nl,.nc{display:none}
-  .hb{display:flex}
-  .btypes{grid-template-columns:1fr}
-  .fr{grid-template-columns:1fr}
-  .bkgrid{grid-template-columns:1fr;gap:22px}
-  .bksteps{grid-template-columns:1fr 1fr}
-}
-@media(max-width:640px){
-  .sec{padding:56px 0}
-  .dgrid{grid-template-columns:1fr}
-  .mgrid{grid-template-columns:1fr}
-  .charts-grid{grid-template-columns:1fr}
-  .trends-cases{grid-template-columns:1fr}
-  .hero-acts{flex-direction:column}
-  .hero-acts .btn{width:100%;max-width:320px}
-  .wc{gap:20px}
-  .po{grid-template-columns:1fr 1fr}
-  .fg2{grid-template-columns:1fr}
-  .fbot{flex-direction:column;text-align:center}
-  .dbtns{flex-direction:column;align-items:center}
-  .dbtns .btn{width:100%;max-width:300px}
-  .dnav{flex-direction:column-reverse;align-items:stretch}
-  .dnav .btn{width:100%}
-  .kgrid{grid-template-columns:1fr 1fr}
-  .bk2{padding:18px}
-  .btypes{grid-template-columns:1fr}
-  .bkok .acts .btn{width:100%}
-}
-
-/* ── Refresco visual 2026-12 ── */
-.logo-t span{color:var(--gold)}
-.dico{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;background:color-mix(in srgb,currentColor 12%,transparent);border:1px solid color-mix(in srgb,currentColor 28%,transparent)}
-.iggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
-.igc{position:relative;display:block;border-radius:18px;overflow:hidden;border:1px solid var(--b2);background:var(--s1);transition:transform .25s,border-color .25s,box-shadow .25s}
-.igc img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
-.igc:hover{transform:translateY(-4px);border-color:rgba(232,160,32,.5);box-shadow:0 14px 40px rgba(0,0,0,.45)}
-.igc-cap{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px}
-.igc-cap strong{font-family:'Manrope',sans-serif;font-size:14px;color:var(--t1)}
-.igc-cap span{font-size:12px;color:var(--t2)}
-@media(max-width:980px){.iggrid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.iggrid{grid-template-columns:1fr 1fr;gap:12px}.igc-cap{padding:10px 12px}}
-
-.stgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
-.stc{margin:0;position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--b2);aspect-ratio:4/5;background:var(--s1)}
-.stc img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
-.stc:hover img{transform:scale(1.04)}
-.stc figcaption{position:absolute;inset:auto 0 0 0;padding:60px 20px 20px;background:linear-gradient(transparent,rgba(5,8,15,.92) 55%);display:flex;flex-direction:column;gap:6px}
-.stc strong{font-family:'Manrope',sans-serif;font-size:17px;color:var(--gold)}
-.stc span{font-size:13px;color:var(--t1);line-height:1.55}
-@media(max-width:900px){.stgrid{grid-template-columns:1fr;max-width:420px;margin-left:auto;margin-right:auto}}
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/sitio.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "DIZGO", "url": "https://www.dizgo.app/", "image": "https://www.dizgo.app/assets/img/joan-montana.jpg", "telephone": "+57 324 404 4773", "description": "Consultoría en rentabilidad, costos y procesos para tiendas en línea y físicas de Latinoamérica.", "founder": {"@type": "Person", "name": "Joan Torres", "sameAs": ["https://www.linkedin.com/in/joantorres9", "https://www.instagram.com/joan.torres.m/", "https://www.tiktok.com/@joan.torres.m"]}, "address": {"@type": "PostalAddress", "addressLocality": "Medellín", "addressCountry": "CO"}, "areaServed": ["Colombia", "Ecuador", "México", "Perú", "Chile", "Panamá"]}</script>
 </head>
 <body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+<header class="nav">
+  <div class="w">
+    <a class="logo" href="/"><i>D</i>DIZGO</a>
+    <nav aria-label="Principal"><a href="#simuladores">Simuladores</a><a href="#consultoria">Servicios</a><a href="#omnicanal">Tienda física y digital</a><a href="#mundo">Cifras</a><a href="#joan">Joan Torres</a><a href="/blog/">Blog</a></nav>
+    <a class="b b-3" href="#agendar" data-servicio="orientacion">Llamada gratis</a>
+    <button class="menu-b" id="menu-b" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<div class="menu" id="menu"><a href="#simuladores">Simuladores</a><a href="#consultoria">Servicios</a><a href="#omnicanal">Tienda física y digital</a><a href="#mundo">Cifras</a><a href="#joan">Joan Torres</a><a href="/blog/">Blog</a><a href="https://app.dizgo.app">Entrar a la app</a><a class="b b-3" href="#agendar" data-servicio="orientacion">Agendar llamada gratis</a></div>
 
-<!-- ═══ BANNER ═══ -->
-<div id="banner">
-  🚀 <span>DIZGO está LIVE</span> — La plataforma que encuentra el dinero que tu tienda está perdiendo.
-  <a href="#precios">Empezar Gratis →</a>
-  <button id="bannerClose" onclick="document.getElementById('banner').style.display='none'">×</button>
-</div>
-
-<!-- ═══ NAV ═══ -->
-<nav id="nav">
-  <div class="wrap">
-    <div class="ni">
-      <a href="#" class="logo"><div class="logo-i">DZ</div><span class="logo-t">DI<span>Z</span>GO</span></a>
-      <div class="nl">
-        <a href="#app">La App</a>
-        <a href="#academia">Academia</a>
-        <a href="#mundo">Pulso Global</a>
-        <a href="/blog/">Blog</a>
-        <a href="#diagnostico">Diagnóstico</a>
-        <a href="https://app.dizgo.app/simulador">Calculadora de Precios</a>
-        <a href="#agendar">Agendar asesoría</a>
-        <a href="#precios">Precios</a>
+<main id="contenido">
+<section class="hero" id="inicio">
+  <div class="w">
+    <div>
+      <h1><span>Su tienda vende.</span> Descubra cuánto&nbsp;le&nbsp;queda.</h1>
+      <p class="lead">DIZGO encuentra los costos que no se ven en sus procesos y los convierte en ganancia. Para tiendas en línea y negocios físicos que quieren vender por los dos canales.</p>
+      <div class="bs">
+        <a class="b b-1" href="#simuladores">Calcular mi ganancia</a>
+        <a class="b b-2" href="#agendar" data-servicio="orientacion">Agendar llamada gratis</a>
       </div>
-      <div class="nc">
-        <a href="https://app.dizgo.app" class="btn bo" style="padding:8px 16px;font-size:12px">Iniciar Sesión</a>
-        <a href="#precios" class="btn bg" style="padding:8px 16px;font-size:12px">Empezar Gratis</a>
-      </div>
-      <div class="hb" onclick="toggleMM()"><span></span><span></span><span></span></div>
+      <p class="nota">El simulador es gratuito y muestra el resultado sin registro.</p>
     </div>
-  </div>
-</nav>
-
-<!-- MOBILE MENU -->
-<div class="mm" id="mm">
-  <a href="#app" onclick="toggleMM()">🚀 La App DIZGO</a>
-  <a href="#academia" onclick="toggleMM()">🎓 Academia E-commerce</a>
-  <a href="#mundo" onclick="toggleMM()">🌎 Pulso Global</a>
-  <a href="/blog/" onclick="toggleMM()">📰 Blog</a>
-  <a href="#diagnostico" onclick="toggleMM()">🩺 Diagnóstico Gratis</a>
-  <a href="https://app.dizgo.app/simulador" onclick="toggleMM()">🧮 Calculadora de Precios</a>
-  <a href="#consultoria" onclick="toggleMM()">💼 Consultoría Joan Torres</a>
-  <a href="#agendar" onclick="toggleMM()">📅 Agendar asesoría</a>
-  <a href="#precios" onclick="toggleMM()">💳 Planes & Precios</a>
-  <div class="mm-btns">
-    <a href="https://app.dizgo.app" class="btn bapp" onclick="toggleMM()">🚀 Entrar a la App</a>
-    <a href="https://app.dizgo.app" class="btn bac" onclick="toggleMM()">🎓 Entrar a la Academia</a>
-  </div>
-</div>
-
-<!-- ═══ HERO ═══ -->
-<section class="hero" id="inicio" style="padding-top:calc(var(--nav) + 38px)">
-  <div class="hero-bg">
-    <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
-    <div class="hgrid"></div>
-  </div>
-  <div class="wrap" style="width:100%">
-    <div class="hero-inner">
-      <div>
-        <div class="hero-ey fu">
-          <div class="pdot"></div>
-          <span class="tag tgr">🟢 Plataforma activa — LATAM</span>
-        </div>
-        <h1 class="hero-t fu d1">
-          Encuentra el dinero<br>que <span class="ac">no sabías que</span><br>estabas perdiendo
-        </h1>
-        <p class="hero-sub fu d2">DIZGO es la plataforma de gestión financiera para tiendas de <strong>e-commerce y dropshipping</strong> en LATAM. Planea, ejecuta, verifica y mejora con datos reales. Metodología PHVA.</p>
-        <div class="hero-acts fu d3">
-          <a href="#diagnostico" class="btn bg">Diagnóstico gratis →</a>
-          <a href="https://app.dizgo.app" class="btn bo">Entrar a la App</a>
-          <a href="#consultoria" class="btn bo">Agendar asesoría</a>
-        </div>
-        <div class="hero-stats fu d4">
-          <div><div class="hs-num">13+</div><div class="hs-lbl">Años de experiencia</div></div>
-          <div><div class="hs-num">LATAM</div><div class="hs-lbl">CO · EC · MX · PA</div></div>
-          <div><div class="hs-num">100%</div><div class="hs-lbl">Datos reales</div></div>
-        </div>
-      </div>
-      <div class="hviz fu d2">
-        <div class="mockup">
-          <div class="mbar">
-            <div class="md" style="background:#F05C5C"></div>
-            <div class="md" style="background:#F5A623"></div>
-            <div class="md" style="background:#2DD4A0"></div>
-            <div class="mtitle">DIZGO — Dashboard</div>
-          </div>
-          <div class="malert">⚡ Alerta: CPA hoy superó el límite → Revisar campañas activas</div>
-          <div class="kgrid">
-            <div class="kb"><div class="kv" style="color:var(--grn2)">$4.2M</div><div class="kl">Ingresos Mes</div><div class="kt up">↑ 12% vs plan</div></div>
-            <div class="kb"><div class="kv" style="color:var(--gold)">68%</div><div class="kl">Confirmación</div><div class="kt up">↑ objetivo OK</div></div>
-            <div class="kb"><div class="kv" style="color:var(--blue2)">18.3%</div><div class="kl">Margen Neto</div><div class="kt up">↑ saludable</div></div>
-            <div class="kb"><div class="kv" style="color:var(--red2)">22%</div><div class="kl">Devoluciones</div><div class="kt dn">↑ revisar</div></div>
-          </div>
-          <div class="mchart">
-            <div style="font-size:9px;color:var(--t3);margin-bottom:7px;text-transform:uppercase;letter-spacing:.5px">Ventas últimos 7 días</div>
-            <div class="cbars" id="hchart"></div>
-          </div>
-          <div style="padding:11px 15px;background:var(--s2);font-size:10px;color:var(--t2);display:flex;justify-content:space-between">
-            <span>📦 Punto de equilibrio: día 18</span><span style="color:var(--gold)">PHVA activo ✓</span>
-          </div>
-        </div>
+    <div class="hero-f">
+      <img src="/assets/img/joan-montana-900.webp" srcset="/assets/img/joan-montana-560.webp 560w, /assets/img/joan-montana-900.webp 900w" sizes="(max-width:760px) 100vw, 520px" width="900" height="1125" fetchpriority="high" alt="Joan Torres, consultor de DIZGO, en las montañas de Antioquia">
+      <div class="informe">
+        <h2>De cada $100 que vendió esta tienda</h2>
+        <div id="g-hero"></div>
+        <p class="fuente">Caso real con 9.763 pedidos. <a href="#caso">Ver el caso completo</a></p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- TICKER -->
-<div class="ticker">
-  <div class="tt" id="ticker">
-    <span class="ti">📈 E-commerce LATAM crece 22% en 2024</span>
-    <span class="ti">🚚 Dropi: plataforma #1 dropshipping Colombia</span>
-    <span class="ti">🌎 México: $40B USD en comercio digital</span>
-    <span class="ti">💡 Costos ocultos = hasta 35% de pérdidas en e-commerce</span>
-    <span class="ti">📊 Solo 12% de tiendas mide su punto de equilibrio correctamente</span>
-    <span class="ti">🔴 TikTok Shop llega a Colombia — oportunidad ahora</span>
-    <span class="ti">💳 Pagos digitales LATAM crecen 47% anual</span>
-    <span class="ti">📦 Devoluciones promedio dropshipping: 18-25%</span>
-    <span class="ti">📈 E-commerce LATAM crece 22% en 2024</span>
-    <span class="ti">🚚 Dropi: plataforma #1 dropshipping Colombia</span>
-    <span class="ti">🌎 México: $40B USD en comercio digital</span>
-    <span class="ti">💡 Costos ocultos = hasta 35% de pérdidas en e-commerce</span>
-    <span class="ti">📊 Solo 12% de tiendas mide su punto de equilibrio correctamente</span>
-    <span class="ti">🔴 TikTok Shop llega a Colombia — oportunidad ahora</span>
-    <span class="ti">💳 Pagos digitales LATAM crecen 47% anual</span>
-    <span class="ti">📦 Devoluciones promedio dropshipping: 18-25%</span>
-  </div>
-</div>
-
-<!-- ═══ CONTENIDO / INSTAGRAM ═══ -->
-<section class="sec" id="contenido">
-  <div class="wrap">
-    <div class="sl fu"><span class="tag tg">Contenido gratuito</span></div>
-    <h2 class="h2 fu d1">Lo que tu tienda no ve,<br><span class="ac">lo explicamos en 7 diapositivas</span></h2>
-    <p class="lead fu d2" style="margin-top:12px">Cada semana publicamos casos, costos ocultos e indicadores de e-commerce real en LATAM. Guárdalos y aplícalos a tu tienda.</p>
-    <div class="iggrid">
-      <a class="igc fu d1" href="https://www.instagram.com/joan.torres.m/" target="_blank" rel="noopener">
-        <img src="/assets/ig/costos-ocultos/01.png" alt="Carrusel DIZGO: Tu e-commerce vende… pero ¿gana?" loading="lazy" width="1080" height="1350">
-        <div class="igc-cap"><strong>Tu e-commerce vende… pero ¿gana?</strong><span>5 costos ocultos del contraentrega</span></div>
-      </a>
-      <a class="igc fu d2" href="https://www.instagram.com/joan.torres.m/" target="_blank" rel="noopener">
-        <img src="/assets/ig/whatsapp/01.png" alt="Carrusel DIZGO: La decisión más rentable no fue publicidad" loading="lazy" width="1080" height="1350">
-        <div class="igc-cap"><strong>La decisión más rentable no fue publicidad</strong><span>Confirmación automática por WhatsApp</span></div>
-      </a>
-      <a class="igc fu d3" href="https://www.instagram.com/joan.torres.m/" target="_blank" rel="noopener">
-        <img src="/assets/ig/costos-ocultos/06.png" alt="Carrusel DIZGO: Zonas “rentables” que dan pérdida" loading="lazy" width="1080" height="1350">
-        <div class="igc-cap"><strong>Zonas “rentables” que dan pérdida</strong><span>Efectividad de entrega por ciudad</span></div>
-      </a>
-      <a class="igc fu d4" href="https://www.instagram.com/joan.torres.m/" target="_blank" rel="noopener">
-        <img src="/assets/ig/whatsapp/06.png" alt="Carrusel DIZGO: El número que debes medir" loading="lazy" width="1080" height="1350">
-        <div class="igc-cap"><strong>El número que debes medir</strong><span>% de pedidos confirmados antes de 2 h</span></div>
-      </a>
+<section class="sec niebla" id="simuladores">
+  <div class="w">
+    <div class="sim-cab">
+      <div class="cab"><h2>Haga las cuentas de su negocio</h2><p>Escriba sus valores y el resultado cambia al instante. Los que ve ahora son un ejemplo.</p></div>
+      <div class="f pais"><label for="pais">País y moneda</label><select id="pais"></select></div>
     </div>
-    <div style="text-align:center;margin-top:36px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-      <a href="https://www.instagram.com/joan.torres.m/" target="_blank" rel="noopener" class="btn bg">Seguir en Instagram</a>
-      <a href="https://www.tiktok.com/@joan.torres.m" target="_blank" rel="noopener" class="btn bo">TikTok</a>
-      <a href="https://www.linkedin.com/in/joantorres9/" target="_blank" rel="noopener" class="btn bo">LinkedIn</a>
+    <div class="tabs" role="tablist" aria-label="Simuladores" id="diagnostico">
+      <button type="button" role="tab" id="t-ganancia" data-sim="ganancia" aria-controls="sim-panel" aria-selected="false">Ganancia del mes</button><button type="button" role="tab" id="t-precio" data-sim="precio" aria-controls="sim-panel" aria-selected="false">Precio de venta</button><button type="button" role="tab" id="t-equilibrio" data-sim="equilibrio" aria-controls="sim-panel" aria-selected="false">Punto de equilibrio</button><button type="button" role="tab" id="t-omnicanal" data-sim="omnicanal" aria-controls="sim-panel" aria-selected="false">Tienda física a digital</button><button type="button" role="tab" id="t-diagnostico" data-sim="diagnostico" aria-controls="sim-panel" aria-selected="false">Diagnóstico en 5 preguntas</button>
     </div>
-  </div>
-</section>
-
-<!-- ═══ DIFERENCIALES ═══ -->
-<section class="sec" id="diferenciadores">
-  <div class="wrap">
-    <div class="sl fu"><span class="tag tg">¿Por qué DIZGO?</span></div>
-    <h2 class="h2 fu d1">No es solo una app.<br>Es tu sistema de decisión.</h2>
-    <p class="lead fu d2" style="margin-top:12px">La mayoría de tiendas venden bien pero ganan poco. DIZGO revela exactamente por qué y cómo corregirlo.</p>
-    <div class="dgrid">
-      <div class="dc dg fu d1"><div class="dico" style="color:var(--gold)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M9 9.5h3a1 1 0 0 1 0 2h-2a1 1 0 0 0 0 2h3"/></svg></div><div class="dnum">Di+zgo</div><h3 style="font-size:16px;margin-bottom:8px">Hallazgo de Dinero</h3><p style="font-size:13px;color:var(--t2);line-height:1.65">DIZGO = <strong>Di</strong> (Dinero) + <strong>zgo</strong> (Hallazgo). Cada módulo está diseñado para revelar el dinero que se escapa sin que lo notes.</p></div>
-      <div class="dc db fu d2"><div class="dico" style="color:var(--blue2)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg></div><div class="dnum" style="color:var(--blue2)">PHVA</div><h3 style="font-size:16px;margin-bottom:8px">Mejora Continua</h3><p style="font-size:13px;color:var(--t2);line-height:1.65">El único sistema de e-commerce construido sobre el ciclo PHVA. Planea, ejecuta, verifica y actúa — con datos, no intuición.</p></div>
-      <div class="dc dgr fu d3"><div class="dico" style="color:var(--grn2)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M8 16v-5M13 16V8M18 16v-3"/></svg></div><div class="dnum" style="color:var(--grn2)">360°</div><h3 style="font-size:16px;margin-bottom:8px">Visión Integral</h3><p style="font-size:13px;color:var(--t2);line-height:1.65">Costos fijos, pauta, logística, wallet, nómina, punto de equilibrio y PyG — todo conectado en una sola plataforma.</p></div>
-      <div class="dc dr fu d1"><div class="dico" style="color:var(--red2)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></div><div class="dnum" style="color:var(--red2)">Alertas</div><h3 style="font-size:16px;margin-bottom:8px">Inteligencia en Tiempo Real</h3><p style="font-size:13px;color:var(--t2);line-height:1.65">DIZGO te avisa antes de que el problema crezca. CPA elevado, devoluciones altas, costos que superan proyección.</p></div>
-      <div class="dc dg fu d2"><div class="dico" style="color:var(--pur)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><div class="dnum" style="color:var(--pur)">LATAM</div><h3 style="font-size:16px;margin-bottom:8px">Construido para LATAM</h3><p style="font-size:13px;color:var(--t2);line-height:1.65">No es herramienta traducida. Construida entendiendo Dropi, Coordinadora, Servientrega, Meta Ads en pesos colombianos.</p></div>
-      <div class="dc db fu d3"><div class="dico" style="color:var(--blue2)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg></div><div class="dnum" style="color:var(--blue2)">IA</div><h3 style="font-size:16px;margin-bottom:8px">Inteligencia Aplicada</h3><p style="font-size:13px;color:var(--t2);line-height:1.65">Diagnósticos automáticos, proyecciones de escenarios y recomendaciones accionables. La IA trabaja para tu tienda.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ APP ═══ -->
-<section class="sec" id="app" style="background:var(--s1)">
-  <div class="wrap">
-    <div class="sl fu"><span class="tag tb">DIZGO App</span></div>
-    <h2 class="h2 fu d1">Todos los módulos que<br>tu tienda necesita</h2>
-    <p class="lead fu d2" style="margin-top:12px">Desde la planeación hasta el cierre contable — DIZGO conecta cada proceso de tu operación con metodología PHVA.</p>
-    <div class="afw">
-      <div class="fl">
-        <div class="fi act fu d1" onclick="setF(this,'p')"><div class="fii">📋</div><div><div class="fit">P — Planear tu tienda</div><div class="fid">Costos fijos, nómina, precios estratégicos, punto de equilibrio y metas antes de gastar en pauta.</div></div></div>
-        <div class="fi fu d2" onclick="setF(this,'h')"><div class="fii">⚡</div><div><div class="fit">H — Ejecutar en tiempo real</div><div class="fid">Pedidos Dropi y Shopify, ciclo de caja por etapa, pauta Meta/TikTok, wallet Dropi, bodega y PQRSF.</div></div></div>
-        <div class="fi fu d3" onclick="setF(this,'v')"><div class="fii">🔍</div><div><div class="fit">V — Verificar resultados</div><div class="fid">P&amp;G planeado vs real, embudo con reconciliación Meta → Shopify → Dropi y alertas.</div></div></div>
-        <div class="fi fu d4" onclick="setF(this,'a')"><div class="fii">🎯</div><div><div class="fit">A — Actuar y mejorar</div><div class="fid">Diagnósticos automáticos, recomendaciones de ajuste y escenarios de proyección.</div></div></div>
-        <div class="fi fu d5" onclick="setF(this,'m')"><div class="fii">🏪</div><div><div class="fit">Multi-tienda & Roles</div><div class="fid">Gestiona varias tiendas. Roles: dueño, trafficker, confirmador, financiero.</div></div></div>
-      </div>
-      <div class="asc fu d2">
-        <div class="ash">
-          <div class="md" style="background:#F05C5C;width:9px;height:9px;border-radius:50%"></div>
-          <div class="md" style="background:#F5A623;width:9px;height:9px;border-radius:50%"></div>
-          <div class="md" style="background:#2DD4A0;width:9px;height:9px;border-radius:50%"></div>
-          <span style="margin-left:7px;font-size:11px;color:var(--t2)">DIZGO App</span>
-        </div>
-        <div class="asc-body" id="sc"></div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:40px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-      <a href="https://app.dizgo.app" class="btn bapp">🚀 Entrar a DIZGO App →</a>
-      <a href="#precios" class="btn bo">Ver planes</a>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ ACADEMIA ═══ -->
-<section class="sec" id="academia">
-  <div class="wrap">
-    <div class="sl fu"><span class="tag tg">Academia DIZGO</span></div>
-    <h2 class="h2 fu d1">Aprende a construir un<br>e-commerce rentable</h2>
-    <p class="lead fu d2" style="margin-top:12px">Formación real, basada en 13+ años de experiencia operativa. No teoría de libro — estrategias probadas en tiendas reales de LATAM.</p>
-    <div class="ah fu d2">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center">
-        <div>
-          <span class="tag tg" style="margin-bottom:14px;display:inline-flex">🎓 Mentoría Premium en E-commerce</span>
-          <h3 style="font-size:24px;font-weight:800;margin-bottom:10px">Programa: E-commerce Estratégico</h3>
-          <p style="color:var(--t2);font-size:13px;line-height:1.8;margin-bottom:18px">Desde los fundamentos hasta el punto de equilibrio real. Cada módulo tiene ejercicios aplicados directamente a tu tienda.</p>
-          <div style="display:flex;flex-direction:column;gap:7px">
-            <span style="font-size:13px;color:var(--t2)">✅ 6 módulos prácticos con material descargable</span>
-            <span style="font-size:13px;color:var(--t2)">✅ Acceso de por vida + actualizaciones</span>
-            <span style="font-size:13px;color:var(--t2)">✅ Comunidad privada de estudiantes</span>
+    <div class="panel" id="sim-panel" role="tabpanel">
+      <div id="sim-vista"><noscript><p class="diag">Active JavaScript para usar los simuladores, o escríbanos por WhatsApp al +57 324 404 4773.</p></noscript></div>
+      <div class="lead-f" id="lead">
+        <form id="lead-form" class="f" novalidate>
+          <h3>¿Quiere que Joan revise este resultado?</h3>
+          <p>Deje su contacto y le escribe por WhatsApp con una recomendación para su negocio. Sin costo.</p>
+          <div class="lead-g">
+            <div><label for="l-nombre">Nombre</label><input id="l-nombre" autocomplete="name" required></div>
+            <div><label for="l-wa">WhatsApp</label><input id="l-wa" type="tel" inputmode="tel" autocomplete="tel" required></div>
+            <button class="b b-3" type="submit">Quiero la revisión</button>
           </div>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:8px">
-          <div style="display:flex;gap:10px;align-items:center;padding:10px 14px;background:var(--s2);border-radius:9px;border:1px solid var(--b1)">
-            <span style="font-size:18px">📚</span>
-            <div style="flex:1"><div style="font-size:12px;font-weight:700">Módulo 1 · Fundamentos del E-commerce</div><div style="font-size:10px;color:var(--t3)">1 semana</div></div>
-            <span class="tag tgr" style="font-size:8px">GRATIS</span>
-          </div>
-          <div style="display:flex;gap:10px;align-items:center;padding:10px 14px;background:var(--s2);border-radius:9px;border:1px solid var(--b1)">
-            <span style="font-size:18px">⚙️</span>
-            <div style="flex:1"><div style="font-size:12px;font-weight:700">Módulo 2 · Procesos con PHVA</div><div style="font-size:10px;color:var(--t3)">1 semana</div></div>
-          </div>
-          <div style="display:flex;gap:10px;align-items:center;padding:10px 14px;background:var(--s2);border-radius:9px;border:1px solid var(--b1)">
-            <span style="font-size:18px">💰</span>
-            <div style="flex:1"><div style="font-size:12px;font-weight:700">Módulo 3 · Costeo + Precios + Equilibrio</div><div style="font-size:10px;color:var(--t3)">2 semanas · El más transformador</div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="mgrid">
-      <div class="mc fu d1"><div class="mt" style="background:linear-gradient(135deg,rgba(232,160,32,.18),rgba(232,160,32,.04))">📚</div><div class="mb"><span class="tag tg" style="font-size:8px;margin-bottom:10px">MÓDULO 1</span><div class="mt2">Fundamentos del E-commerce</div><div class="md2">Entiende qué es realmente un e-commerce rentable. Tipos de modelos, KPIs clave y cómo piensa una empresa sostenible.</div><div style="display:flex;align-items:center;gap:8px"><span class="tag tgr" style="font-size:9px">Gratis</span><span style="font-size:11px;color:var(--t3)">1 semana</span></div></div></div>
-      <div class="mc fu d2"><div class="mt" style="background:linear-gradient(135deg,rgba(74,158,245,.18),rgba(74,158,245,.04))">⚙️</div><div class="mb"><span class="tag tb" style="font-size:8px;margin-bottom:10px">MÓDULO 2</span><div class="mt2">Optimización de Procesos PHVA</div><div class="md2">Aplica el ciclo PHVA a tu tienda. Mapeo de procesos, eliminación de reprocesos y sistemas que funcionan sin ti.</div><div style="display:flex;align-items:center;gap:8px"><span class="tag tb" style="font-size:9px">Membresía</span><span style="font-size:11px;color:var(--t3)">1 semana</span></div></div></div>
-      <div class="mc fu d3"><div class="mt" style="background:linear-gradient(135deg,rgba(45,212,160,.18),rgba(45,212,160,.04))">💰</div><div class="mb"><span class="tag tgr" style="font-size:8px;margin-bottom:10px">MÓDULO 3.1</span><div class="mt2">Costeo Estratégico</div><div class="md2">Calcula el costo real de cada producto incluyendo los ocultos. El error más caro es no costear correctamente.</div><div style="display:flex;align-items:center;gap:8px"><span class="tag tb" style="font-size:9px">Membresía</span><span style="font-size:11px;color:var(--t3)">1 semana</span></div></div></div>
-      <div class="mc fu d1"><div class="mt" style="background:linear-gradient(135deg,rgba(155,107,255,.18),rgba(155,107,255,.04))">🏷️</div><div class="mb"><span class="tag tp" style="font-size:8px;margin-bottom:10px">MÓDULO 3.2</span><div class="mt2">Fijación de Precios</div><div class="md2">Deja de copiar precios. Construye precios con margen, valor percibido y estructura de costos real.</div><div style="display:flex;align-items:center;gap:8px"><span class="tag tb" style="font-size:9px">Membresía</span><span style="font-size:11px;color:var(--t3)">1 semana</span></div></div></div>
-      <div class="mc fu d2"><div class="mt" style="background:linear-gradient(135deg,rgba(240,92,92,.18),rgba(240,92,92,.04))">⚖️</div><div class="mb"><span class="tag tr" style="font-size:8px;margin-bottom:10px">MÓDULO 3.3</span><div class="mt2">Punto de Equilibrio</div><div class="md2">Calcula cuántos pedidos necesitas para cubrir costos. Proyecta tu equilibrio diario con datos reales.</div><div style="display:flex;align-items:center;gap:8px"><span class="tag tb" style="font-size:9px">Membresía</span><span style="font-size:11px;color:var(--t3)">1 semana</span></div></div></div>
-      <div class="mc fu d3" style="border:2px dashed rgba(232,160,32,.25);opacity:.7"><div class="mt" style="background:var(--s2)">🚀</div><div class="mb"><span class="tag tg" style="font-size:8px;margin-bottom:10px">PRÓXIMAMENTE</span><div class="mt2">Escalabilidad & Meta Ads Avanzado</div><div class="md2">Cómo escalar con datos. Campañas rentables, presupuesto inteligente y automatización de operaciones.</div></div></div>
-    </div>
-    <div style="text-align:center;margin-top:36px">
-      <a href="https://app.dizgo.app" class="btn bac">🎓 Entrar a la Academia →</a>
-      <p style="font-size:12px;color:var(--t3);margin-top:10px">El Módulo 1 es completamente gratis. Sin tarjeta de crédito.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ PULSO GLOBAL ═══ -->
-<section class="sec" id="mundo" style="background:var(--s1)">
-  <div class="wrap">
-    <div class="sl fu"><span class="tag tb">Pulso Global E-commerce</span></div>
-    <h2 class="h2 fu d1">El comercio digital,<br>con cifras que puedes verificar</h2>
-    <p class="lead fu d2" style="margin-top:12px">Cada cifra de esta sección viene de una fuente pública citada — Ecommerce Europe, U.S. Department of Commerce, IMARC Group, entre otras. Sin números inventados.</p>
-    <p class="fu d2" style="margin-top:8px;font-size:11.5px;color:var(--t3)" id="pulsoFecha">Última verificación editorial: —</p>
-
-    <div class="ctabs fu d2" style="margin-top:28px">
-      <button class="ct on" onclick="setCont(this,'latam')">🌎 LATAM</button>
-      <button class="ct" onclick="setCont(this,'na')">🇺🇸 Norteamérica</button>
-      <button class="ct" onclick="setCont(this,'eu')">🇪🇺 Europa</button>
-      <button class="ct" onclick="setCont(this,'asia')">🌏 Asia</button>
-      <button class="ct" onclick="setCont(this,'africa')">🌍 África</button>
-    </div>
-
-    <!-- PAÍS (solo LATAM) -->
-    <div id="paisBar" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px"></div>
-
-    <!-- CHART -->
-    <div class="chart-card fu d2" id="chartCard" style="margin-top:20px;display:none">
-      <div class="chart-title" id="chartTitle">📊 Crecimiento e-commerce por país — LATAM 2024</div>
-      <div class="chart-sub" id="chartSub">% de crecimiento interanual, cada país según su propia fuente oficial</div>
-      <div class="chart-wrap" style="height:240px"><canvas id="chartLatam"></canvas></div>
-    </div>
-
-    <!-- STATS -->
-    <div class="stats-grid fu d2" id="statsZone" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px"></div>
-
-    <!-- LOGÍSTICA & ARANCELES (solo cuando hay país seleccionado) -->
-    <div id="logAranZone" style="display:none;margin-top:20px"></div>
-
-    <!-- TRENDS + CASES -->
-    <div class="trends-cases fu d3" id="trendsZone"></div>
-
-    <!-- GIGANTES DEL E-COMMERCE (mundo y región, siempre visible) -->
-    <div class="fu d3" style="margin-top:36px;padding-top:32px;border-top:1px solid var(--b1)">
-      <div class="sl"><span class="tag tp">Mundo & Región</span></div>
-      <h3 style="font-family:'Manrope',sans-serif;font-size:22px;font-weight:800;margin-bottom:6px">🏆 Los gigantes del e-commerce</h3>
-      <p style="font-size:13px;color:var(--t2);margin-bottom:20px;max-width:600px">Por GMV (volumen de mercancía transaccionado) — para que sepas contra quién compites de verdad, y a quién le puedes vender también.</p>
-      <div class="chart-card">
-        <div class="chart-title">📊 GMV 2024 — miles de millones USD</div>
-        <div class="chart-sub">Alibaba domina el mundo; MercadoLibre domina LATAM</div>
-        <div class="chart-wrap" style="height:200px"><canvas id="chartGigantes"></canvas></div>
-      </div>
-      <div id="gigantesStats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px"></div>
-
-      <div style="margin-top:22px;background:linear-gradient(135deg,rgba(240,92,92,.09),rgba(232,160,32,.05));border:1px solid rgba(240,92,92,.25);border-radius:14px;padding:20px 22px">
-        <h4 style="color:var(--red2);font-size:12px;text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px">⚠️ Los disruptores que sí debes vigilar: Shein & Temu</h4>
-        <p id="disruptoresText" style="font-size:13.5px;color:var(--t1);line-height:1.75;margin:0"></p>
-      </div>
-    </div>
-
-    <div style="text-align:center;margin-top:28px;padding:20px;background:var(--s2);border:1px solid var(--b1);border-radius:14px">
-      <p style="font-size:13px;color:var(--t2);margin-bottom:14px">🤖 Investigación y curaduría de Joan Torres, con apoyo de IA para el rastreo de fuentes. Cada cifra enlaza a su fuente original.</p>
-      <a href="#comunidad" class="btn bo" style="padding:10px 22px;font-size:13px">Únete y recibe alertas semanales →</a>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ DIAGNÓSTICO ═══ -->
-<section class="sec" id="diagnostico">
-  <div class="wrap">
-    <div class="sl fu"><span class="tag tg">Diagnóstico Gratis</span></div>
-    <h2 class="h2 fu d1" style="text-align:center">¿Qué tan saludable está<br>tu tienda hoy?</h2>
-    <p class="lead fu d2" style="text-align:center;margin:12px auto 36px">5 preguntas · 2 minutos · Un resultado que puede cambiar tu negocio.</p>
-    <div class="dc2 fu d2">
-      <div class="dh2">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
-          <span class="tag tg">🩺 Auto-diagnóstico</span>
-          <span style="font-size:11px;color:var(--t3)" id="dcount">Pregunta 1 de 5</span>
-        </div>
-        <div class="dpb"><div class="dpbar" id="dpbar" style="width:20%"></div></div>
-      </div>
-      <div class="db2" id="dbody">
-        <div class="dq act" data-q="1">
-          <div class="dqn">01 / 05</div>
-          <div class="dqt">¿Sabes cuánto te cuesta vender cada producto (incluyendo devoluciones, logística y pauta)?</div>
-          <div class="dqo">
-            <div class="do" onclick="sel(this,3)"><div class="dol">A</div>Sí, tengo estructura de costos detallada</div>
-            <div class="do" onclick="sel(this,2)"><div class="dol">B</div>Sé el costo del producto pero no los demás</div>
-            <div class="do" onclick="sel(this,1)"><div class="dol">C</div>Calculo aproximado</div>
-            <div class="do" onclick="sel(this,0)"><div class="dol">D</div>No tengo idea de mis costos reales</div>
-          </div>
-        </div>
-        <div class="dq" data-q="2">
-          <div class="dqn">02 / 05</div>
-          <div class="dqt">¿Sabes cuántos pedidos necesitas entregar al mes para cubrir todos tus costos fijos?</div>
-          <div class="dqo">
-            <div class="do" onclick="sel(this,3)"><div class="dol">A</div>Sí, calculo mi punto de equilibrio mensual</div>
-            <div class="do" onclick="sel(this,2)"><div class="dol">B</div>Lo estimo pero sin datos exactos</div>
-            <div class="do" onclick="sel(this,1)"><div class="dol">C</div>No lo calculo, vendo lo que puedo</div>
-            <div class="do" onclick="sel(this,0)"><div class="dol">D</div>Nunca he calculado eso</div>
-          </div>
-        </div>
-        <div class="dq" data-q="3">
-          <div class="dqn">03 / 05</div>
-          <div class="dqt">¿Comparas tus metas de ventas vs los resultados reales semana a semana?</div>
-          <div class="dqo">
-            <div class="do" onclick="sel(this,3)"><div class="dol">A</div>Sí, tengo dashboard con KPIs actualizados</div>
-            <div class="do" onclick="sel(this,2)"><div class="dol">B</div>Lo reviso mensualmente</div>
-            <div class="do" onclick="sel(this,1)"><div class="dol">C</div>Solo cuando hay un problema</div>
-            <div class="do" onclick="sel(this,0)"><div class="dol">D</div>No llevo seguimiento formal</div>
-          </div>
-        </div>
-        <div class="dq" data-q="4">
-          <div class="dqn">04 / 05</div>
-          <div class="dqt">¿Tu tasa de devoluciones está por debajo del 20% y sabes la razón de cada una?</div>
-          <div class="dqo">
-            <div class="do" onclick="sel(this,3)"><div class="dol">A</div>Sí, las mido y tengo plan de acción</div>
-            <div class="do" onclick="sel(this,2)"><div class="dol">B</div>Las mido pero sin plan de mejora</div>
-            <div class="do" onclick="sel(this,1)"><div class="dol">C</div>Sé que son altas pero no las analizo</div>
-            <div class="do" onclick="sel(this,0)"><div class="dol">D</div>No mido devoluciones</div>
-          </div>
-        </div>
-        <div class="dq" data-q="5">
-          <div class="dqn">05 / 05</div>
-          <div class="dqt">¿Sabes cuánto dinero neto gana tu tienda cada mes después de pagar absolutamente todo?</div>
-          <div class="dqo">
-            <div class="do" onclick="sel(this,3)"><div class="dol">A</div>Sí, tengo PyG mensual actualizado</div>
-            <div class="do" onclick="sel(this,2)"><div class="dol">B</div>Sé si gané o perdí pero no exactamente</div>
-            <div class="do" onclick="sel(this,1)"><div class="dol">C</div>Lo intuyo por el saldo del banco</div>
-            <div class="do" onclick="sel(this,0)"><div class="dol">D</div>No lo sé con certeza</div>
-          </div>
-        </div>
-        <div class="dnav">
-          <button class="btn bo" id="dbk" onclick="dPrev()" style="display:none;padding:10px 18px;font-size:13px">← Anterior</button>
-          <div></div>
-          <button class="btn bg" id="dnx" onclick="dNext()" style="padding:10px 22px;font-size:13px">Siguiente →</button>
-        </div>
-      </div>
-      <div class="dres" id="dres">
-        <div style="font-size:40px;margin-bottom:8px" id="remi">🏆</div>
-        <div class="dsc" id="rsc">0%</div>
-        <div class="dlv" id="rlv"></div>
-        <div class="dmsg" id="rmsg"></div>
-        <div class="dbtns">
-          <a href="#agendar" class="btn bg" onclick="elegirServicio('diagnostico')">📅 Agenda tu Diagnóstico con Joan</a>
-          <a href="https://app.dizgo.app/simulador" class="btn bo">🧮 Calcula tu precio de venta</a>
-          <a href="https://app.dizgo.app" class="btn bapp">🚀 Empezar con DIZGO</a>
-        </div>
-        <button onclick="resetD()" style="margin-top:18px;background:none;border:none;color:var(--t3);font-size:12px;cursor:pointer">↺ Repetir diagnóstico</button>
+          <input class="trampa" id="l-web" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="ok" for="l-ok"><input type="checkbox" id="l-ok"><span>Autorizo a DIZGO a guardar estos datos y contactarme por WhatsApp, según la <a href="https://app.dizgo.app/privacidad" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
+          <p class="aviso" id="l-aviso" role="alert"></p>
+        </form>
+        <div id="lead-ok" hidden></div>
+        <div class="comp"><span>Comparta el simulador:</span><button type="button" id="c-wa">Por WhatsApp</button><button type="button" id="c-link">Copiar enlace</button></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═══ DETRÁS DE DIZGO ═══ -->
-<section class="sec" id="historia">
-  <div class="wrap">
-    <div class="sl fu"><span class="tag tg">Detrás de DIZGO</span></div>
-    <h2 class="h2 fu d1">Una persona real,<br><span class="ac">no una plantilla de internet</span></h2>
-    <p class="lead fu d2" style="margin-top:12px">Soy Joan Torres. Vengo del campo, me formé en calidad y administración, y hoy ayudo a tiendas online a encontrar el dinero que pierden sin darse cuenta.</p>
-    <div class="stgrid">
-      <figure class="stc fu d1"><img src="/assets/img/joan-campo.jpg" alt="Joan Torres: Raíces campesinas" loading="lazy" width="900" height="1125"><figcaption><strong>Raíces campesinas</strong><span>Productor agroecológico en De Palmitas con AMOR: procesos limpios, cero desperdicio.</span></figcaption></figure>
-      <figure class="stc fu d2"><img src="/assets/img/joan-trabajo.jpg" alt="Joan Torres: Datos antes que intuición" loading="lazy" width="900" height="1125"><figcaption><strong>Datos antes que intuición</strong><span>Más de 13 años midiendo costos, indicadores y procesos en empresas reales.</span></figcaption></figure>
-      <figure class="stc fu d3"><img src="/assets/img/joan-montana.jpg" alt="Joan Torres: Desde Antioquia para LATAM" loading="lazy" width="900" height="1125"><figcaption><strong>Desde Antioquia para LATAM</strong><span>Tiendas en Colombia, Ecuador, México y Panamá, con el mismo método.</span></figcaption></figure>
+<section class="sec" id="caso">
+  <div class="w">
+    <div class="cab"><h2>Vender 100 pedidos no es cobrar 100 pedidos</h2><p>Así se ve la operación de una tienda contraentrega en Colombia cuando se mira pedido por pedido.</p></div>
+    <div class="caso">
+      <div class="g a"><h3>Qué pasa con cada 100 pedidos</h3><p>Desde que el cliente compra</p><div id="g-estado"></div></div>
+      <div class="g c"><h3>De la venta a lo que queda</h3><p>Pesos colombianos por cada 100 pedidos generados</p><div id="g-cascada"></div></div>
+      <div class="g d"><h3>Cuánto tarda el dinero en volver</h3><p>Días promedio desde el pedido hasta el recaudo: 21,9</p><div id="g-tiempo"></div></div>
+    </div>
+    <p class="fuente caso-p">Base: 9.763 pedidos de 2023, sin datos del negocio ni de sus clientes. La publicidad ($9.000 por pedido) y los 15 días de recaudo son valores de referencia. El resultado es antes de equipo y gastos fijos.</p>
+    <div class="bs" style="margin-top:28px"><a class="b b-3" href="#simuladores" data-abrir="ganancia">Hacer esta cuenta con mis datos</a></div>
+  </div>
+</section>
+
+<section class="sec niebla" id="consultoria">
+  <div class="w">
+    <div class="cab"><h2>Elija cómo empezar</h2><p>Si no está seguro, comience por la <a class="enl" href="#agendar" data-servicio="orientacion">llamada de orientación gratuita</a>: 30 minutos para entender su caso y definir la ruta.</p></div>
+    <ul class="serv"><li><h3>Diagnóstico Express</h3><p>Una sesión de 60 minutos sobre sus costos, indicadores y punto de equilibrio. Se cruzan los pedidos de Meta Ads, Shopify y Dropi. Recibe un informe de hallazgos y un plan de acción.</p><div class="pr"><span data-cop="250000">$250.000</span> COP<small data-eq="250000"></small></div><a class="b b-2" href="#agendar" data-servicio="diagnostico">Reservar sesión</a></li><li><h3>Mentoría Premium</h3><p>Cuatro semanas trabajando sus costos, precios, operación y campañas. Incluye cuatro sesiones en vivo, las grabaciones y un repositorio de recursos.</p><div class="pr"><span data-cop="1200000">$1.200.000</span> COP<small data-eq="1200000"></small></div><a class="b b-2" href="#agendar" data-servicio="mentoria">Empezar mentoría</a></li><li><h3>Consultoría para empresas</h3><p>Procesos más ágiles, costos ocultos a la vista, tablero de indicadores y equipo entrenado. Para operaciones que venden en tienda, en línea o en ambos canales.</p><div class="pr">A la medida<small>Se cotiza después de la llamada</small></div><a class="b b-2" href="#agendar" data-servicio="empresarial">Contar mi caso</a></li></ul>
+  </div>
+</section>
+
+<section class="sec" id="omnicanal">
+  <div class="w omni">
+    <div><img src="/assets/img/joan-trabajo-900.webp" srcset="/assets/img/joan-trabajo-560.webp 560w, /assets/img/joan-trabajo-900.webp 900w" sizes="(max-width:760px) 100vw, 460px" width="900" height="1125" loading="lazy" alt="Joan Torres trabajando con su computador en Medellín"></div>
+    <div>
+      <h2>Su tienda física ya tiene la mitad del camino digital</h2>
+      <p style="margin-top:16px;font-size:18px">Tiene inventario, clientes y reputación. El trabajo es conectar los dos canales para que compartan existencias, precios y servicio.</p>
+      <ol class="pasos">
+        <li><div><b>Costos por canal</b>Cuánto deja cada producto en el local y cuánto en línea.</div></li>
+        <li><div><b>Un solo inventario</b>Lo que se vende en un canal se descuenta en el otro.</div></li>
+        <li><div><b>Compra en línea, retiro en tienda</b>Ahorra el envío y trae visitas al local.</div></li>
+        <li><div><b>Un tablero para los dos</b>Ventas, margen y entregas en la misma vista, cada semana.</div></li>
+      </ol>
+      <a class="b b-3" href="#simuladores" data-abrir="omnicanal">Simular mi canal digital</a>
     </div>
   </div>
 </section>
 
-<!-- ═══ CONSULTORÍA ═══ -->
-<section class="sec" id="consultoria" style="background:var(--s1)">
-  <div class="wrap">
-    <div class="sl fu"><span class="tag tr">Consultoría Especializada</span></div>
-    <h2 class="h2 fu d1">Trabaja directamente<br>con Joan Torres</h2>
-    <p class="lead fu d2" style="margin-top:12px">+13 años de experiencia. +6 años en e-commerce. Gerente en empresas con $450M/mes de facturación. Ahora disponible para tu negocio.</p>
-    <div class="cg" style="margin-top:44px">
-      <div class="jcard fu d1">
-        <div class="jh">
-          <img class="jav" src="/assets/img/joan-torres.jpg" alt="Joan Torres, consultor en e-commerce y optimización de procesos" width="600" height="600">
-          <div class="jn">Joan Alexander Torres Marín</div>
-          <div class="jt">Consultor Senior · E-commerce & Optimización de Procesos</div>
-          <div style="display:flex;gap:7px;justify-content:center;margin-top:12px;flex-wrap:wrap">
-            <span class="tag tg" style="font-size:9px">TP 96643</span>
-            <span class="tag tb" style="font-size:9px">Medellín, CO</span>
-            <span class="tag tgr" style="font-size:9px">13+ años</span>
-          </div>
-        </div>
-        <div class="jb">
-          <div class="cr"><div style="font-size:16px;flex-shrink:0">🎓</div><div>Tecnólogo en Calidad TP 05679012695ANT + Administrador de Empresas con tarjeta profesional</div></div>
-          <div class="cr"><div style="font-size:16px;flex-shrink:0">📚</div><div>Maestría en Administración Internacional — Politécnico Grancolombiano (en curso)</div></div>
-          <div class="cr"><div style="font-size:16px;flex-shrink:0">🛒</div><div>6+ años en e-commerce: Colombia, Ecuador, México, Panamá</div></div>
-          <div class="cr"><div style="font-size:16px;flex-shrink:0">💼</div><div>Gerente Administrativo en empresas con $450M/mes de facturación publicitaria</div></div>
-          <div class="cr"><div style="font-size:16px;flex-shrink:0">🏆</div><div>Reducción de costos ocultos 20–30% en empresas asesoradas</div></div>
-          <div class="cr"><div style="font-size:16px;flex-shrink:0">🌱</div><div>Academia Agroecológica La de Palmitas con AMOR — impacto social comunitario</div></div>
-          <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
-            <a href="https://wa.me/573244044773?text=Hola%20Joan%2C%20vi%20tu%20perfil%20en%20DIZGO%20y%20quiero%20saber%20sobre%20la%20consultor%C3%ADa" target="_blank" class="btn bwa" style="flex:1;padding:11px 14px;min-width:120px">💬 WhatsApp</a>
-            <a href="https://www.linkedin.com/in/joantorres9" target="_blank" class="btn bo" style="flex:1;padding:11px 14px;min-width:120px">LinkedIn</a>
-          </div>
-        </div>
-      </div>
-      <div class="fu d2">
-        <h3 style="font-family:'Manrope',sans-serif;font-size:20px;font-weight:700;margin-bottom:18px">Servicios Disponibles</h3>
-        <div class="sv">
-          <div class="sc2"><div style="font-size:22px;margin-bottom:8px">🩺</div><div class="sn">Diagnóstico Express</div><div class="sd">Sesión 60 min. Revisamos costos, KPIs y punto de equilibrio, y cruzamos tus pedidos Meta Ads → Shopify → Dropi para encontrar las ventas que se pierden. Entregable: informe de hallazgos y plan de acción.</div><div class="sp"><div><div class="spv">$250.000 COP</div><div class="spn">~50 USD · 1 sesión Teams</div></div><a href="#agendar" onclick="elegirServicio('diagnostico')" class="btn bg" style="padding:8px 16px;font-size:12px">Agendar</a></div></div>
-          <div class="sc2" style="border-color:rgba(232,160,32,.25)"><div style="font-size:22px;margin-bottom:8px">🚀</div><div class="sn">Mentoría Premium — 4 Semanas</div><div class="sd">Acompañamiento completo: costos, equilibrio, precios, operación y campañas. Con grabación de sesiones y repositorio de recursos en OneDrive.</div><div class="sp"><div><div class="spv">$1.200.000 COP</div><div class="spn">~240 USD · 4 sesiones Teams</div></div><a href="#agendar" onclick="elegirServicio('mentoria')" class="btn bg" style="padding:8px 16px;font-size:12px">Agendar</a></div></div>
-          <div class="sc2"><div style="font-size:22px;margin-bottom:8px">🏢</div><div class="sn">Consultoría Empresarial</div><div class="sd">Para empresas con equipos. Auditoría operativa, indicadores, capacitación y rediseño de procesos. Cotización personalizada.</div><div class="sp"><div><div class="spv">Cotización</div><div class="spn">Llamada de alcance 30 min</div></div><a href="#agendar" onclick="elegirServicio('empresarial')" class="btn bo" style="padding:8px 16px;font-size:12px">Agendar llamada</a></div></div>
-        </div>
-      </div>
+<section class="sec niebla" id="mundo">
+  <div class="w">
+    <div class="cab"><h2>El comercio en línea sigue creciendo en la región</h2><p>Cifras de gremios y entidades oficiales para decidir dónde y cómo vender.</p></div>
+    <div class="merc">
+      <div class="g"><h3>Colombia: ventas en línea</h3><p>Billones de pesos por año</p><div id="g-col"></div><p class="fuente">Cámara Colombiana de Comercio Electrónico, vía <a href="https://forbes.co/2026/02/19/tecnologia/comercio-electronico-en-colombia-alcanzo-1454-billones-en-ventas-en-2025" target="_blank" rel="noopener">Forbes Colombia</a>.</p></div>
+      <div class="g"><h3>Crecimiento anual por país</h3><p>Variación de las ventas en línea</p><div id="g-pais"></div><p class="fuente">CECE, CAPECE, AMVO y CCCE. Región: <a href="https://www.emarketer.com/content/latin-america-ecommerce-forecast-2025" target="_blank" rel="noopener">eMarketer</a>. Cada gremio mide a su manera; sirve para ver la tendencia.</p></div>
+      <div class="g"><h3>Quién mueve los envíos en Colombia</h3><p>Participación en 2024. El 65,3 % de la mensajería expresa llegó a tiempo.</p><div id="g-cour"></div><p class="fuente"><a href="https://www.crcom.gov.co/es/noticias/comunicado-prensa/ingresos-servicios-postales-crecieron-108-superaron-27-billones-2024" target="_blank" rel="noopener">Comisión de Regulación de Comunicaciones</a>.</p></div>
     </div>
-
-    <!-- BOOKING — agenda real: cupos libres desde app.dizgo.app/api/public/asesorias -->
-    <div id="agendar" style="margin-top:60px;scroll-margin-top:calc(var(--nav) + 20px)">
-      <div class="sl fu"><span class="tag tg">Agenda en línea</span></div>
-      <h3 style="font-family:'Manrope',sans-serif;font-size:24px;font-weight:700;margin-bottom:6px" class="fu d1">Agenda tu asesoría con Joan</h3>
-      <p style="color:var(--t2);font-size:13.5px;margin-bottom:22px;max-width:680px" class="fu d2">Elige el servicio, el tema y un horario libre de la agenda real. Las sesiones son por Microsoft Teams, con grabación para repasar. Joan confirma por WhatsApp en menos de 24 h y el pago se hace solo después de confirmar.</p>
-
-      <div class="bksteps fu d2">
-        <div class="bks"><strong>1 · Reservas</strong>Eliges horario. Queda apartado para ti.</div>
-        <div class="bks"><strong>2 · Confirmación</strong>Joan te escribe por WhatsApp con el enlace de Teams.</div>
-        <div class="bks"><strong>3 · Pago</strong>Bancolombia, Nequi o Stripe, después de confirmar.</div>
-        <div class="bks"><strong>4 · Sesión</strong>Trabajamos con tus cifras reales en DIZGO.</div>
-      </div>
-
-      <div class="bk2 fu d2" id="bkform">
-        <div class="bkgrid">
-          <!-- Columna izquierda: qué y cuándo -->
-          <div>
-            <div class="bstep"><b>1</b>Servicio</div>
-            <div class="btypes" style="margin-bottom:22px">
-              <div class="bt on" data-svc="diagnostico" onclick="setBT(this)"><div class="bti">🩺</div><div class="btn2">Diagnóstico Express</div><div class="btp">$250.000 COP</div><div class="btd">60 min</div></div>
-              <div class="bt" data-svc="mentoria" onclick="setBT(this)"><div class="bti">🚀</div><div class="btn2">Mentoría 4 Semanas</div><div class="btp">$1.200.000 COP</div><div class="btd">1ª de 4 sesiones · 60 min</div></div>
-              <div class="bt" data-svc="empresarial" onclick="setBT(this)"><div class="bti">🏢</div><div class="btn2">Empresarial</div><div class="btp">Cotización</div><div class="btd">Llamada de alcance · 30 min</div></div>
-            </div>
-
-            <div class="bstep"><b>2</b>¿Qué quieres resolver?</div>
-            <div class="tchips" id="btemas"></div>
-
-            <div class="bstep"><b>3</b>Fecha y hora</div>
-            <div id="bagenda">
-              <div class="days" id="bdays"><div class="skel" style="width:100%"></div></div>
-              <div class="slots" id="bslots"></div>
-              <div class="tznote" id="btz"></div>
-            </div>
-            <!-- Plan B si la agenda en línea no responde: se pide franja preferida y se confirma por WhatsApp -->
-            <div id="bmanual" style="display:none">
-              <div class="bmsg info show" style="margin-bottom:10px">La agenda en línea no cargó en este momento. Indica tu preferencia y Joan te propone un horario por WhatsApp.</div>
-              <div class="fr">
-                <div class="fg"><label class="fl2" for="bfecha">Fecha preferida</label><input class="fi2" type="date" id="bfecha"></div>
-                <div class="fg"><label class="fl2" for="bfranja">Franja</label><select class="fi2" id="bfranja"><option>Mañana (8–12 h Colombia)</option><option>Tarde (2–6 h Colombia)</option><option>Sábado en la mañana</option></select></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Columna derecha: datos y confirmación -->
-          <div class="bf">
-            <div class="bstep" style="margin-bottom:0"><b>4</b>Tus datos</div>
-            <div class="fg"><label class="fl2" for="bname">Nombre</label><input class="fi2" type="text" id="bname" autocomplete="name" placeholder="Tu nombre completo"></div>
-            <div class="fr">
-              <div class="fg"><label class="fl2" for="bwa">WhatsApp</label><input class="fi2" type="tel" id="bwa" autocomplete="tel" placeholder="+57 300 000 0000"></div>
-              <div class="fg"><label class="fl2" for="bpais">País</label><select class="fi2" id="bpais"></select></div>
-            </div>
-            <div class="fg"><label class="fl2" for="bemail">Email <span style="text-transform:none;font-weight:400;color:var(--t3)">(opcional, te llega la confirmación)</span></label><input class="fi2" type="email" id="bemail" autocomplete="email" placeholder="tu@email.com"></div>
-            <div class="fg"><label class="fl2" for="breto">Cuéntale a Joan tu situación</label><textarea class="fi2" rows="3" id="breto" placeholder="Ej: vendo 300 pedidos/mes, Meta reporta más ventas de las que llegan a Dropi y no sé si estoy ganando..."></textarea></div>
-            <label class="bchk"><input type="checkbox" id="bcuenta"> Ya uso DIZGO App (revisamos la sesión con tus datos ahí)</label>
-            <div class="fg">
-              <label class="fl2">Método de pago preferido</label>
-              <div class="po">
-                <div class="p-opt on" data-pago="Bancolombia" onclick="setPay(this)"><span class="p-ico">🏦</span>Bancolombia</div>
-                <div class="p-opt" data-pago="Nequi" onclick="setPay(this)"><span class="p-ico">📱</span>Nequi</div>
-                <div class="p-opt" data-pago="Stripe" onclick="setPay(this)"><span class="p-ico">💳</span>Stripe<br>Internacional</div>
-              </div>
-            </div>
-            <div class="pi" id="payinfo">🏦 <strong style="color:var(--grn2)">Bancolombia Ahorros</strong> — Los datos de pago llegan a tu WhatsApp cuando Joan confirme la sesión.</div>
-            <input class="hpot" type="text" id="bweb" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <div class="bsum" id="bsum">Elige un horario para ver el resumen de tu reserva.</div>
-            <div class="bmsg" id="bmsg" role="alert"></div>
-            <button class="btn bg" id="bbtn" style="width:100%;justify-content:center;padding:15px;font-size:15px" onclick="doBook()">📅 Reservar mi sesión →</button>
-            <p style="text-align:center;font-size:11px;color:var(--t3);margin:0">Sin pago por adelantado. Si necesitas cambiar el horario, responde al WhatsApp de confirmación.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Confirmación -->
-      <div class="bk2 bkok" id="bkok" aria-live="polite">
-        <div style="font-size:44px">🎉</div>
-        <h3 style="font-family:'Manrope',sans-serif;font-size:22px;font-weight:800;margin-top:6px">¡Reserva recibida!</h3>
-        <p style="color:var(--t2);font-size:14px;margin-top:6px" id="okcuando"></p>
-        <div class="code" id="okcode"></div>
-        <p style="color:var(--t2);font-size:13px;max-width:520px;margin:0 auto">Joan te escribe por WhatsApp en menos de 24 h para confirmar y enviarte el enlace de Teams. Si quieres agilizarlo, envíale tu código ahora:</p>
-        <div class="acts">
-          <a class="btn bwa" id="okwa" href="#" target="_blank" rel="noopener">💬 Enviar código por WhatsApp</a>
-          <a class="btn bo" id="okgcal" href="#" target="_blank" rel="noopener">🗓️ Google Calendar</a>
-          <button class="btn bo" onclick="descargarICS()">📥 Descargar .ics</button>
-        </div>
-        <div class="bkprep">
-          <strong style="color:var(--t1);font-family:'Manrope',sans-serif">Para aprovechar la sesión, ten a mano:</strong>
-          <ul style="margin-top:6px">
-            <li>Ventas, pedidos y devoluciones del último mes (export de Dropi o Shopify).</li>
-            <li>Gasto en pauta de Meta/TikTok del mismo periodo.</li>
-            <li>Tus costos fijos: arriendo, nómina, plataformas.</li>
-          </ul>
-          <div style="margin-top:10px">Si los cargas antes en <a href="https://app.dizgo.app/auth/registro" style="color:var(--gold);text-decoration:underline">DIZGO App (plan Explorador, gratis)</a>, Joan llega a la sesión con la reconciliación de pedidos y tu punto de equilibrio ya calculados.</div>
-        </div>
-        <button class="btn bo" style="margin-top:18px;padding:9px 18px;font-size:12px" onclick="nuevaReserva()">Agendar otra sesión</button>
-      </div>
+    <div class="paises">
+      <div><h3>Atención en toda la región</h3><p style="margin-top:8px;font-size:16px">DIZGO nació en Colombia, ya acompaña a tiendas en Ecuador y atiende en línea al resto de la región.</p></div>
+      <ul><li><b>Colombia</b></li><li><b>Ecuador</b></li><li>México</li><li>Panamá</li><li>Perú</li><li>Chile</li><li>Paraguay</li><li>Venezuela</li><li>Argentina</li><li>Guatemala</li><li>Costa Rica</li><li>España</li><li>Resto de Europa</li></ul>
     </div>
   </div>
 </section>
 
-<!-- ═══ COMUNIDAD ═══ -->
-<section class="sec-sm" id="comunidad">
-  <div class="wrap">
-    <div class="comm fu">
-      <div class="wb wb1"></div><div class="wb wb2"></div>
-      <div style="font-size:52px;margin-bottom:16px">📲</div>
-      <h2 class="h2" style="margin-bottom:10px">Únete a la Comunidad DIZGO</h2>
-      <p style="color:var(--t2);font-size:15px;max-width:520px;margin:0 auto 22px">Tendencias semanales, alertas de plataformas, casos reales y acceso anticipado a novedades. Gratis.</p>
-      <div class="wc">
-        <div><div class="wn">+500</div><div class="wl">Miembros activos</div></div>
-        <div><div class="wn">Semanal</div><div class="wl">Contenido nuevo</div></div>
-        <div><div class="wn">100%</div><div class="wl">Gratis</div></div>
-      </div>
-      <a href="https://wa.me/573244044773?text=Hola%20Joan%2C%20quiero%20unirme%20a%20la%20comunidad%20DIZGO" target="_blank" class="btn bwa" style="padding:15px 36px;font-size:15px">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-        Unirme a la Comunidad Gratis
-      </a>
+<section class="sec" id="joan">
+  <div class="w joan">
+    <div>
+      <h2>Joan Torres, del campo a los números</h2>
+      <p style="margin-top:18px;font-size:18px">Soy de raíces campesinas y vivo en Medellín. Soy administrador de empresas y tecnólogo en gestión, y curso una maestría en Administración Internacional.</p>
+      <p>Llevo más de 10 años mejorando procesos y costos en empresas del sector automotriz, agroindustrial y de comercio electrónico. He entrenado a más de 300 personas y organizado más de 20 procesos.</p>
+      <p>En la finca aprendí lo mismo que aplico en una tienda: nada se desperdicia y todo se mide.</p>
+      <div class="g dumb"><h3>Lo que cambió en una operación automotriz</h3><p>Resultados de mi trayectoria; cada negocio tiene los suyos.</p><div id="g-antes"></div></div>
+      <div class="bs" style="margin-top:24px"><a class="b b-3" href="#agendar" data-servicio="orientacion">Hablar con Joan</a><a class="b b-2" href="https://www.linkedin.com/in/joantorres9" target="_blank" rel="noopener">Ver LinkedIn</a></div>
+    </div>
+    <div class="fotos">
+      <figure><img src="/assets/img/joan-campo-900.webp" srcset="/assets/img/joan-campo-560.webp 560w, /assets/img/joan-campo-900.webp 900w" sizes="(max-width:760px) 100vw, 500px" width="900" height="1125" loading="lazy" alt="Joan Torres con sombrero en un cultivo"><figcaption>En los cultivos de De Palmitas con AMOR</figcaption></figure>
     </div>
   </div>
 </section>
 
-<!-- ═══ PRECIOS ═══ -->
-<section class="sec" id="precios">
-  <div class="wrap">
-    <div class="sl fu"><span class="tag tg">Planes DIZGO</span></div>
-    <h2 class="h2 fu d1" style="text-align:center">Elige tu plan y empieza<br>a encontrar tu dinero</h2>
-    <p class="lead fu d2" style="text-align:center;margin:12px auto 0">Sin contratos · Sin compromisos · Cancela cuando quieras</p>
-    <div class="fu d2" style="text-align:center;margin:16px auto 0;font-size:12.5px;color:var(--t2)">
-      📍 Estás navegando con ubicación de <strong id="paisAvisoNombre" style="color:var(--t1)">Colombia</strong>
-      <button onclick="togglePaisDropdown()" style="background:none;border:none;color:var(--gold);text-decoration:underline;cursor:pointer;font-size:12.5px;margin-left:4px;font-family:inherit">Cambiar</button>
-      <div id="paisDropdownWrap" style="display:none;margin-top:10px">
-        <select class="paisDropdownSelect" onchange="cambiarPaisVisitante(this.value)"></select>
-      </div>
-    </div>
-    <div class="pg">
-      <div class="pc fu d1">
-        <div class="pn">Explorador</div>
-        <div class="pv">Gratis</div>
-        <div class="pper">Para siempre</div>
-        <div class="pf"><span class="pfc">✓</span>Dashboard básico (1 tienda)</div>
-        <div class="pf"><span class="pfc">✓</span>Módulo 1 Academia</div>
-        <div class="pf"><span class="pfc">✓</span>Diagnóstico de tienda</div>
-        <div class="pf"><span class="pfc">✓</span>Comunidad WhatsApp</div>
-        <div class="pf"><span class="pfc">✓</span>Calculadora punto de equilibrio</div>
-        <div class="pf"><span class="pfx">✗</span><span style="opacity:.45">Módulos avanzados academia</span></div>
-        <div class="pf"><span class="pfx">✗</span><span style="opacity:.45">Integración Dropi</span></div>
-        <div class="pf" style="margin-bottom:20px"><span class="pfx">✗</span><span style="opacity:.45">Sistema de alertas</span></div>
-        <a href="https://app.dizgo.app" class="btn bo" style="width:100%">Empezar Gratis</a>
-      </div>
-      <div class="pc feat fu d2">
-        <div class="pbdg">⭐ MÁS POPULAR</div>
-        <div class="pn" style="color:var(--gold)">Emprendedor</div>
-        <div class="pv" id="precioEmprendedorUSD">~$22 <span style="font-size:16px;color:var(--t2)">USD</span></div>
-        <div class="pper">por mes</div>
-        <div class="price-local" id="precioEmprendedorLocal">🇨🇴 $89.000 COP</div>
-        <div class="pf"><span class="pfc">✓</span>Todo lo de Explorador</div>
-        <div class="pf"><span class="pfc">✓</span>1 tienda completa (todos los módulos)</div>
-        <div class="pf"><span class="pfc">✓</span>Academia completa (6 módulos)</div>
-        <div class="pf"><span class="pfc">✓</span>Integración Dropi (wallet + pedidos)</div>
-        <div class="pf"><span class="pfc">✓</span>Sistema de alertas inteligentes</div>
-        <div class="pf"><span class="pfc">✓</span>PyG mensual automatizado</div>
-        <div class="pf"><span class="pfc">✓</span>Hasta 3 usuarios (roles)</div>
-        <div class="pf" style="margin-bottom:20px"><span class="pfc">✓</span>Soporte por WhatsApp</div>
-        <a href="https://app.dizgo.app/auth/registro?plan=emprendedor" class="btn bg" style="width:100%">Empezar con DIZGO →</a>
-      </div>
-      <div class="pc fu d3">
-        <div class="pn">Empresarial</div>
-        <div class="pv" id="precioEmpresarialUSD">~$62 <span style="font-size:16px;color:var(--t2)">USD</span></div>
-        <div class="pper">por mes</div>
-        <div class="price-local" id="precioEmpresarialLocal">🇨🇴 $249.000 COP</div>
-        <div class="pf"><span class="pfc">✓</span>Todo lo de Emprendedor</div>
-        <div class="pf"><span class="pfc">✓</span>Hasta 5 tiendas simultáneas</div>
-        <div class="pf"><span class="pfc">✓</span>Usuarios ilimitados + roles</div>
-        <div class="pf"><span class="pfc">✓</span>Integración Meta Ads API</div>
-        <div class="pf"><span class="pfc">✓</span>Reportes gerenciales exportables</div>
-        <div class="pf"><span class="pfc">✓</span>Onboarding 1:1 con Joan (1h)</div>
-        <div class="pf"><span class="pfc">✓</span>Prioridad en soporte</div>
-        <div class="pf" style="margin-bottom:20px"><span class="pfc">✓</span>Acceso a funciones beta</div>
-        <a href="https://app.dizgo.app/auth/registro?plan=empresarial" class="btn bo" style="width:100%">Empezar con DIZGO →</a>
-      </div>
-    </div>
-    <p style="text-align:center;font-size:12px;color:var(--t3);margin-top:18px">
-      🇨🇴 Colombia: Bancolombia Ahorros · Nequi · Tarjeta débito/crédito<br>
-      🌎 Internacional: Stripe (135+ países) · USD · EUR y más divisas
-    </p>
-  </div>
-</section>
-
-<!-- ═══ FOOTER ═══ -->
-<footer>
-  <div class="wrap">
-    <div class="fg2">
-      <div>
-        <div class="fb2">DI<span>Z</span>GO</div>
-        <div class="ftag">Hallazgo de dinero para tu tienda. Plataforma de gestión financiera y estratégica para e-commerce y dropshipping en LATAM, construida con metodología PHVA.</div>
-        <div class="fsoc">
-          <a href="https://www.linkedin.com/in/joantorres9" target="_blank" class="fsi" title="LinkedIn">💼</a>
-          <a href="https://wa.me/573244044773" target="_blank" class="fsi" title="WhatsApp">📲</a>
-          <a href="https://app.dizgo.app" class="fsi" title="App">🚀</a>
+<section class="sec niebla" id="agendar">
+  <div class="w">
+    <div class="cab"><h2>Reserve su sesión con Joan</h2><p>Por Microsoft Teams, con horarios reales. La confirmación llega por WhatsApp.</p></div>
+    <form class="ag f" id="ag-form" novalidate>
+      <div class="ag-f">
+        <fieldset><legend>¿Qué necesita?</legend><div class="sv">
+          <button type="button" data-svc="orientacion" aria-pressed="false"><b>Llamada de orientación</b><span>30 min, gratis</span></button>
+          <button type="button" data-svc="diagnostico" aria-pressed="false"><b>Diagnóstico Express</b><span>60 min, $250.000 COP</span></button>
+          <button type="button" data-svc="mentoria" aria-pressed="false"><b>Mentoría Premium</b><span>4 semanas, $1.200.000 COP</span></button>
+          <button type="button" data-svc="empresarial" aria-pressed="false"><b>Consultoría para empresas</b><span>30 min para definir el alcance</span></button>
+        </div></fieldset>
+        <fieldset><legend>Tema principal</legend><div class="chips" id="ag-temas"></div></fieldset>
+        <fieldset><legend>Día y hora</legend>
+          <div id="ag-auto"><div class="dias" id="ag-dias"></div><div class="horas" id="ag-horas"></div><p class="tz" id="ag-tz"></p></div>
+          <div id="ag-manual" hidden><p style="margin-bottom:14px">La agenda en línea no respondió. Díganos cuándo le queda bien y Joan confirma por WhatsApp.</p><div class="dos"><div><label for="ag-fecha">Fecha</label><input type="date" id="ag-fecha"></div><div><label for="ag-franja">Horario</label><select id="ag-franja"><option>en la mañana</option><option>en la tarde</option></select></div></div></div>
+        </fieldset>
+        <fieldset style="margin:0"><legend>Sus datos</legend><div class="dos">
+          <div class="f"><label for="ag-nombre">Nombre</label><input id="ag-nombre" autocomplete="name"></div>
+          <div class="f"><label for="ag-wa">WhatsApp con indicativo</label><input id="ag-wa" type="tel" autocomplete="tel" placeholder="+57 …"></div>
+          <div class="f"><label for="ag-email">Correo (opcional)</label><input id="ag-email" type="email" autocomplete="email"></div>
+          <div class="f"><label for="ag-pais">País</label><select id="ag-pais"></select></div>
+          <div class="f t" id="ag-pago"><label for="ag-metodo">Medio de pago</label><select id="ag-metodo"><option>Bancolombia</option><option>Nequi</option><option value="Stripe">Tarjeta internacional (Stripe)</option></select></div>
+          <div class="f t"><label for="ag-reto">¿Qué quiere lograr? (opcional)</label><textarea id="ag-reto" rows="3"></textarea></div>
         </div>
-        <p style="margin-top:14px;font-size:11px;color:var(--t3)">joantorres9@gmail.com · +57 320 634 8574<br>Medellín, Colombia</p>
+        <label class="ok" for="ag-cuenta"><input type="checkbox" id="ag-cuenta"><span>Ya uso la app DIZGO</span></label>
+        <input class="trampa" id="ag-web" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"></fieldset>
       </div>
-      <div class="fc">
-        <h4>App</h4>
-        <a href="https://app.dizgo.app">Iniciar Sesión</a>
-        <a href="#app">Módulos PHVA</a>
-        <a href="#precios">Planes</a>
-        <a href="#diferenciadores">¿Por qué DIZGO?</a>
-      </div>
-      <div class="fc">
-        <h4>Aprender</h4>
-        <a href="#academia">Academia</a>
-        <a href="/blog/">Blog</a>
-        <a href="#mundo">Pulso Global</a>
-        <a href="#diagnostico">Diagnóstico</a>
-        <a href="https://app.dizgo.app/simulador">Calculadora de Precios</a>
-        <a href="#comunidad">Comunidad WA</a>
-      </div>
-      <div class="fc">
-        <h4>Servicios</h4>
-        <a href="#consultoria">Consultoría</a>
-        <a href="#agendar">Agendar asesoría</a>
-        <a href="#agendar" onclick="elegirServicio('mentoria')">Mentoría Premium</a>
-        <a href="#agendar" onclick="elegirServicio('diagnostico')">Diagnóstico Express</a>
-        <a href="https://www.linkedin.com/in/joantorres9" target="_blank">LinkedIn Joan</a>
-      </div>
+      <aside><div>
+        <img src="/assets/img/joan-torres-560.webp" width="144" height="144" loading="lazy" alt="">
+        <p class="ag-t" style="margin:14px 0 0">Su reserva</p>
+        <dl id="ag-resumen"></dl>
+        <button class="b b-1" type="submit" id="ag-enviar">Reservar mi sesión</button>
+        <p class="aviso" id="ag-aviso" role="alert"></p>
+        <p class="fuente">Al reservar acepta la <a href="https://app.dizgo.app/privacidad" target="_blank" rel="noopener">política de privacidad</a>. Los datos de pago se envían al confirmar.</p>
+      </div></aside>
+    </form>
+    <div class="ag" id="ag-listo" style="display:block" hidden><div class="listo">
+      <h3 style="font-size:26px">Su sesión quedó reservada</h3><p style="margin-top:8px" id="ok-cuando"></p>
+      <p class="cod" id="ok-cod"></p>
+      <p>Avísele a Joan por WhatsApp para confirmar y recibir el enlace de Teams.</p>
+      <div class="bs"><a class="b b-3" id="ok-wa" target="_blank" rel="noopener" href="https://wa.me/573244044773">Confirmar por WhatsApp</a><a class="b b-2" id="ok-gcal" target="_blank" rel="noopener" href="#agendar">Google Calendar</a><button class="b b-2" type="button" id="ok-ics">Outlook o Apple</button></div>
+      <p style="margin-top:20px"><button type="button" class="b b-2" id="ok-otra">Hacer otra reserva</button></p>
+    </div></div>
+  </div>
+</section>
+
+<section class="sec" id="app">
+  <div class="w" id="precios">
+    <div class="cab"><h2>La app para ver sus números cada día</h2><p>Conecte su tienda y consulte costos, pedidos y ganancia en un solo tablero. Sin contratos: cancela cuando quiera.</p></div>
+    <div class="app-s"><div class="plan"><h3>Explorador</h3><p class="pr">Gratis</p><p class="per">Para siempre</p><ul><li>Tablero básico de 1 tienda</li><li>Punto de equilibrio</li><li>Primer módulo de la academia</li><li>Comunidad de WhatsApp</li></ul><a class="b b-2" href="https://app.dizgo.app/auth/registro">Crear cuenta gratis</a></div><div class="plan"><h3>Emprendedor</h3><p class="pr"><span data-cop="89000">$89.000</span></p><p class="per">COP al mes. <span data-eq="89000"></span></p><ul><li>1 tienda con todos los módulos</li><li>Integración con Dropi: pedidos y wallet</li><li>Estado de resultados mensual y alertas</li><li>Academia completa</li><li>Hasta 3 usuarios</li></ul><a class="b b-3" href="https://app.dizgo.app/auth/registro">Empezar con Emprendedor</a></div><div class="plan"><h3>Empresarial</h3><p class="pr"><span data-cop="249000">$249.000</span></p><p class="per">COP al mes. <span data-eq="249000"></span></p><ul><li>Hasta 5 tiendas y usuarios ilimitados</li><li>Integración con Meta Ads</li><li>Reportes gerenciales para exportar</li><li>Una hora de arranque con Joan</li><li>Soporte prioritario</li></ul><a class="b b-2" href="https://app.dizgo.app/auth/registro">Empezar con Empresarial</a></div></div>
+    <div class="acad" id="academia"><div><h3>Academia de e-commerce</h3><p style="margin-top:6px">Seis módulos para aprender a manejar costos, precios, logística e indicadores. El primero es gratuito con su cuenta.</p></div><a class="b b-2" href="https://app.dizgo.app">Entrar a la academia</a></div>
+  </div>
+</section>
+
+<section class="sec niebla" id="comunidad">
+  <div class="w">
+    <div class="cab"><h2>Aprenda con ejemplos y cifras</h2></div>
+    <ul class="blog"><li><a href="/blog/posts/costo-real-cobrar-venta-online-colombia.html"><time datetime="2026-10-05">5 oct 2026</time>Cuánto cuesta de verdad cobrar una venta en línea en Colombia</a></li><li><a href="/blog/posts/aranceles-ecommerce-latam-2026.html"><time datetime="2026-07-28">28 jul 2026</time>Aranceles de e-commerce 2026: Colombia, Ecuador, México y Perú</a></li><li><a href="/blog/posts/punto-equilibrio-dropshipping.html"><time datetime="2026-07-26">26 jul 2026</time>Cómo calcular el punto de equilibrio real en dropshipping</a></li><li><a href="/blog/posts/tiktok-shop-colombia-2026.html"><time datetime="2026-07-26">26 jul 2026</time>TikTok Shop en Colombia: lo que dicen las cifras</a></li></ul>
+    <p style="margin-top:20px"><a class="enl" href="/blog/">Ver todo el blog</a></p>
+    <div class="redes">
+      <div><h2 style="font-size:30px">Converse con Joan en redes</h2><p style="margin-top:12px">Comente, pregunte y proponga el próximo tema.</p>
+        <ul>
+          <li><a href="https://www.instagram.com/joan.torres.m/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.2 6.8h.01"/></svg>Instagram<span>@joan.torres.m</span></a></li>
+          <li><a href="https://www.tiktok.com/@joan.torres.m" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.500 2h-3.300v13.400a2.700 2.700 0 1 1-2.700-2.700c.300 0 .500 0 .800.100V9.400a6.100 6.100 0 1 0 5.200 6V8.600a7.500 7.500 0 0 0 4.300 1.400V6.700a4.300 4.300 0 0 1-4.300-4.700z"/></svg>TikTok<span>@joan.torres.m</span></a></li>
+          <li><a href="https://www.linkedin.com/in/joantorres9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.900 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.200 8.700h3.400V21H3.200zM9 8.700h3.300v1.700a3.600 3.600 0 0 1 3.300-1.900c3.500 0 4.200 2.200 4.200 5.300V21h-3.400v-6.400c0-1.500 0-3.100-1.900-3.100s-2.200 1.500-2.200 3V21H9z"/></svg>LinkedIn<span>joantorres9</span></a></li>
+          <li><a href="https://wa.me/573244044773?text=Hola%2C%20Joan.%20Quiero%20unirme%20a%20la%20comunidad%20DIZGO" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A9.9 9.9 0 1 0 12 2zm0 18a8 8 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.5-6c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.600 6.600 0 0 1-3.300-2.900c-.200-.400.200-.400.700-1.300a.400.400 0 0 0 0-.400l-.800-1.800c-.200-.500-.400-.400-.600-.400h-.500a1 1 0 0 0-.700.300 2.900 2.900 0 0 0-.900 2.200 5 5 0 0 0 1.100 2.700 11.500 11.500 0 0 0 4.400 3.900c1.600.700 2.300.800 3.100.600.500-.100 1.500-.600 1.700-1.200s.200-1.100.100-1.200-.200-.200-.500-.300z"/></svg>Comunidad de WhatsApp<span>Unirme</span></a></li>
+        </ul></div>
+      <div><div class="carr" tabindex="0" role="region" aria-label="Publicación de Instagram sobre costos ocultos"><img src="/assets/ig/costos-ocultos/01.webp" width="600" height="750" loading="lazy" alt="Lámina 1 de la publicación de Instagram sobre costos ocultos"><img src="/assets/ig/costos-ocultos/02.webp" width="600" height="750" loading="lazy" alt="Lámina 2 de la publicación de Instagram sobre costos ocultos"><img src="/assets/ig/costos-ocultos/03.webp" width="600" height="750" loading="lazy" alt="Lámina 3 de la publicación de Instagram sobre costos ocultos"><img src="/assets/ig/costos-ocultos/04.webp" width="600" height="750" loading="lazy" alt="Lámina 4 de la publicación de Instagram sobre costos ocultos"><img src="/assets/ig/costos-ocultos/05.webp" width="600" height="750" loading="lazy" alt="Lámina 5 de la publicación de Instagram sobre costos ocultos"><img src="/assets/ig/costos-ocultos/06.webp" width="600" height="750" loading="lazy" alt="Lámina 6 de la publicación de Instagram sobre costos ocultos"><img src="/assets/ig/costos-ocultos/07.webp" width="600" height="750" loading="lazy" alt="Lámina 7 de la publicación de Instagram sobre costos ocultos"></div><p class="fuente" style="margin-top:6px">Publicación de Instagram: costos ocultos</p></div>
     </div>
-    <div class="fbot">
-      <span>© 2025 DIZGO · Joan Alexander Torres Marín · Todos los derechos reservados</span>
-      <span>Construido con ❤️ en Medellín, Colombia · www.dizgo.app</span>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="w"><div class="cab" style="margin-bottom:28px"><h2>Preguntas frecuentes</h2></div><div class="faq"><details><summary>¿La llamada de orientación tiene algún costo?</summary><p>No. Son 30 minutos por Microsoft Teams para entender su caso y decirle cuál es la mejor ruta. Usted decide después si continúa.</p></details><details><summary>¿Tengo que vender por internet para trabajar con Joan?</summary><p>No. También acompaña a tiendas físicas y empresas que quieren ordenar sus procesos, conocer sus costos o sumar el canal digital.</p></details><details><summary>¿Los simuladores guardan mis datos?</summary><p>Los cálculos se hacen en su navegador. Solo se guarda el resultado cuando usted deja su nombre y WhatsApp, y autoriza el contacto.</p></details><details><summary>¿Atienden fuera de Colombia?</summary><p>Sí. Las sesiones son virtuales y la agenda muestra las horas en su zona horaria. Los precios se cobran en pesos colombianos o su equivalente.</p></details><details><summary>¿Cómo se paga?</summary><p>En Colombia, por Bancolombia o Nequi. Desde otros países, con tarjeta por Stripe. Los datos de pago llegan por WhatsApp al confirmar la sesión.</p></details></div></div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="w">
+    <div>
+      <div><a class="logo" href="/"><i>D</i>DIZGO</a><p>Rentabilidad, costos y procesos para negocios que venden en línea, en tienda o en ambos.</p><p style="margin-top:12px">Medellín, Colombia</p></div>
+      <div><h2>Empezar</h2><a href="#simuladores">Simuladores</a><a href="#consultoria">Servicios</a><a href="#agendar">Agendar</a><a href="#precios">Planes de la app</a></div>
+      <div><h2>Aprender</h2><a href="/blog/">Blog</a><a href="#academia">Academia</a><a href="#mundo">Cifras del sector</a><a href="https://app.dizgo.app">Entrar a la app</a></div>
+      <div><h2>Contacto</h2><a href="https://wa.me/573244044773" target="_blank" rel="noopener">WhatsApp +57 324 404 4773</a><a href="https://www.instagram.com/joan.torres.m/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@joan.torres.m" target="_blank" rel="noopener">TikTok</a><a href="https://www.linkedin.com/in/joantorres9" target="_blank" rel="noopener">LinkedIn</a></div>
     </div>
+    <div class="fin"><span>© 2026 DIZGO</span><a href="https://app.dizgo.app/privacidad">Política de privacidad</a><span>Los simuladores son una guía y dependen de los datos que usted escribe.</span></div>
   </div>
 </footer>
 
-<!-- ═══ FLOATING BUTTONS ═══ -->
-<div class="floats" id="floats">
-  <button class="fb fb-wa" onclick="window.open('https://wa.me/573244044773?text=Hola%20Joan%2C%20vi%20DIZGO%20y%20quiero%20m%C3%A1s%20info','_blank')">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-    <span class="fb-lbl">WhatsApp DIZGO</span>
-  </button>
-  <a href="https://app.dizgo.app" class="fb fb-app">🚀 <span class="fb-lbl">Entrar App</span></a>
-  <a href="https://app.dizgo.app" class="fb fb-ac">🎓 <span class="fb-lbl">Entrar Academia</span></a>
-  <button class="fb fb-up" id="fbup" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
+<div class="ayuda" id="ayuda">
+  <div class="ayuda-m" id="ayuda-m">
+    <button type="button" id="ay-bot"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></i><span><b>Asesor virtual</b><small>Responde al instante</small></span></button>
+    <a href="https://wa.me/573244044773" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A9.9 9.9 0 1 0 12 2zm0 18a8 8 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.5-6c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.600 6.600 0 0 1-3.300-2.900c-.200-.400.200-.400.700-1.300a.400.400 0 0 0 0-.400l-.800-1.800c-.200-.500-.400-.400-.600-.400h-.500a1 1 0 0 0-.700.300 2.900 2.900 0 0 0-.900 2.200 5 5 0 0 0 1.100 2.700 11.500 11.500 0 0 0 4.400 3.900c1.600.700 2.300.800 3.100.600.500-.100 1.500-.600 1.700-1.200s.200-1.100.100-1.200-.200-.200-.500-.300z"/></svg></i><span><b>WhatsApp</b><small>+57 324 404 4773</small></span></a>
+    <a href="#agendar"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 2.8V7M16 2.8V7"/></svg></i><span><b>Agendar sesión</b><small>Primera llamada gratis</small></span></a>
+    <a href="https://app.dizgo.app"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg></i><span><b>Entrar a la app</b><small>Tablero y academia</small></span></a>
+  </div>
+  <button type="button" class="ayuda-b" id="ayuda-b" aria-expanded="false" aria-controls="ayuda-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="2.8" y="13" width="4.4" height="6.2" rx="1.8"/><rect x="16.8" y="13" width="4.4" height="6.2" rx="1.8"/><path d="M19 19.2c0 1.6-1.6 2.3-3.4 2.3h-2.1"/></svg>¿Necesita ayuda?</button>
 </div>
-
-<script>
-// ── NAV SCROLL + BANNER OFFSET ──
-const nav = document.getElementById('nav');
-const fbup = document.getElementById('fbup');
-let bannerH = document.getElementById('banner').offsetHeight;
-nav.style.top = bannerH + 'px';
-fbup.style.opacity = '0';
-fbup.style.transition = 'opacity .3s';
-window.addEventListener('scroll', () => {
-  const sc = window.scrollY > 40;
-  nav.classList.toggle('sc', sc);
-  fbup.style.opacity = window.scrollY > 500 ? '1' : '0';
-});
-document.getElementById('bannerClose').addEventListener('click', () => {
-  nav.style.top = '0px';
-  bannerH = 0;
-});
-
-// ── MOBILE MENU ──
-function toggleMM(){ document.getElementById('mm').classList.toggle('open'); }
-
-// ── PAÍS / MONEDA DEL VISITANTE (detección por IP, no pide permiso de ubicación) ──
-// Los precios reales se cobran en COP (Stripe/Wompi) — esto solo cambia cómo se MUESTRAN,
-// para que un visitante en México vea el valor en USD (más "portable") con un badge de
-// referencia en pesos mexicanos, en vez de forzarlo a pensar en pesos colombianos.
-const PAISES_MONEDA = {
-  COL:{ nombre:'Colombia',    bandera:'🇨🇴', moneda:'COP', locale:'es-CO', decimales:0, usdAprox:4000 },
-  ECU:{ nombre:'Ecuador',     bandera:'🇪🇨', moneda:'USD', locale:'en-US', decimales:2, usdAprox:1 },
-  MEX:{ nombre:'México',      bandera:'🇲🇽', moneda:'MXN', locale:'es-MX', decimales:2, usdAprox:17 },
-  PER:{ nombre:'Perú',        bandera:'🇵🇪', moneda:'PEN', locale:'es-PE', decimales:2, usdAprox:3.7 },
-  CHL:{ nombre:'Chile',       bandera:'🇨🇱', moneda:'CLP', locale:'es-CL', decimales:0, usdAprox:950 },
-  ARG:{ nombre:'Argentina',   bandera:'🇦🇷', moneda:'ARS', locale:'es-AR', decimales:0, usdAprox:1200 },
-  CRI:{ nombre:'Costa Rica',  bandera:'🇨🇷', moneda:'CRC', locale:'es-CR', decimales:0, usdAprox:520 },
-  PRY:{ nombre:'Paraguay',    bandera:'🇵🇾', moneda:'PYG', locale:'es-PY', decimales:0, usdAprox:7300 },
-  VEN:{ nombre:'Venezuela',   bandera:'🇻🇪', moneda:'VES', locale:'es-VE', decimales:2, usdAprox:0 },
-  ESP:{ nombre:'España',      bandera:'🇪🇸', moneda:'EUR', locale:'es-ES', decimales:2, usdAprox:.92 },
-  GTM:{ nombre:'Guatemala',   bandera:'🇬🇹', moneda:'GTQ', locale:'es-GT', decimales:2, usdAprox:7.8 },
-  PAN:{ nombre:'Panamá',      bandera:'🇵🇦', moneda:'USD', locale:'en-US', decimales:2, usdAprox:1 },
-};
-const ISO_A_CODE_HOME = { CO:'COL',EC:'ECU',MX:'MEX',PE:'PER',CL:'CHL',AR:'ARG',CR:'CRI',PY:'PRY',VE:'VEN',ES:'ESP',GT:'GTM',PA:'PAN' };
-const PRECIO_BASE_COP = { emprendedor:89000, empresarial:249000 };
-let paisVisitante = 'COL';
-// Tasas de cambio en vivo (unidades por 1 USD), servidas por app.dizgo.app/api/tasas con caché
-// de 6h en el servidor. Mientras no responda (o si falla), se usa el usdAprox de cada país como
-// respaldo — nunca se deja de mostrar un precio por depender de un tercero.
-let tasasEnVivo = null;
-
-function tasaUsdDe(p){
-  if(tasasEnVivo && tasasEnVivo[p.moneda]) return tasasEnVivo[p.moneda];
-  return p.usdAprox || 0;
-}
-function formatMonedaHome(valor, code){
-  const p = PAISES_MONEDA[code] || PAISES_MONEDA.COL;
-  const s = new Intl.NumberFormat(p.locale,{style:'currency',currency:p.moneda,minimumFractionDigits:p.decimales,maximumFractionDigits:p.decimales}).format(valor);
-  const m = s.match(/^([\d.,\s]+)\s*([^\d\s]+)$/); // símbolo al final (ej. es-ES) -> moverlo al inicio
-  return m ? `${m[2]} ${m[1]}` : s;
-}
-function copAUsd(valorCOP){ return valorCOP / (tasaUsdDe(PAISES_MONEDA.COL) || 4000); }
-function copAMonedaLocal(valorCOP, code){
-  const p = PAISES_MONEDA[code] || PAISES_MONEDA.COL;
-  const tasa = tasaUsdDe(p);
-  if(!tasa) return null; // sin tasa confiable (ej. hiperinflación no cubierta) -> no se muestra conversión
-  return copAUsd(valorCOP) * tasa;
-}
-
-function actualizarPreciosMoneda(){
-  const p = PAISES_MONEDA[paisVisitante] || PAISES_MONEDA.COL;
-  const nombreEl = document.getElementById('paisAvisoNombre');
-  if(nombreEl) nombreEl.textContent = p.nombre;
-  document.querySelectorAll('.paisDropdownSelect').forEach(s => { s.value = paisVisitante; });
-  const bp = document.getElementById('bpais');
-  if(bp && !bp.dataset.tocado && PAISES_MONEDA[paisVisitante]) bp.value = paisVisitante;
-
-  ['emprendedor','empresarial'].forEach(plan=>{
-    const cop = PRECIO_BASE_COP[plan];
-    const usd = copAUsd(cop);
-    const cap = plan.charAt(0).toUpperCase()+plan.slice(1);
-    const usdEl = document.getElementById('precio'+cap+'USD');
-    const localEl = document.getElementById('precio'+cap+'Local');
-    if(usdEl) usdEl.innerHTML = `~$${Math.round(usd)} <span style="font-size:16px;color:var(--t2)">USD</span>`;
-    if(localEl){
-      if(p.moneda === 'USD'){
-        localEl.style.display = 'none';
-      } else {
-        const localVal = copAMonedaLocal(cop, paisVisitante);
-        localEl.style.display = 'inline-flex';
-        localEl.textContent = localVal !== null ? `${p.bandera} ${formatMonedaHome(localVal, paisVisitante)}` : `${p.bandera} Referencia en ${p.moneda} al pagar`;
-      }
-    }
-  });
-}
-
-function cambiarPaisVisitante(code){
-  if(!PAISES_MONEDA[code]) return;
-  paisVisitante = code;
-  localStorage.setItem('dizgo_pais_visitante', code);
-  actualizarPreciosMoneda();
-  document.getElementById('paisDropdownWrap').style.display = 'none';
-}
-
-function togglePaisDropdown(){
-  const w = document.getElementById('paisDropdownWrap');
-  w.style.display = w.style.display === 'none' ? 'block' : 'none';
-}
-
-(function initPaisVisitante(){
-  const opciones = Object.entries(PAISES_MONEDA).map(([code,p])=>`<option value="${code}">${p.bandera} ${p.nombre}</option>`).join('');
-  document.querySelectorAll('.paisDropdownSelect').forEach(s => { s.innerHTML = opciones; });
-  actualizarPreciosMoneda();
-
-  const guardado = localStorage.getItem('dizgo_pais_visitante');
-  if(guardado && PAISES_MONEDA[guardado]){ paisVisitante = guardado; actualizarPreciosMoneda(); return; }
-  fetch('https://ipwho.is/').then(r=>r.json()).then(d=>{
-    const code = d && d.country_code ? ISO_A_CODE_HOME[d.country_code] : null;
-    if(code){ paisVisitante = code; actualizarPreciosMoneda(); }
-  }).catch(()=>{ /* si falla la detección, se queda en Colombia por defecto */ });
-})();
-
-(function cargarTasasEnVivo(){
-  const TASAS_CACHE_KEY = 'dizgo_tasas_cache';
-  const TASAS_CACHE_TTL_MS = 6*60*60*1000; // 6 horas, igual que la caché del backend
-  try{
-    const cache = localStorage.getItem(TASAS_CACHE_KEY);
-    if(cache){
-      const { rates, ts } = JSON.parse(cache);
-      if(rates && Date.now()-ts < TASAS_CACHE_TTL_MS){ tasasEnVivo = rates; actualizarPreciosMoneda(); return; }
-    }
-  } catch(e){ /* caché corrupta, se ignora y se refresca */ }
-  fetch('https://app.dizgo.app/api/tasas').then(r=>r.json()).then(d=>{
-    if(d && d.rates){
-      tasasEnVivo = d.rates;
-      localStorage.setItem(TASAS_CACHE_KEY, JSON.stringify({ rates:d.rates, ts:Date.now() }));
-      actualizarPreciosMoneda();
-    }
-  }).catch(()=>{ /* si falla, se queda con el usdAprox de cada país */ });
-})();
-
-// ── HERO CHART ──
-const hvals = [42,58,71,63,85,92,78];
-const hcols = ['#2DD4A0','#2DD4A0','#E8A020','#2DD4A0','#E8A020','#2DD4A0','#4A9EF5'];
-const hc = document.getElementById('hchart');
-if(hc){ const mx = Math.max(...hvals); hvals.forEach((v,i)=>{ const b=document.createElement('div'); b.className='cb'; b.style.cssText=`flex:1;height:${v/mx*100}%;background:${hcols[i]};opacity:.85`; hc.appendChild(b); }); }
-
-// ── FADE OBSERVER ──
-const fuEls = document.querySelectorAll('.fu');
-const obs = new IntersectionObserver(e=>e.forEach(x=>{ if(x.isIntersecting) x.target.classList.add('vis'); }),{threshold:.08});
-fuEls.forEach(el=>obs.observe(el));
-
-// ── APP SCREENS ──
-const screens = {
-  p:`<div class="mbadge">📋 PLANEAR</div><div style="font-family:'Manrope',sans-serif;font-size:16px;font-weight:700;margin-bottom:12px">Estructura de Costos Fijos</div>
-    <div class="row-item"><span>Arriendo</span><span style="color:var(--gold);font-weight:700">$800.000</span></div>
-    <div class="row-item"><span>Plataforma Dropi</span><span style="color:var(--gold);font-weight:700">$420.000</span></div>
-    <div class="row-item"><span>Nómina equipo</span><span style="color:var(--gold);font-weight:700">$3.200.000</span></div>
-    <div class="row-item"><span>Meta Ads (mín)</span><span style="color:var(--gold);font-weight:700">$2.000.000</span></div>
-    <div style="display:flex;justify-content:space-between;padding:10px 12px;background:rgba(232,160,32,.08);border:1px solid rgba(232,160,32,.2);border-radius:8px;font-size:13px;margin-top:4px"><strong>Total Costos Fijos</strong><strong style="color:var(--gold)">$7.420.000</strong></div>
-    <div style="margin-top:12px;padding:10px;background:rgba(45,212,160,.06);border:1px solid rgba(45,212,160,.15);border-radius:8px;font-size:11px;color:var(--grn2)">✓ Necesitas 94 pedidos entregados para cubrir costos este mes.</div>`,
-  h:`<div class="mbadge" style="background:rgba(45,212,160,.09);border-color:rgba(45,212,160,.18);color:var(--grn2)">⚡ HACER</div><div style="font-family:'Manrope',sans-serif;font-size:16px;font-weight:700;margin-bottom:12px">Reconciliación de Pedidos</div>
-    <div class="row-item"><span>📣 Meta Ads reporta</span><span style="color:var(--blue2);font-weight:700">300 ventas</span></div>
-    <div class="row-item"><span>🛒 Entraron a Shopify</span><span style="color:var(--gold);font-weight:700">290 <span style="color:var(--red2);font-size:11px">−10</span></span></div>
-    <div class="row-item"><span>🚚 Pasaron a Dropi</span><span style="color:var(--gold);font-weight:700">230 <span style="color:var(--red2);font-size:11px">−60</span></span></div>
-    <div class="row-item" style="background:rgba(240,92,92,.06)"><span>🕵️ Pedidos identificados sin despachar</span><span style="color:var(--red2);font-weight:700">60</span></div>
-    <div style="margin-top:10px;padding:10px;background:rgba(232,160,32,.06);border:1px solid rgba(232,160,32,.15);border-radius:8px;font-size:11px;color:var(--gold)">💰 Cruce por teléfono y fecha: 60 pedidos que nunca llegaron a Dropi. Es dinero que ya pagaste en pauta.</div>`,
-  v:`<div class="mbadge" style="background:rgba(74,158,245,.09);border-color:rgba(74,158,245,.18);color:var(--blue2)">🔍 VERIFICAR</div><div style="font-family:'Manrope',sans-serif;font-size:16px;font-weight:700;margin-bottom:12px">PyG — Planeado vs Real</div>
-    <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:5px;padding:7px 0;border-bottom:1px solid var(--b1);font-size:10px;color:var(--t3);font-weight:700"><span>CONCEPTO</span><span style="text-align:right">PLAN</span><span style="text-align:right">REAL</span></div>
-    <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:5px;padding:9px 0;border-bottom:1px solid var(--b1);font-size:13px"><span>Ingresos</span><span style="text-align:right;color:var(--t2)">$8M</span><span style="text-align:right;color:var(--grn2);font-weight:700">$9.2M↑</span></div>
-    <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:5px;padding:9px 0;border-bottom:1px solid var(--b1);font-size:13px"><span>Costos Fijos</span><span style="text-align:right;color:var(--t2)">$7.4M</span><span style="text-align:right;color:var(--gold);font-weight:700">$7.8M↑</span></div>
-    <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:5px;padding:9px 0;border-bottom:1px solid var(--b1);font-size:13px"><span>Devoluciones</span><span style="text-align:right;color:var(--t2)">18%</span><span style="text-align:right;color:var(--red2);font-weight:700">22%↑</span></div>
-    <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:5px;padding:9px 8px;background:rgba(232,160,32,.06);border-radius:8px;font-size:13px;margin-top:4px"><strong>Margen Neto</strong><span style="text-align:right;color:var(--t2)">18%</span><span style="text-align:right;color:var(--gold);font-weight:700">16.2%</span></div>`,
-  a:`<div class="mbadge" style="background:rgba(155,107,255,.09);border-color:rgba(155,107,255,.18);color:var(--pur)">🎯 ACTUAR</div><div style="font-family:'Manrope',sans-serif;font-size:16px;font-weight:700;margin-bottom:12px">Diagnóstico Automático</div>
-    <div style="padding:10px;background:rgba(240,92,92,.06);border:1px solid rgba(240,92,92,.15);border-radius:9px;margin-bottom:8px"><div style="color:var(--red2);font-weight:700;font-size:10px;margin-bottom:3px">🚨 URGENTE</div><div style="font-size:12px;color:var(--t2)">Devoluciones +4pp. Servientrega 31% retorno esta semana. Considerar Coordinadora para tu zona.</div></div>
-    <div style="padding:10px;background:rgba(232,160,32,.06);border:1px solid rgba(232,160,32,.15);border-radius:9px;margin-bottom:8px"><div style="color:var(--gold);font-weight:700;font-size:10px;margin-bottom:3px">⚠️ AJUSTAR</div><div style="font-size:12px;color:var(--t2)">CPA "Producto 3" llegó a $18.000. Límite: $14.000. Pausar o cambiar creativo.</div></div>
-    <div style="padding:10px;background:rgba(45,212,160,.06);border:1px solid rgba(45,212,160,.15);border-radius:9px"><div style="color:var(--grn2);font-weight:700;font-size:10px;margin-bottom:3px">✅ OPORTUNIDAD</div><div style="font-size:12px;color:var(--t2)">Masajeador Premium: margen 34% + CTR 4.2%. Escalar presupuesto 40%.</div></div>`,
-  m:`<div class="mbadge" style="background:rgba(155,107,255,.09);border-color:rgba(155,107,255,.18);color:var(--pur)">🏪 MULTI-TIENDA</div><div style="font-family:'Manrope',sans-serif;font-size:16px;font-weight:700;margin-bottom:12px">Panel de Tiendas</div>
-    <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 13px;background:rgba(45,212,160,.06);border:1px solid rgba(45,212,160,.18);border-radius:9px;margin-bottom:7px"><div><div style="font-size:13px;font-weight:700">Tienda CO</div><div style="font-size:10px;color:var(--t3)">3 usuarios</div></div><span style="color:var(--grn2);font-size:11px;font-weight:700">🟢 Activa</span></div>
-    <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 13px;background:rgba(74,158,245,.06);border:1px solid rgba(74,158,245,.18);border-radius:9px;margin-bottom:7px"><div><div style="font-size:13px;font-weight:700">Tienda EC</div><div style="font-size:10px;color:var(--t3)">1 usuario</div></div><span style="color:var(--blue2);font-size:11px;font-weight:700">🔵 Beta</span></div>
-    <div style="padding:10px;background:rgba(232,160,32,.06);border:1px solid rgba(232,160,32,.15);border-radius:9px;font-size:11px;color:var(--gold);margin-top:4px">💡 Superadmin Joan: gestión total de todas las tiendas desde un panel.</div>`
-};
-document.getElementById('sc').innerHTML = screens.p;
-function setF(el, k){
-  document.querySelectorAll('.fi').forEach(f=>f.classList.remove('act'));
-  el.classList.add('act');
-  document.getElementById('sc').innerHTML = screens[k];
-}
-
-// ── PULSO GLOBAL — cifras reales, cada una con su fuente citada ──
-// Investigado y verificado manualmente (búsqueda + lectura de fuentes primarias).
-// Al actualizar, cambia también PULSO_FECHA más abajo.
-const PULSO_FECHA = '27 de julio de 2026';
-
-// Datos país por país dentro de LATAM — de cámaras/observatorios oficiales de cada país.
-// growthPct se usa en el gráfico comparativo: es un cálculo interno de la propia fuente
-// (delta/base), por eso es seguro compararlo entre países aunque una fuente no aclare
-// si su cifra base está en USD o en moneda local -- el porcentaje no depende de esa unidad.
-const PAISES_LATAM = {
-  COL:{ nombre:'Colombia', bandera:'🇨🇴', growthPct:12.5,
-    stats:[
-      {val:'370,5M', lbl:'Transacciones online en Colombia en 2023', src:'Observatorio eCommerce — MinTIC', url:'https://observatorioecommerce.mintic.gov.co/portal/'},
-      {val:'+12,5%', lbl:'Crecimiento del valor transaccionado, 2023 vs. 2022', src:'Observatorio eCommerce — MinTIC', url:'https://observatorioecommerce.mintic.gov.co/portal/'},
-      {val:'5,3M', lbl:'Micronegocios colombianos analizados en el Informe de Coyuntura (datos DANE)', src:'Cámara Colombiana de Comercio Electrónico (CCCE)', url:'https://ccce.org.co/'},
-    ],
-    logistica:{ lideres:['Inter Rapidísimo','Servientrega','Envía (Colvanes)'], src:'Enviame.io', url:'https://enviame.io/empresas-de-ultima-milla-en-colombia/' },
-    arancel:{ resumen:'De minimis US$200 FOB. Debajo: exento de IVA, solo arancel courier (~10%). Encima: 19% IVA + arancel 0–35% según partida.', destacado:'La Corte Constitucional (Sentencia C-079/2026) tumbó el intento de bajar el umbral — sigue en US$200.', src:'DIAN', url:'https://www.dian.gov.co/' },
-  },
-  ECU:{ nombre:'Ecuador', bandera:'🇪🇨', growthPct:22,
-    stats:[
-      {val:'US$4.618M', lbl:'E-commerce bancarizado en Ecuador en 2024, +22% vs. 2023', src:'CECE + Universidad Espíritu Santo (7ª medición)', url:'https://cece.ec/'},
-      {val:'81,1M', lbl:'Transacciones de e-commerce en 2024 (+6,1M vs. 2023)', src:'CECE + UEES', url:'https://cece.ec/'},
-      {val:'US$6.500M', lbl:'Proyección de facturación total para 2025', src:'CECE + UEES', url:'https://cece.ec/'},
-    ],
-    logistica:{ lideres:['Servientrega Ecuador','Laar Courier','Speed','Tramaco'], src:'Investigación DIZGO', url:null },
-    arancel:{ resumen:'Courier: arancel FIJO de USD $20 por paquete (reforma 2025). Correo postal: libre de arancel. Límite anual personal: US$1.600.', destacado:'Antes de 2025 el courier no pagaba arancel — ahora sí, plano, sin importar el valor del paquete.', src:'SENAE', url:'https://www.aduana.gob.ec/servicio-al-ciudadano/envios-courier-postal/' },
-  },
-  MEX:{ nombre:'México', bandera:'🇲🇽', growthPct:20,
-    stats:[
-      {val:'$789.700M MXN', lbl:'Venta online minorista en México en 2024, +20% anual', src:'AMVO — Estudio de Venta Online 2025', url:'https://blog.amvo.org.mx/publicaciones/estudio-sobre-venta-online-en-mexico-2025'},
-      {val:'67M+', lbl:'Mexicanos que compran en línea', src:'AMVO', url:'https://blog.amvo.org.mx/publicaciones/estudio-sobre-venta-online-en-mexico-2025'},
-      {val:'69%', lbl:'Del tráfico de e-commerce viene de celular', src:'AMVO', url:'https://blog.amvo.org.mx/publicaciones/estudio-sobre-venta-online-en-mexico-2025'},
-    ],
-    logistica:{ lideres:['Estafeta','DHL México','FedEx México','99minutos'], src:'Marketing4ecommerce', url:'https://marketing4ecommerce.mx/mejores-empresas-logistica-para-ecommerce-mexico/' },
-    arancel:{ resumen:'De minimis casi eliminado desde ene-2026: 19% arancel + IVA sin importar el monto (países sin TLC). Paquetería simplificada: 33.5% hasta US$2.500/destinatario.', destacado:'El cambio más agresivo de los 4 países — fraccionar envíos para evadirlo ya se considera fraude aduanero.', src:'SAT / DOF', url:'https://blog.cjaduanero.com/reforma-ley-aduanera-2025-mexico/' },
-  },
-  PER:{ nombre:'Perú', bandera:'🇵🇪', growthPct:21.2,
-    stats:[
-      {val:'US$15.600M', lbl:'Movilizados en e-commerce en Perú en 2024, +21,2%', src:'CAPECE — Observatorio Ecommerce', url:'https://www.capece.org.pe/observatorio-ecommerce/'},
-      {val:'5,5% del PBI', lbl:'Participación del e-commerce en el PBI peruano (2,4% en 2019)', src:'CAPECE', url:'https://www.capece.org.pe/observatorio-ecommerce/'},
-      {val:'18,7M', lbl:'Peruanos que compraron en línea en 2024 (55% de la población)', src:'CAPECE', url:'https://www.capece.org.pe/observatorio-ecommerce/'},
-    ],
-    logistica:{ lideres:['Olva Courier','Chazki','99minutos','Shalom'], src:'Ecommercenews Perú', url:'https://www.ecommercenews.pe/logistica/2025/empresas-de-logistica-ecommerce-peru.html/' },
-    arancel:{ resumen:'De minimis US$200 (exento). Entre US$200–2.000: 24% total (4% arancel + IGV). Envíos courier hasta FOB US$2.000 en despacho simplificado.', destacado:'Personas naturales con DNI: máximo 3 compras al año sin superar US$1.000 en total.', src:'SUNAT', url:'https://www.sunat.gob.pe/orientacionaduanera/despsimpimportacion/index.html' },
-  },
-};
-
-const realData = {
-  latam: {
-    stats:[
-      {val:'US$117.000M', lbl:'Ventas retail online en LATAM en 2023, +30% interanual', src:'Infobae / eMarketer', url:'https://www.infobae.com/economia/2024/02/13/e-commerce-america-latina-facturo-usd-117000-millones-en-2023-y-proyectan-que-ese-monto-se-duplicara-en-5-anos/'},
-      {val:'~20%/año', lbl:'Crecimiento proyectado 2024–2027 — el más rápido del mundo, por encima de Asia (7%), EE.UU. (14%) y Europa (12%)', src:'Infobae / eMarketer', url:'https://www.infobae.com/economia/2024/02/13/e-commerce-america-latina-facturo-usd-117000-millones-en-2023-y-proyectan-que-ese-monto-se-duplicara-en-5-anos/'},
-      {val:'~30% + 30%', lbl:'Participación de mercado de Brasil y México, los dos líderes de la región', src:'Infobae / eMarketer', url:'https://www.infobae.com/economia/2024/02/13/e-commerce-america-latina-facturo-usd-117000-millones-en-2023-y-proyectan-que-ese-monto-se-duplicara-en-5-anos/'},
-    ],
-    trends:[
-      {ico:'🚀',bg:'rgba(45,212,160,.1)',col:'#2DD4A0',tipo:'Actualización 2026',txt:'TikTok Shop en Colombia sigue en fase de acceso gradual (sin lanzamiento masivo). Comisiones 5–8% según categoría, frente al 12–15% de Mercado Libre/Amazon. Primeros vendedores facturando $25–50M COP/mes, moda concentra el 60% del volumen.',imp:'Fuente: TikTok Shop Academia, guía 2026',icol:'#2DD4A0',url:'https://tiktokshopacademy.co/blog/tiktok-shop-colombia-guia-2026'},
-    ],
-    cases:[]
-  },
-  na: {
-    stats:[
-      {val:'US$1,19 billones', lbl:'Ventas e-commerce en EE.UU. en 2024 — creció 7,5%, más del doble que el retail total (2,6%)', src:'U.S. Dept. of Commerce, vía Digital Commerce 360', url:'https://www.digitalcommerce360.com/2025/03/03/us-ecommerce-sales-2024/'},
-      {val:'16,1%', lbl:'Del total de ventas retail en EE.UU. ya son online (2024)', src:'U.S. Dept. of Commerce, vía Digital Commerce 360', url:'https://www.digitalcommerce360.com/2025/03/03/us-ecommerce-sales-2024/'},
-      {val:'US$316.600M', lbl:'Norteamérica lidera el comercio transfronterizo global, con 40% de cuota (2024)', src:'Reporte de e-commerce cross-border', url:'https://www.yaguara.co/global-ecommerce-sales-growth/'},
-    ],
-    trends:[
-      {ico:'📈',bg:'rgba(45,212,160,.1)',col:'#2DD4A0',tipo:'Dato verificado',txt:'Adobe registró US$240.800M en ventas online solo en la temporada de fin de año 2024 (nov–dic) en EE.UU., un récord.',imp:'Impacto LATAM: la pauta y logística se saturan en esas fechas — planifica inventario con anticipación',icol:'#2DD4A0',url:'https://us.fashionnetwork.com/news/U-s-2024-online-holiday-sales-to-reach-record-240-8-billion-adobe,1667976.html'},
-    ],
-    cases:[]
-  },
-  eu: {
-    stats:[
-      {val:'€842.000M', lbl:'Facturación B2C de e-commerce en Europa en 2024, +7% vs. 2023 (€784.000M)', src:'Ecommerce Europe / EuroCommerce — Informe Europeo 2025', url:'https://ecommerce-europe.eu/press-item/new-growth-in-european-e-commerce-indicates-sectors-ability-to-adapt-and-reinvent/'},
-      {val:'+4,6%', lbl:'Crecimiento real 2024, ya descontada la inflación', src:'Ecommerce Europe / EuroCommerce — Informe Europeo 2025', url:'https://ecommerce-europe.eu/press-item/new-growth-in-european-e-commerce-indicates-sectors-ability-to-adapt-and-reinvent/'},
-      {val:'+18%', lbl:'Europa del Este fue la subregión de mayor crecimiento en 2024, hasta €20.000M', src:'Ecommerce Europe / EuroCommerce — Informe Europeo 2025', url:'https://ecommerce-europe.eu/press-item/new-growth-in-european-e-commerce-indicates-sectors-ability-to-adapt-and-reinvent/'},
-    ],
-    trends:[
-      {ico:'⚖️',bg:'rgba(240,92,92,.1)',col:'#F05C5C',tipo:'Regulación activa',txt:'La Digital Services Act (DSA) de la UE ya exige transparencia de las plataformas con sus vendedores.',imp:'Impacto LATAM: si exportas a Europa, revisa cumplimiento antes de listar productos',icol:'#F05C5C'},
-    ],
-    cases:[]
-  },
-  asia: {
-    stats:[
-      {val:'>57%', lbl:'Del e-commerce global en ingresos lo genera Asia-Pacífico (2024), impulsado por China', src:'Agregación de datos de mercado 2024–2025 (Craftberry/Netguru)', url:'https://craftberry.co/articles/global-e-commerce-statistics'},
-      {val:'US$3,07 billones', lbl:'Ventas online de China en 2024 — el mercado individual más grande del mundo', src:'Agregación de datos de mercado 2024–2025 (Craftberry/Netguru)', url:'https://craftberry.co/articles/global-e-commerce-statistics'},
-    ],
-    trends:[
-      {ico:'🚀',bg:'rgba(74,158,245,.1)',col:'#4A9EF5',tipo:'Tendencia a vigilar',txt:'El live shopping domina el retail online chino y viene creciendo con fuerza en formatos tipo TikTok Live en otras regiones.',imp:'Impacto LATAM: vale la pena probar formatos de venta en vivo antes que la competencia',icol:'#4A9EF5'},
-    ],
-    cases:[]
-  },
-  africa: {
-    stats:[
-      {val:'US$317.000M', lbl:'Tamaño del mercado e-commerce africano en 2024', src:'IMARC Group', url:'https://www.imarcgroup.com/africa-e-commerce-market'},
-      {val:'13,8%/año', lbl:'Crecimiento proyectado (CAGR) 2025–2033, hasta US$1,02 billones', src:'IMARC Group', url:'https://www.imarcgroup.com/africa-e-commerce-market'},
-      {val:'Nigeria, Kenia, Sudáfrica, Egipto', lbl:'Los 4 mercados que concentran el crecimiento del continente', src:'IMARC Group', url:'https://www.imarcgroup.com/africa-e-commerce-market'},
-    ],
-    trends:[
-      {ico:'📱',bg:'rgba(45,212,160,.1)',col:'#2DD4A0',tipo:'Lección aplicable',txt:'El comercio social africano crece ~27% anual, apalancado en pagos móviles (M-Pesa) sin depender de bancos tradicionales.',imp:'Impacto LATAM: modelo directamente comparable a Nequi/Daviplata en zonas rurales',icol:'#2DD4A0',url:'https://finance.yahoo.com/news/africa-social-commerce-market-databook-085900828.html'},
-    ],
-    cases:[]
-  }
-};
-
-function renderStats(stats) {
-  document.getElementById('statsZone').innerHTML = stats.map(s=>`<div class="stat-card">
-    <div class="stat-val" style="color:var(--gold)">${s.val}</div>
-    <div class="stat-lbl">${s.lbl}</div>
-    <div class="stat-src">📎 <a href="${s.url}" target="_blank" rel="noopener">${s.src}</a></div>
-  </div>`).join('');
-}
-
-let latamChart = null, paisActivo = null;
-function renderPaisBar() {
-  const bar = document.getElementById('paisBar');
-  const pills = ['<button class="filter-pill '+(paisActivo===null?'on':'')+'" onclick="setPais(null)">🌎 Toda la región</button>']
-    .concat(Object.entries(PAISES_LATAM).map(([code,p]) =>
-      `<button class="filter-pill ${paisActivo===code?'on':''}" onclick="setPais('${code}')">${p.bandera} ${p.nombre}</button>`
-    ));
-  bar.innerHTML = pills.join('');
-}
-function renderLatamChart() {
-  const ctx = document.getElementById('chartLatam').getContext('2d');
-  const entries = Object.entries(PAISES_LATAM);
-  if (latamChart) latamChart.destroy();
-  latamChart = new Chart(ctx, {
-    type: 'bar',
-    data: {
-      labels: entries.map(([,p])=>p.bandera+' '+p.nombre),
-      datasets: [{
-        data: entries.map(([,p])=>p.growthPct),
-        backgroundColor: entries.map(([code])=> code===paisActivo ? '#E8A020' : 'rgba(232,160,32,.45)'),
-        borderRadius: 6,
-      }]
-    },
-    options: {
-      plugins:{ legend:{display:false}, tooltip:{ callbacks:{ label: c => `+${c.parsed.y}% de crecimiento interanual` } } },
-      scales:{
-        x:{ grid:{display:false}, ticks:{color:'#8B96A8',font:{size:11}} },
-        y:{ grid:{color:'rgba(255,255,255,.06)'}, ticks:{color:'#8B96A8',font:{size:10}, callback:v=>v+'%'} }
-      },
-      responsive:true, maintainAspectRatio:false
-    }
-  });
-}
-function setPais(code) {
-  paisActivo = code;
-  renderPaisBar();
-  renderLatamChart();
-  renderStats(code ? PAISES_LATAM[code].stats : realData.latam.stats);
-  renderLogAran(code);
-}
-
-function renderLogAran(code) {
-  const zone = document.getElementById('logAranZone');
-  if (!code) { zone.style.display = 'none'; return; }
-  const p = PAISES_LATAM[code];
-  zone.style.display = 'grid';
-  zone.style.gridTemplateColumns = 'repeat(auto-fit,minmax(280px,1fr))';
-  zone.style.gap = '14px';
-  zone.innerHTML = `
-    <div class="stat-card">
-      <div style="font-size:11px;font-weight:700;color:var(--blue2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">🚚 Logística — ${p.nombre}</div>
-      <div style="font-size:13px;color:var(--t1);line-height:1.8">${p.logistica.lideres.map(l=>`<div>• ${l}</div>`).join('')}</div>
-      <div class="stat-src" style="margin-top:10px">📎 ${p.logistica.url ? `<a href="${p.logistica.url}" target="_blank" rel="noopener">${p.logistica.src}</a>` : p.logistica.src}</div>
-    </div>
-    <div class="stat-card">
-      <div style="font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">📦 Aranceles e importación — ${p.nombre}</div>
-      <div style="font-size:13px;color:var(--t1);line-height:1.7;margin-bottom:8px">${p.arancel.resumen}</div>
-      <div style="font-size:12px;color:var(--gold2);background:rgba(232,160,32,.08);border-radius:8px;padding:8px 10px;margin-bottom:8px">⚡ ${p.arancel.destacado}</div>
-      <div class="stat-src">📎 <a href="${p.arancel.url}" target="_blank" rel="noopener">${p.arancel.src}</a></div>
-    </div>
-  `;
-}
-
-function renderCharts(key) {
-  const d = realData[key];
-  const esLatam = key === 'latam';
-
-  document.getElementById('paisBar').style.display = esLatam ? 'flex' : 'none';
-  document.getElementById('chartCard').style.display = esLatam ? 'block' : 'none';
-
-  if (esLatam) {
-    paisActivo = null;
-    renderPaisBar();
-    renderLatamChart();
-    renderStats(realData.latam.stats);
-    renderLogAran(null);
-  } else {
-    if (latamChart) { latamChart.destroy(); latamChart = null; }
-    renderStats(d.stats);
-    document.getElementById('logAranZone').style.display = 'none';
-  }
-
-  const tz = document.getElementById('trendsZone');
-  const trendsHtml = d.trends.map(t=>`<div class="tr-item">
-      <div class="tr-ico" style="background:${t.bg}">${t.ico}</div>
-      <div>
-        <div class="tr-type" style="color:${t.col}">${t.tipo}</div>
-        <div class="tr-txt">${t.txt}</div>
-        <div class="tr-imp" style="color:${t.icol}">${t.imp}${t.url?` · <a href="${t.url}" target="_blank" rel="noopener" style="color:inherit">Ver fuente ↗</a>`:''}</div>
-      </div>
-    </div>`).join('');
-  tz.innerHTML = `<div class="tc" style="max-width:640px;margin:0 auto">
-    <h4>📡 Actualización reciente</h4>
-    ${trendsHtml}
-  </div>`;
-}
-function setCont(el, key) {
-  document.querySelectorAll('.ct').forEach(t=>t.classList.remove('on'));
-  el.classList.add('on');
-  renderCharts(key);
-}
-document.getElementById('pulsoFecha').textContent = 'Última verificación editorial: ' + PULSO_FECHA;
-setTimeout(()=>renderCharts('latam'), 300);
-
-// ── LOS GIGANTES DEL E-COMMERCE (mundo y región) ──
-const GIGANTES = [
-  {nombre:'Alibaba (Taobao+Tmall)', gmv:1406.5, detalle:'El marketplace más grande del mundo por GMV', src:'Oberlo / ECDB, estim. 2024', url:'https://www.oberlo.com/statistics/top-online-marketplaces-worldwide-by-gmv', color:'#F05C5C'},
-  {nombre:'Amazon', gmv:435.7, detalle:'La operación más diversificada globalmente', src:'Oberlo / ECDB, estim. 2024', url:'https://www.oberlo.com/statistics/top-online-marketplaces-worldwide-by-gmv', color:'#4A9EF5'},
-  {nombre:'MercadoLibre', gmv:51.5, detalle:'Líder de LATAM — +15% interanual, 100M+ compradores únicos', src:'Resultados financieros oficiales MercadoLibre', url:'https://news.mercadolibre.com/en/financial-results-fourth-quarter-2024', color:'#E8A020'},
-];
-
-new Chart(document.getElementById('chartGigantes').getContext('2d'), {
-  type:'bar',
-  data:{
-    labels: GIGANTES.map(g=>g.nombre),
-    datasets:[{ data: GIGANTES.map(g=>g.gmv), backgroundColor: GIGANTES.map(g=>g.color+'BB'), borderColor: GIGANTES.map(g=>g.color), borderWidth:1, borderRadius:6 }]
-  },
-  options:{
-    indexAxis:'y',
-    plugins:{ legend:{display:false}, tooltip:{ callbacks:{ label:c=>`US$${c.parsed.x.toLocaleString('es-CO')} mil millones GMV` } } },
-    scales:{
-      x:{ grid:{color:'rgba(255,255,255,.06)'}, ticks:{color:'#8B96A8',font:{size:10}, callback:v=>'$'+v} },
-      y:{ grid:{display:false}, ticks:{color:'#8B96A8',font:{size:11}} }
-    },
-    responsive:true, maintainAspectRatio:false
-  }
-});
-
-document.getElementById('gigantesStats').innerHTML = GIGANTES.map(g=>`<div class="stat-card">
-  <div class="stat-val" style="color:${g.color}">US$${g.gmv.toLocaleString('es-CO')}B</div>
-  <div class="stat-lbl">${g.nombre} — ${g.detalle}</div>
-  <div class="stat-src">📎 <a href="${g.url}" target="_blank" rel="noopener">${g.src}</a></div>
-</div>`).join('');
-
-document.getElementById('disruptoresText').innerHTML =
-  `<strong>Temu</strong> creció a 105 millones de usuarios activos mensuales en LATAM en el primer semestre de 2025 (+143% interanual) — ` +
-  `en <strong>México ya supera a MercadoLibre en tráfico web</strong> (15,98% vs. 15,16%). ` +
-  `<strong>Shein</strong> pasó los 30 millones de usuarios activos en 2024 (+53%). ` +
-  `En <strong>Colombia</strong>, el 68% de los compradores de 16 a 30 años ya compró o considera comprar en alguna de las dos, y entraron 77 millones de paquetes en 2025 — ` +
-  `mientras las exportaciones textiles locales caían 5,8%. ` +
-  `<span style="color:var(--t3);font-size:12px">Fuentes: Marketing4ecommerce México, El Tiempo/Portafolio.co, cobertura regional Merca20.</span>`;
-
-// ── DIAGNÓSTICO ──
-let scores=[], cq=1;
-function sel(el,v){
-  el.closest('.dq').querySelectorAll('.do').forEach(o=>o.classList.remove('sel'));
-  el.classList.add('sel');
-  scores[cq-1]=v;
-}
-function dNext(){
-  if(scores[cq-1]===undefined) return;
-  if(cq<5){
-    document.querySelector(`.dq[data-q="${cq}"]`).classList.remove('act');
-    cq++;
-    document.querySelector(`.dq[data-q="${cq}"]`).classList.add('act');
-    document.getElementById('dbk').style.display='flex';
-    document.getElementById('dpbar').style.width=(cq/5*100)+'%';
-    document.getElementById('dcount').textContent=`Pregunta ${cq} de 5`;
-    if(cq===5) document.getElementById('dnx').textContent='Ver Mi Resultado →';
-  } else showResult();
-}
-function dPrev(){
-  if(cq>1){
-    document.querySelector(`.dq[data-q="${cq}"]`).classList.remove('act');
-    cq--;
-    document.querySelector(`.dq[data-q="${cq}"]`).classList.add('act');
-    document.getElementById('dpbar').style.width=(cq/5*100)+'%';
-    document.getElementById('dcount').textContent=`Pregunta ${cq} de 5`;
-    if(cq===1) document.getElementById('dbk').style.display='none';
-    document.getElementById('dnx').textContent='Siguiente →';
-  }
-}
-function showResult(){
-  const tot = scores.reduce((a,b)=>a+(b||0),0);
-  const pct = Math.round(tot/15*100);
-  document.getElementById('dbody').style.display='none';
-  document.getElementById('dpbar').style.width='100%';
-  const res=document.getElementById('dres');
-  res.classList.add('show');
-  let em,lv,msg,col;
-  if(pct>=80){em='🏆';lv='Tienda Sólida';col='var(--grn2)';msg='Tienes buenas bases. El siguiente paso es automatizar y escalar. DIZGO puede llevarte al siguiente nivel con datos en tiempo real.';}
-  else if(pct>=55){em='📊';lv='En Desarrollo';col='var(--gold)';msg='Tienes intuición pero falta estructura. Estás dejando dinero sobre la mesa sin saberlo. Con DIZGO en 30 días tendrás claridad total de tu negocio.';}
-  else if(pct>=30){em='⚠️';lv='Zona de Riesgo';col='var(--red2)';msg='Tu tienda opera en modo reactivo. Sin estructura de costos ni punto de equilibrio, estás apostando sin red. Agenda con Joan — es urgente antes de seguir en pauta.';}
-  else{em='🆘';lv='Acción Inmediata';col='var(--red2)';msg='Tu negocio tiene fugas que no ves. Cada día sin estructura es dinero perdido. Una sesión con Joan puede cambiar el rumbo en menos de 2 horas.';}
-  window.dzDiag = { pct, lv }; // viaja como contexto en la reserva de asesoría
-  document.getElementById('remi').textContent=em;
-  document.getElementById('rsc').textContent=pct+'%';
-  document.getElementById('rsc').style.color=col;
-  document.getElementById('rlv').textContent=lv;
-  document.getElementById('rlv').style.color=col;
-  document.getElementById('rmsg').textContent=msg;
-}
-function resetD(){
-  scores=[];cq=1;
-  document.getElementById('dbody').style.display='block';
-  document.getElementById('dres').classList.remove('show');
-  document.querySelectorAll('.dq').forEach(q=>q.classList.remove('act'));
-  document.querySelector('.dq[data-q="1"]').classList.add('act');
-  document.querySelectorAll('.do').forEach(o=>o.classList.remove('sel'));
-  document.getElementById('dpbar').style.width='20%';
-  document.getElementById('dcount').textContent='Pregunta 1 de 5';
-  document.getElementById('dbk').style.display='none';
-  document.getElementById('dnx').textContent='Siguiente →';
-}
-
-</script>
-<script>
-// ── BOOKING — agenda real de asesorías ──
-// Va en su propio <script> a propósito: si otro bloque de la página falla (ej. el CDN de
-// Chart.js no carga), la agenda sigue funcionando.
-// La disponibilidad y las reservas viven en DIZGO App (Supabase, tabla asesorias). Aquí solo se
-// pintan los cupos libres y se envía la reserva; el servidor re-valida el horario antes de guardar.
-// Si la API no responde, el formulario cae a modo manual y la solicitud sale por WhatsApp.
-const API_DZ = /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
-  ? (new URLSearchParams(location.search).get('api') || 'http://localhost:3000')
-  : 'https://app.dizgo.app';
-const WA_DZ = '573244044773';
-const TZ_VIS = (()=>{ try{ return Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Bogota'; }catch(e){ return 'America/Bogota'; } })();
-const SVC_BK = {
-  diagnostico:{ n:'Diagnóstico Express', d:60, p:250000 },
-  mentoria:{ n:'Mentoría Premium — 4 Semanas', d:60, p:1200000 },
-  empresarial:{ n:'Consultoría Empresarial — Llamada de alcance', d:30, p:null },
-};
-// Mismas claves que src/lib/asesorias.ts (TEMAS) en dizgo-app
-const TEMAS_BK = [
-  { k:'rentabilidad', l:'¿Mi tienda es rentable?' },
-  { k:'costos', l:'Costos ocultos y punto de equilibrio' },
-  { k:'precio', l:'Precio y costeo por producto' },
-  { k:'fuga', l:'Pedidos que se pierden (Meta → Shopify → Dropi)' },
-  { k:'caja', l:'Ciclo de caja, devoluciones y wallet' },
-  { k:'pauta', l:'Escalar pauta sin perder margen' },
-  { k:'equipo', l:'Procesos, equipo e indicadores' },
-  { k:'otro', l:'Otro tema' },
-];
-const BK = { svc:'diagnostico', tema:null, dia:null, slot:null, cupos:{}, manual:false, ultima:null, pidiendo:0 };
-const payMsgs = {
-  Bancolombia:'🏦 <strong style="color:var(--grn2)">Bancolombia Ahorros</strong> — Los datos de pago llegan a tu WhatsApp cuando Joan confirme la sesión.',
-  Nequi:'📱 <strong style="color:var(--grn2)">Nequi</strong> — El número Nequi llega a tu WhatsApp cuando Joan confirme la sesión.',
-  Stripe:'💳 <strong style="color:var(--blue2)">Stripe Internacional</strong> — Link de pago seguro en USD/EUR (tarjetas de 135+ países), enviado al confirmar.'
-};
-const fmtCOP = v => '$' + Number(v).toLocaleString('es-CO') + ' COP';
-const horaEn = (iso, tz) => new Date(iso).toLocaleTimeString('es-CO', { timeZone: tz, hour: 'numeric', minute: '2-digit' });
-const fechaLarga = (iso, tz) => { const t = new Date(iso).toLocaleString('es-CO', { timeZone: tz, weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }); return t.charAt(0).toUpperCase() + t.slice(1); };
-const mismaHora = iso => horaEn(iso, TZ_VIS) === horaEn(iso, 'America/Bogota');
-const escH = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-function bkMsg(txt, tipo){
-  const el = document.getElementById('bmsg');
-  el.className = 'bmsg' + (txt ? ' show' : '') + (tipo === 'info' ? ' info' : '');
-  el.textContent = txt || '';
-}
-
-function setBT(el){
-  document.querySelectorAll('.bt').forEach(b=>b.classList.remove('on'));
-  el.classList.add('on');
-  const nuevo = el.dataset.svc || 'diagnostico';
-  if (nuevo !== BK.svc){ BK.svc = nuevo; BK.slot = null; cargarAgenda(); }
-  bkResumen();
-}
-// Usado por las tarjetas de servicios y el diagnóstico: preselecciona y baja a la agenda
-function elegirServicio(k){
-  const el = document.querySelector(`.bt[data-svc="${k}"]`);
-  if (el) setBT(el);
-}
-function setPay(el){
-  document.querySelectorAll('.p-opt').forEach(p=>p.classList.remove('on'));
-  el.classList.add('on');
-  document.getElementById('payinfo').innerHTML = payMsgs[el.dataset.pago] || payMsgs.Bancolombia;
-  bkResumen();
-}
-function setTema(el){
-  document.querySelectorAll('.tchip').forEach(t=>t.classList.remove('on'));
-  el.classList.add('on'); BK.tema = el.dataset.k; bkResumen();
-}
-
-function initBooking(){
-  document.getElementById('btemas').innerHTML = TEMAS_BK.map(t =>
-    `<button type="button" class="tchip" data-k="${t.k}" onclick="setTema(this)">${t.l}</button>`).join('');
-  const sel = document.getElementById('bpais');
-  const PM = (typeof PAISES_MONEDA !== 'undefined') ? PAISES_MONEDA : { COL:{ nombre:'Colombia', bandera:'🇨🇴' } };
-  sel.innerHTML = Object.entries(PM).map(([c,p]) => `<option value="${c}">${p.bandera} ${p.nombre}</option>`).join('')
-    + '<option value="OTRO">🌎 Otro país</option>';
-  sel.value = (typeof paisVisitante !== 'undefined') ? paisVisitante : 'COL';
-  sel.addEventListener('change', () => { sel.dataset.tocado = '1'; });
-  const hoy = new Date(); const f = document.getElementById('bfecha');
-  if (f) f.min = hoy.toISOString().slice(0,10);
-  ['bname','bwa'].forEach(id => document.getElementById(id).addEventListener('input', () => bkMsg('')));
-  cargarAgenda();
-}
-
-async function cargarAgenda(){
-  const pedido = ++BK.pidiendo; // descarta respuestas viejas si el usuario cambia rápido de servicio
-  document.getElementById('bdays').innerHTML = '<div class="skel" style="width:100%"></div>';
-  document.getElementById('bslots').innerHTML = '';
-  try {
-    const r = await fetch(`${API_DZ}/api/public/asesorias/disponibilidad?servicio=${BK.svc}`, { cache: 'no-store' });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const d = await r.json();
-    if (pedido !== BK.pidiendo) return;
-    BK.cupos = d.cupos || {}; BK.manual = false;
-    document.getElementById('bagenda').style.display = '';
-    document.getElementById('bmanual').style.display = 'none';
-    const dias = Object.keys(BK.cupos);
-    if (!BK.dia || !BK.cupos[BK.dia]) BK.dia = dias[0] || null;
-    if (BK.slot && !(BK.cupos[BK.dia] || []).includes(BK.slot)) BK.slot = null;
-    renderDias(); renderSlots(); bkResumen();
-  } catch (e) {
-    if (pedido !== BK.pidiendo) return;
-    BK.manual = true;
-    document.getElementById('bagenda').style.display = 'none';
-    document.getElementById('bmanual').style.display = '';
-    bkResumen();
-  }
-}
-
-function renderDias(){
-  const dias = Object.keys(BK.cupos);
-  const cont = document.getElementById('bdays');
-  if (!dias.length){
-    cont.innerHTML = '<div class="tznote" style="margin:0">No quedan horarios libres en las próximas 3 semanas. Escríbele a Joan por <a href="https://wa.me/'+WA_DZ+'" target="_blank" style="color:var(--grn2)">WhatsApp</a> y te abre un espacio.</div>';
-    return;
-  }
-  cont.innerHTML = dias.map(d => {
-    const dt = new Date(d + 'T12:00:00Z');
-    const w = dt.toLocaleDateString('es-CO', { weekday: 'short', timeZone: 'UTC' }).replace('.', '');
-    const m = dt.toLocaleDateString('es-CO', { month: 'short', timeZone: 'UTC' }).replace('.', '');
-    const n = BK.cupos[d].length;
-    return `<button type="button" class="day${d === BK.dia ? ' on' : ''}" data-d="${d}" onclick="setDia('${d}')"><div class="dw">${w}</div><div class="dn">${dt.getUTCDate()}</div><div class="dm">${m}</div><div class="dc2">${n} libre${n===1?'':'s'}</div></button>`;
-  }).join('');
-}
-function setDia(d){
-  BK.dia = d; BK.slot = null;
-  document.querySelectorAll('.day').forEach(x => x.classList.toggle('on', x.dataset.d === d));
-  renderSlots(); bkResumen();
-}
-function renderSlots(){
-  const cont = document.getElementById('bslots');
-  const tz = document.getElementById('btz');
-  const lista = BK.cupos[BK.dia] || [];
-  cont.innerHTML = lista.map(iso => {
-    const co = mismaHora(iso) ? '' : `<small>${horaEn(iso,'America/Bogota')} CO</small>`;
-    return `<button type="button" class="slot${iso === BK.slot ? ' on' : ''}" data-iso="${iso}" onclick="setSlot('${iso}')">${horaEn(iso, TZ_VIS)}${co}</button>`;
-  }).join('');
-  const difiere = lista.length && !mismaHora(lista[0]);
-  tz.innerHTML = difiere
-    ? `🕒 Horas en <strong style="color:var(--t2)">tu zona (${escH(TZ_VIS.replace('_',' '))})</strong>. Debajo, la hora equivalente en Colombia, donde atiende Joan.`
-    : '🕒 Horas en hora Colombia (GMT-5). Lunes a viernes 8–12 y 2–6 · sábados 8–12.';
-}
-function setSlot(iso){
-  BK.slot = iso;
-  document.querySelectorAll('.slot').forEach(x => x.classList.toggle('on', x.dataset.iso === iso));
-  bkMsg(''); bkResumen();
-}
-
-function bkResumen(){
-  const s = SVC_BK[BK.svc];
-  const precio = s.p ? fmtCOP(s.p) : 'Cotización según alcance';
-  const tema = TEMAS_BK.find(t => t.k === BK.tema);
-  const el = document.getElementById('bsum');
-  if (BK.manual){
-    el.innerHTML = `<strong>${s.n}</strong> · ${s.d} min · ${precio}<br>Horario: lo acuerdas con Joan por WhatsApp.`;
-    document.getElementById('bbtn').textContent = '💬 Solicitar por WhatsApp →';
-    return;
-  }
-  document.getElementById('bbtn').textContent = '📅 Reservar mi sesión →';
-  if (!BK.slot){ el.innerHTML = `<strong>${s.n}</strong> · ${s.d} min · ${precio}<br>Elige un horario para completar tu reserva.`; return; }
-  const local = fechaLarga(BK.slot, TZ_VIS);
-  const co = mismaHora(BK.slot) ? '' : ` <span style="color:var(--t3)">(${horaEn(BK.slot,'America/Bogota')} en Colombia)</span>`;
-  el.innerHTML = `<strong>${s.n}</strong> · ${s.d} min · ${precio}<br>🗓️ <strong>${local}</strong>${co}${tema ? `<br>🎯 ${tema.l}` : ''}`;
-}
-
-function datosForm(){
-  const pais = document.getElementById('bpais');
-  return {
-    nombre: document.getElementById('bname').value.trim(),
-    whatsapp: document.getElementById('bwa').value.trim(),
-    email: document.getElementById('bemail').value.trim(),
-    pais: pais.options[pais.selectedIndex] ? pais.options[pais.selectedIndex].text.replace(/^\S+\s/, '') : '',
-    reto: document.getElementById('breto').value.trim(),
-    tiene_cuenta: document.getElementById('bcuenta').checked,
-    metodo_pago: (document.querySelector('.p-opt.on') || {}).dataset?.pago || 'Por definir',
-    website: document.getElementById('bweb').value,
-  };
-}
-
-async function doBook(){
-  const f = datosForm();
-  if (f.nombre.length < 2){ bkMsg('Escribe tu nombre para reservar.'); document.getElementById('bname').focus(); return; }
-  if (f.whatsapp.replace(/\D/g,'').length < 7){ bkMsg('Escribe tu WhatsApp con indicativo de país — por ahí te confirmamos.'); document.getElementById('bwa').focus(); return; }
-  if (f.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)){ bkMsg('Revisa tu correo, o déjalo vacío.'); document.getElementById('bemail').focus(); return; }
-  // Si viene del diagnóstico gratuito, Joan recibe el puntaje como contexto
-  if (window.dzDiag) f.reto = (f.reto ? f.reto + '\n\n' : '') + `[Diagnóstico web: ${window.dzDiag.pct}% — ${window.dzDiag.lv}]`;
-  const s = SVC_BK[BK.svc];
-  const tema = TEMAS_BK.find(t => t.k === BK.tema);
-
-  if (BK.manual){
-    const fecha = document.getElementById('bfecha').value;
-    const franja = document.getElementById('bfranja').value;
-    let txt = `Hola Joan! Quiero agendar *${s.n}* en DIZGO.\n\nNombre: ${f.nombre}\nPaís: ${f.pais}\nWhatsApp: ${f.whatsapp}`;
-    if (f.email) txt += `\nEmail: ${f.email}`;
-    if (tema) txt += `\nTema: ${tema.l}`;
-    txt += `\nPreferencia: ${fecha || 'cualquier día'} · ${franja}`;
-    if (f.reto) txt += `\nMi situación: ${f.reto}`;
-    txt += `\nPago preferido: ${f.metodo_pago}\n\n¿Qué horario tienes disponible?`;
-    window.open(`https://wa.me/${WA_DZ}?text=${encodeURIComponent(txt)}`, '_blank');
-    return;
-  }
-  if (!BK.slot){ bkMsg('Elige un día y una hora de la agenda.'); document.getElementById('bdays').scrollIntoView({ behavior:'smooth', block:'center' }); return; }
-
-  const btn = document.getElementById('bbtn');
-  btn.disabled = true; btn.textContent = 'Reservando…'; bkMsg('');
-  try {
-    const r = await fetch(`${API_DZ}/api/public/asesorias/reservar`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...f, servicio: BK.svc, tema: BK.tema, inicio: BK.slot, zona_horaria: TZ_VIS }),
-    });
-    const d = await r.json().catch(() => ({}));
-    if (r.status === 409){ bkMsg(d.error || 'Ese horario acaba de ocuparse. Elige otro.'); BK.slot = null; await cargarAgenda(); return; }
-    if (!r.ok) throw new Error(d.error || 'No pudimos guardar tu reserva.');
-    BK.ultima = d;
-    mostrarConfirmacion(d);
-  } catch (e) {
-    bkMsg((e && e.message ? e.message : 'No pudimos guardar tu reserva.') + ' Puedes escribirle directo a Joan por WhatsApp.');
-  } finally {
-    btn.disabled = false; bkResumen();
-  }
-}
-
-function mostrarConfirmacion(d){
-  document.getElementById('bkform').style.display = 'none';
-  const ok = document.getElementById('bkok'); ok.classList.add('show');
-  const co = mismaHora(d.inicio) ? '' : ` · ${horaEn(d.inicio,'America/Bogota')} en Colombia`;
-  document.getElementById('okcuando').innerHTML = `<strong style="color:var(--t1)">${escH(d.servicio)}</strong><br>${fechaLarga(d.inicio, TZ_VIS)}${co} · ${d.duracionMin} min`;
-  document.getElementById('okcode').textContent = d.codigo;
-  document.getElementById('okwa').href = d.whatsapp_url;
-  document.getElementById('okgcal').href = d.google_calendar;
-  document.getElementById('agendar').scrollIntoView({ behavior:'smooth', block:'start' });
-}
-function nuevaReserva(){
-  document.getElementById('bkok').classList.remove('show');
-  document.getElementById('bkform').style.display = '';
-  BK.slot = null; cargarAgenda();
-}
-// Archivo .ics para Outlook / Apple Calendar (Teams vive en Outlook, así que es el más útil)
-function descargarICS(){
-  const d = BK.ultima; if (!d) return;
-  const f = iso => new Date(iso).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
-  const e = t => String(t).replace(/([,;\\])/g,'\\$1');
-  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//DIZGO//Asesorias//ES','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',
-    `UID:${d.codigo}@dizgo.app`, `DTSTAMP:${f(new Date().toISOString())}`, `DTSTART:${f(d.inicio)}`, `DTEND:${f(d.fin)}`,
-    `SUMMARY:${e('DIZGO · ' + d.servicio)}`,
-    `DESCRIPTION:${e('Sesión con Joan Torres. Código ' + d.codigo + '. El enlace de Microsoft Teams llega por WhatsApp al confirmar.')}`,
-    'LOCATION:Microsoft Teams','BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:Sesión DIZGO en 30 minutos','END:VALARM',
-    'END:VEVENT','END:VCALENDAR'].join('\r\n');
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
-  a.download = `dizgo-${d.codigo}.ics`; document.body.appendChild(a); a.click(); a.remove();
-}
-initBooking();
-</script>
-<!-- Asistente virtual DIZGO (bot.dizgo.app) -->
-<script src="https://bot.dizgo.app/widget.js"
-        data-title="Asesor DIZGO"
-        data-subtitle="Respuesta inmediata"
-        data-color="#1f6f43"
-        data-welcome="¡Hola! 👋 Soy el asistente de DIZGO. ¿En qué le puedo ayudar hoy?"
-        data-whatsapp="573244044773"
-        defer></script>
+<div id="tt" role="status"></div>
+<script src="/assets/js/sitio.js?v=1"></script>
+<script src="/assets/js/agenda.js?v=1"></script>
+<script src="https://bot.dizgo.app/widget.js" data-title="Asesor DIZGO" data-subtitle="Respuesta inmediata" data-color="#0f5c46" data-welcome="¡Hola! Soy el asistente de DIZGO. ¿En qué le puedo ayudar hoy?" data-whatsapp="573244044773" defer></script>
 </body>
 </html>

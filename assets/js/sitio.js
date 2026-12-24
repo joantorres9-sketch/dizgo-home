@@ -1,0 +1,353 @@
+/* DIZGO — página principal: moneda por país, gráficas, simuladores, diagnóstico, captura de
+   contactos y botón de ayuda. Sin librerías externas. */
+(() => {
+'use strict';
+const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
+  ? (new URLSearchParams(location.search).get('api') || 'http://localhost:3000')
+  : 'https://app.dizgo.app';
+const WA = '573244044773';
+const $ = id => document.getElementById(id), $$ = s => [...document.querySelectorAll(s)];
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const C = { prod: 'var(--g-prod)', pauta: 'var(--g-pauta)', dev: 'var(--g-dev)', fijo: 'var(--g-fijo)', gan: 'var(--g-gan)', otro: 'var(--g-otro)' };
+
+/* ── Países y moneda ─────────────────────────────────────────────── */
+// [nombre, moneda, formato, decimales, unidades por dólar (respaldo si /api/tasas no responde), indicativo, zonas horarias]
+const PAISES = {
+  COL: ['Colombia', 'COP', 'es-CO', 0, 4000, '57', ['America/Bogota']],
+  ECU: ['Ecuador', 'USD', 'en-US', 2, 1, '593', ['America/Guayaquil', 'Pacific/Galapagos']],
+  MEX: ['México', 'MXN', 'es-MX', 2, 17, '52', ['America/Mexico_City', 'America/Monterrey', 'America/Cancun', 'America/Merida', 'America/Tijuana', 'America/Hermosillo', 'America/Chihuahua', 'America/Mazatlan']],
+  PER: ['Perú', 'PEN', 'es-PE', 2, 3.7, '51', ['America/Lima']],
+  CHL: ['Chile', 'CLP', 'es-CL', 0, 950, '56', ['America/Santiago', 'America/Punta_Arenas']],
+  ARG: ['Argentina', 'ARS', 'es-AR', 0, 1200, '54', ['America/Argentina/Buenos_Aires', 'America/Buenos_Aires', 'America/Argentina/Cordoba']],
+  PAN: ['Panamá', 'USD', 'en-US', 2, 1, '507', ['America/Panama']],
+  CRI: ['Costa Rica', 'CRC', 'es-CR', 0, 520, '506', ['America/Costa_Rica']],
+  GTM: ['Guatemala', 'GTQ', 'es-GT', 2, 7.8, '502', ['America/Guatemala']],
+  PRY: ['Paraguay', 'PYG', 'es-PY', 0, 7300, '595', ['America/Asuncion']],
+  VEN: ['Venezuela', 'USD', 'en-US', 2, 1, '58', ['America/Caracas']],
+  ESP: ['España', 'EUR', 'es-ES', 2, .92, '34', ['Europe/Madrid', 'Atlantic/Canary']],
+  EUR: ['Otro país de Europa', 'EUR', 'es-ES', 2, .92, '', []],
+  OTRO: ['Otro país', 'USD', 'en-US', 2, 1, '', []],
+};
+let tasas = null, pais = 'COL';
+try {
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+  pais = Object.keys(PAISES).find(k => PAISES[k][6].includes(tz)) || (tz.startsWith('Europe/') ? 'EUR' : /Bogota|^$|UTC/.test(tz) ? 'COL' : 'OTRO');
+  const g = localStorage.getItem('dz_pais'); if (PAISES[g]) pais = g;
+} catch (e) { /* sin almacenamiento: queda el país por zona horaria */ }
+const tasa = k => (tasas && tasas[PAISES[k][1]]) || PAISES[k][4];
+const num = (v, d = 0) => Number(v).toLocaleString('es-CO', { maximumFractionDigits: d, minimumFractionDigits: 0 });
+const pct = (v, d = 1) => num(v, d) + '\u00a0%';
+function $m(v, k = pais) {
+  const [, mon, loc, dec] = PAISES[k], d = dec && Math.abs(v) < 1000 && v % 1 ? dec : 0;
+  const s = new Intl.NumberFormat(loc, { style: 'currency', currency: mon, currencyDisplay: 'narrowSymbol', minimumFractionDigits: d, maximumFractionDigits: d }).format(Math.abs(v) < .005 ? 0 : v);
+  const m = s.match(/^(-?[\d.,\s]+)\s*([^\d\s]+)$/); // el símbolo siempre va al inicio
+  return (m ? `${m[2]} ${m[1].trim()}` : s).replace(/^\$\s/, '$').replace(/^-\$\s/, '-$');
+}
+// Forma corta para los ejes: $2,4 M
+function $c(v) {
+  const a = Math.abs(v), sim = $m(1).replace(/[\d.,\s]/g, ''), n = a >= 1e6 ? num(a / 1e6, a >= 1e7 ? 0 : 1) + ' M' : a >= 1e4 ? num(a / 1e3) + ' mil' : num(a, a < 10 && a % 1 ? 1 : 0);
+  return (v < 0 ? '-' : '') + sim + n;
+}
+// Lleva un valor de ejemplo en pesos colombianos a la moneda elegida, redondeado a dos cifras
+function deCOP(v) {
+  if (pais === 'COL') return v;
+  const x = v / tasa('COL') * tasa(pais), e = 10 ** (Math.floor(Math.log10(x)) - 1); return +(Math.round(x / e) * e).toFixed(2);
+}
+
+/* ── Gráficas ────────────────────────────────────────────────────── */
+const mk = t => `class="mk" tabindex="0" data-t="${esc(t)}" aria-label="${esc(t)}" role="img"`;
+// Las gráficas se dibujan al ancho real de su contenedor, para que el texto conserve el tamaño en celular
+const ancho = (id, resp) => { const e = $(id); if (!e) return resp; const c = getComputedStyle(e); return Math.round(e.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight)) || resp; };
+const leyenda = s => `<ul class="ley">${s.map(x => `<li><i style="background:${x.c}"></i>${esc(x.n)}<b>${esc(x.t)}</b></li>`).join('')}</ul>`;
+function dona(segs, a, b) {
+  const tot = segs.reduce((s, x) => s + x.v, 0) || 1, R = 62, r = 48; let ang = -Math.PI / 2;
+  const P = (q, t) => `${(74 + q * Math.cos(t)).toFixed(2)} ${(74 + q * Math.sin(t)).toFixed(2)}`;
+  const arcos = segs.filter(x => x.v > 0).map(x => {
+    const w = Math.min(x.v / tot, .9999) * 2 * Math.PI, h = Math.min(.018, w / 4), i = ang + h, f = ang + w - h, G = w > Math.PI ? 1 : 0; ang += w;
+    return `<path ${mk(`${x.n}: ${x.t}`)} fill="${x.c}" d="M${P(R, i)}A${R} ${R} 0 ${G} 1 ${P(R, f)}L${P(r, f)}A${r} ${r} 0 ${G} 0 ${P(r, i)}Z"/>`;
+  }).join('');
+  return `<div class="dona"><svg viewBox="0 0 148 148">${arcos}<text class="v" x="74" y="75" text-anchor="middle" style="font:700 21px Manrope">${esc(a)}</text><text x="74" y="92" text-anchor="middle" style="font-size:11.5px">${esc(b)}</text></svg>${leyenda(segs)}</div>`;
+}
+function barras(filas) {
+  const mx = Math.max(...filas.map(f => Math.abs(f.v))) || 1;
+  return filas.map(f => `<div class="fila"><span>${esc(f.n)}</span><span class="p"><i ${mk(`${f.n}: ${f.t}`)} style="width:${(Math.max(0, f.v) / mx * 48).toFixed(1)}%;background:${f.c || C.gan}"></i><b>${esc(f.t)}</b></span></div>`).join('');
+}
+function escala(mn, mx) {
+  const s = (mx - mn) || 1, p = 10 ** Math.floor(Math.log10(s / 4)), k = [1, 2, 5, 10].find(q => s / (q * p) <= 5) * p;
+  const a = Math.floor(mn / k) * k, r = []; for (let v = a; v < mx + k * .999; v += k) r.push(Math.abs(v) < k / 1e6 ? 0 : v); return r;
+}
+// series: [{n, c, y:[]}], x:[etiquetas], marca:{i, t} línea vertical de referencia
+function lineas({ series, x, fy = $c, ft = $m, marca, cada = 1, titulo = '' }) {
+  const W = ancho('res', 620), H = W < 480 ? 230 : 260,  L = 62, D = 14, A = 22, B = 28, all = series.flatMap(s => s.y), T = escala(Math.min(0, ...all), Math.max(...all));
+  const n = x.length - 1, X = i => L + i / n * (W - L - D), Y = v => A + (1 - (v - T[0]) / (T[T.length - 1] - T[0])) * (H - A - B);
+  const g = T.map(t => `<line class="${t === 0 ? 'ej' : 'gd'}" x1="${L}" x2="${W - D}" y1="${Y(t)}" y2="${Y(t)}"/><text x="${L - 8}" y="${Y(t) + 4}" text-anchor="end">${fy(t)}</text>`).join('');
+  const ex = x.map((t, i) => i % (W < 480 ? cada * 2 : cada) ? '' : `<text x="${X(i)}" y="${H - 8}" text-anchor="${i === n ? 'end' : 'middle'}">${esc(t)}</text>`).join('');
+  const ls = series.map(s => `<path fill="none" stroke="${s.c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M${s.y.map((v, i) => `${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join('L')}"/>`).join('');
+  let mr = '';
+  if (marca && marca.i >= 0 && marca.i <= n) { const mx = X(marca.i), der = mx > W * .62; mr = `<line x1="${mx}" x2="${mx}" y1="${A - 6}" y2="${H - B}" stroke="var(--suave)" stroke-width="1.5" stroke-dasharray="6 4"/><text class="v" x="${mx + (der ? -8 : 8)}" y="${A + 2}" text-anchor="${der ? 'end' : 'start'}">${esc(marca.t)}</text>`; }
+  const zonas = x.map((t, i) => `<rect ${mk(`${titulo}${t}\n` + series.map(s => `${s.n}: ${ft(s.y[i])}`).join('\n'))} x="${X(i) - (W - L - D) / n / 2}" y="${A}" width="${(W - L - D) / n}" height="${H - A - B}" fill="transparent"/>`).join('');
+  return (series.length > 1 ? `<div class="ley-l">${series.map(s => `<span><i style="background:${s.c}"></i>${esc(s.n)}</span>`).join('')}</div>` : '') + `<svg viewBox="0 0 ${W} ${H}" width="100%">${g}${ex}${mr}${ls}${zonas}</svg>`;
+}
+function columnas(d, { c = C.gan, H = 190, fT } = {}) {
+  const W = 340, mx = Math.max(...d.map(x => x.v)), bw = 22, s = W / d.length;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%"><line class="ej" x1="0" x2="${W}" y1="${H - 26}" y2="${H - 26}"/>${d.map((x, i) => { const h = x.v / mx * (H - 58), cx = s * (i + .5), y = H - 26 - h;
+    return `<path ${mk(`${x.n}: ${fT ? fT(x) : x.t}`)} fill="${x.c || c}" d="M${cx - bw / 2} ${H - 26}V${y + 4}q0-4 4-4h${bw - 8}q4 0 4 4V${H - 26}Z"/><text class="v" x="${cx}" y="${y - 8}" text-anchor="middle" style="font-size:14px">${x.t}</text><text x="${cx}" y="${H - 8}" text-anchor="middle" style="font-size:13px">${x.n}</text>`; }).join('')}</svg>`;
+}
+const tabla = (h, f) => `<details class="tabla"><summary>Ver los datos en tabla</summary><div class="scroll"><table><thead><tr>${h.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${f.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`;
+
+const tt = $('tt');
+function verTT(e) {
+  const m = e.target.closest && e.target.closest('[data-t]'); if (!m) return tt.classList.remove('on');
+  tt.innerHTML = m.dataset.t.split('\n').map(esc).join('<br>'); tt.classList.add('on');
+  const r = m.getBoundingClientRect(), x = e.clientX || r.left + r.width / 2, y = e.clientY || r.top, w = tt.offsetWidth, h = tt.offsetHeight;
+  tt.style.left = Math.max(8, Math.min(innerWidth - w - 8, x + 14)) + 'px'; tt.style.top = (y - h - 12 < 8 ? y + 18 : y - h - 12) + 'px';
+}
+document.addEventListener('pointermove', verTT); document.addEventListener('pointerdown', verTT); document.addEventListener('focusin', verTT);
+addEventListener('scroll', () => tt.classList.remove('on'), { passive: true });
+
+/* ── Simuladores ─────────────────────────────────────────────────── */
+// t: '$' dinero, '%' porcentaje, 'n' cantidad. Los valores iniciales son un ejemplo editable.
+const calcEntrega = v => {
+  const enviados = v.pedidos * (1 - v.cancel / 100), entregados = enviados * (1 - v.dev / 100), devueltos = enviados - entregados;
+  const ventas = entregados * v.precio, producto = entregados * v.costo, flete = entregados * v.flete, fdev = devueltos * v.fdev, pauta = v.pedidos * v.pauta;
+  const total = producto + flete + fdev + pauta + v.fijos;
+  return { enviados, entregados, devueltos, ventas, producto, flete, fdev, pauta, fijos: v.fijos, total, gan: ventas - total };
+};
+const SIMS = {
+  ganancia: {
+    intro: 'Para tiendas con pago contraentrega. Cambie los valores por los suyos.', interes: 'consultoria', nombre: 'Ganancia del mes',
+    campos: [
+      ['pedidos', 'Pedidos generados al mes', 'n', 600], ['precio', 'Precio de venta', '$', 89900], ['costo', 'Costo del producto', '$', 32000],
+      ['flete', 'Flete por pedido entregado', '$', 15500], ['fdev', 'Cobro por pedido devuelto', '$', 18000, 'Lo que le descuenta la transportadora.'],
+      ['pauta', 'Publicidad por pedido generado', '$', 13000, 'Inversión del mes dividida entre todos los pedidos.'],
+      ['cancel', 'Pedidos que se cancelan', '%', 25], ['dev', 'Enviados que se devuelven', '%', 18], ['fijos', 'Gastos fijos del mes', '$', 2500000, 'Equipo, plataforma, arriendo, herramientas.'],
+    ],
+    calc(v) {
+      const r = calcEntrega(v), mg = r.ventas ? r.gan / r.ventas * 100 : 0, p = x => pct(r.ventas ? x / r.ventas * 100 : 0);
+      const pal = [['Bajar las devoluciones 5 puntos', { dev: Math.max(0, v.dev - 5) }], ['Bajar las cancelaciones 5 puntos', { cancel: Math.max(0, v.cancel - 5) }], ['Subir el precio 5 %', { precio: v.precio * 1.05 }], ['Bajar 10 % la publicidad por pedido', { pauta: v.pauta * .9 }], ['Negociar 5 % el producto', { costo: v.costo * .95 }]]
+        .map(([n, c]) => ({ n, v: calcEntrega({ ...v, ...c }).gan - r.gan })).sort((a, b) => b.v - a.v);
+      const segs = [['Producto', r.producto, C.prod], ['Fletes', r.flete, C.otro], ['Publicidad', r.pauta, C.pauta], ['Devoluciones', r.fdev, C.dev], ['Gastos fijos', r.fijos, C.fijo], ...(r.gan > 0 ? [['Le queda', r.gan, C.gan]] : [])].map(([n, x, c]) => ({ n, v: x, c, t: p(x) }));
+      return {
+        kpis: [['Ganancia del mes', $m(r.gan)], ['Margen sobre ventas', pct(mg)], ['Pedidos entregados', num(r.entregados)], ['Ganancia por entrega', $m(r.entregados ? r.gan / r.entregados : 0)]],
+        html: `<div class="gr"><div class="g"><h3>Adónde va cada venta</h3><p>Ventas entregadas: ${$m(r.ventas)}</p>${dona(segs, pct(mg, 0), r.gan >= 0 ? 'le queda' : 'margen')}</div>
+          <div class="g"><h3>Qué mueve más su ganancia</h3><p>Lo que sumaría cada mejora al mes, con lo demás igual</p>${barras(pal.map(x => ({ ...x, t: '+' + $m(x.v) })))}</div></div>
+          <p class="lectura">${r.gan > 0 ? `De ${num(v.pedidos)} pedidos generados se entregan ${num(r.entregados)}. La mejora con más efecto hoy es <strong>${pal[0].n.toLowerCase()}</strong>: ${$m(pal[0].v)} más al mes.` : `Con estos valores el mes cierra en ${$m(r.gan)}. El primer paso sugerido es <strong>${pal[0].n.toLowerCase()}</strong>, que aporta ${$m(pal[0].v)} al mes.`}</p>`,
+        resumen: `Ganancia del mes ${$m(r.gan)} (${pct(mg)}), ${num(v.pedidos)} pedidos, ${num(r.entregados)} entregados`,
+      };
+    },
+  },
+  precio: {
+    intro: 'Encuentre el precio que cubre todo y le deja el margen que busca.', interes: 'consultoria', nombre: 'Precio de venta',
+    campos: [
+      ['costo', 'Costo del producto', '$', 32000], ['flete', 'Flete de entrega', '$', 15500], ['emp', 'Empaque y administración', '$', 2500],
+      ['pauta', 'Publicidad por pedido entregado', '$', 21000], ['dev', 'Enviados que se devuelven', '%', 18], ['fdev', 'Cobro por pedido devuelto', '$', 18000],
+      ['com', 'Comisiones y recaudo', '%', 3, 'Pasarela, plataforma o recaudo, sobre el precio.'], ['mar', 'Margen que quiere ganar', '%', 15],
+    ],
+    calc(v) {
+      const dv = Math.min(v.dev, 95) / 100, reparto = v.fdev * dv / (1 - dv), base = v.costo + v.flete + v.emp + v.pauta + reparto;
+      const P = m => { const q = 1 - (v.com + m) / 100; return q > .02 ? base / q : NaN; }, pv = P(v.mar);
+      if (!isFinite(pv)) return { kpis: [['Precio sugerido', 'Revise los porcentajes'], ['Costo por entrega', $m(base)], ['Margen', pct(v.mar)], ['Comisiones', pct(v.com)]], html: '<p class="lectura">La suma de margen y comisiones se acerca al 100 %. Baje uno de los dos para calcular un precio.</p>', resumen: '' };
+      const segs = [['Producto', v.costo, C.prod], ['Flete y empaque', v.flete + v.emp, C.otro], ['Publicidad', v.pauta, C.pauta], ['Devoluciones', reparto, C.dev], ['Comisiones', pv * v.com / 100, C.fijo], ['Le queda', pv * v.mar / 100, C.gan]].map(([n, x, c]) => ({ n, v: x, c, t: $m(Math.round(x * 100) / 100) }));
+      const op = [...new Set([5, 10, 15, 20, 25, 30, v.mar])].sort((a, b) => a - b).filter(m => isFinite(P(m)));
+      const f = x => $m(PAISES[pais][3] ? Math.round(x * 100) / 100 : Math.ceil(x / 100) * 100);
+      return {
+        kpis: [['Precio sugerido', f(pv)], ['Le queda por entrega', $m(pv * v.mar / 100)], ['Costo por entrega', $m(base)], ['Veces el costo del producto', v.costo ? num(pv / v.costo, 1) + ' veces' : 'Sin costo']],
+        html: `<div class="gr"><div class="g"><h3>De qué se compone el precio</h3><p>Cada parte, en ${PAISES[pais][1]}</p>${dona(segs, pct(v.mar, 0), 'le queda')}</div>
+          <div class="g"><h3>Precio según el margen</h3><p>Compare antes de decidir</p>${barras(op.map(m => ({ n: `Margen de ${pct(m)}`, v: P(m), t: f(P(m)), c: m === v.mar ? C.gan : C.otro })))}</div></div>
+          <p class="lectura">Vender a ${f(pv)} cubre el producto, la entrega, la publicidad y las devoluciones, y le deja ${$m(pv * v.mar / 100)} por pedido entregado. Los gastos fijos salen de ese valor.</p>`,
+        resumen: `Precio sugerido ${f(pv)} con margen de ${pct(v.mar)}, costo por entrega ${$m(base)}`,
+      };
+    },
+  },
+  equilibrio: {
+    intro: 'Cuántas ventas necesita para cubrir el mes y desde dónde empieza a ganar.', interes: 'consultoria', nombre: 'Punto de equilibrio',
+    campos: [
+      ['fijos', 'Gastos fijos del mes', '$', 4800000, 'Arriendo, equipo, plataformas, servicios.'], ['precio', 'Precio de venta promedio', '$', 89900],
+      ['cv', 'Costo variable por venta', '$', 69000, 'Producto, flete, publicidad y comisiones.'], ['uds', 'Ventas entregadas hoy al mes', 'n', 320], ['meta', 'Ganancia que quiere al mes', '$', 3000000],
+    ],
+    calc(v) {
+      const mc = v.precio - v.cv;
+      if (mc <= 0) return { kpis: [['Punto de equilibrio', 'Ajuste el precio'], ['Aporte por venta', $m(mc)], ['Precio', $m(v.precio)], ['Costo variable', $m(v.cv)]], html: '<p class="lectura">El precio debe ser mayor que el costo variable para que cada venta aporte a los gastos fijos. Pruebe con otro precio o revise el costo.</p>', resumen: '' };
+      const pe = Math.ceil(v.fijos / mc), pm = Math.ceil((v.fijos + v.meta) / mc), g = v.uds * mc - v.fijos, tope = Math.max(pe * 1.6, v.uds * 1.2, pm * 1.1, 10), paso = tope / 12, xs = [...Array(13)].map((_, i) => Math.round(i * paso));
+      const ing = xs.map(x => x * v.precio), cos = xs.map(x => v.fijos + x * v.cv);
+      return {
+        kpis: [['Punto de equilibrio', `${num(pe)} ventas`], ['En dinero', $m(pe * v.precio)], ['Ventas para su meta', num(pm)], ['Resultado con sus ventas de hoy', $m(g)]],
+        html: `<div class="g"><h3>Ingresos y costos según las ventas del mes</h3><p>Donde se cruzan las líneas, el negocio cubre todo. A la derecha empieza la ganancia.</p>${lineas({ series: [{ n: 'Ingresos', c: C.gan, y: ing }, { n: 'Costos totales', c: C.pauta, y: cos }], x: xs.map(x => num(x)), cada: 2, marca: { i: pe / paso, t: `Equilibrio: ${num(pe)}` }, titulo: 'Ventas: ' })}</div>
+          <p class="lectura">Cada venta aporta ${$m(mc)} a los gastos fijos. ${g >= 0 ? `Hoy vende ${num(v.uds - pe)} por encima del equilibrio y gana ${$m(g)} al mes.` : `Le faltan <strong>${num(pe - v.uds)} ventas</strong> al mes para cubrir los gastos fijos, unas ${num(Math.ceil((pe - v.uds) / 26))} más por día hábil.`}</p>
+          ${tabla(['Ventas', 'Ingresos', 'Costos', 'Resultado'], xs.map((x, i) => [num(x), $m(ing[i]), $m(cos[i]), $m(ing[i] - cos[i])]))}`,
+        resumen: `Punto de equilibrio ${num(pe)} ventas (${$m(pe * v.precio)}), resultado actual ${$m(g)}`,
+      };
+    },
+  },
+  omnicanal: {
+    intro: 'Si tiene tienda física, calcule cuánto puede aportar el canal digital en su primer año.', interes: 'consultoria', nombre: 'Tienda física a digital',
+    campos: [
+      ['tienda', 'Ventas mensuales de la tienda', '$', 45000000], ['margen', 'Margen bruto del producto', '%', 40, 'Lo que queda después de pagar la mercancía.'],
+      ['meta', 'Ventas digitales al mes 12', '%', 30, 'Como porcentaje de lo que vende la tienda.'], ['pauta', 'Publicidad digital', '%', 12, 'Sobre las ventas digitales.'],
+      ['envio', 'Costo de envío', '%', 9, 'Sobre las ventas que se despachan.'], ['recoge', 'Clientes que recogen en tienda', '%', 30, 'Estos pedidos no pagan envío.'],
+      ['fijo', 'Gasto fijo digital al mes', '$', 900000, 'Plataforma, atención, fotos.'], ['inv', 'Inversión inicial', '$', 4000000],
+    ],
+    calc(v) {
+      const tc = (v.margen - v.pauta - v.envio * (1 - v.recoge / 100)) / 100, m12 = v.tienda * v.meta / 100, vs = [0, ...[...Array(12)].map((_, i) => m12 * (i + 1) / 12)];
+      let ac = -v.inv; const caja = vs.map((x, i) => i ? (ac += x * tc - v.fijo) : ac), mes = caja.findIndex((x, i) => i && x >= 0), ap = vs.reduce((s, x, i) => s + (i ? x * tc - v.fijo : 0), 0);
+      const xs = vs.map((_, i) => i ? 'Mes ' + i : 'Inicio'), ah = m12 * v.envio * v.recoge / 1e4;
+      return {
+        kpis: [['Recupera la inversión', mes > 0 ? `en el mes ${mes}` : 'después del año'], ['Ventas digitales al mes 12', $m(m12)], ['Aporte del primer año', $m(ap)], ['Queda de cada 100 vendidos', num(tc * 100, 1)]],
+        html: `<div class="g"><h3>Dinero acumulado del canal digital</h3><p>Descuenta la inversión inicial, la publicidad, los envíos y el gasto fijo digital.</p>${lineas({ series: [{ n: 'Acumulado', c: C.gan, y: caja }], x: xs, cada: 3, marca: mes > 0 ? { i: mes, t: `Recupera: mes ${mes}` } : null })}</div>
+          <p class="lectura">${tc <= 0 ? 'Con este margen, la publicidad y los envíos se llevan el aporte del canal. Empiece por los productos de mayor margen y por el retiro en tienda.' : `Que ${pct(v.recoge)} de los clientes recoja en su local ahorra ${$m(ah)} de envíos en el mes 12 y lleva visitas a la tienda. ${mes > 0 ? `La inversión se recupera en el mes ${mes}.` : 'Para recuperar la inversión dentro del año, revise el gasto fijo o la meta de ventas.'}`}</p>
+          ${tabla(['Mes', 'Ventas digitales', 'Acumulado'], xs.map((x, i) => [x, $m(vs[i]), $m(caja[i])]))}`,
+        resumen: `Canal digital: ${$m(m12)} al mes 12, recuperación ${mes > 0 ? 'en el mes ' + mes : 'después del año'}, tienda vende ${$m(v.tienda)}`,
+      };
+    },
+  },
+};
+const PREG = [
+  ['¿Sabe cuánto le cuesta vender cada producto, con envíos, devoluciones y publicidad?', ['Sí, tengo el costo completo por producto', 'Sé el costo del producto, los demás no', 'Hago un cálculo aproximado', 'Todavía no lo he calculado']],
+  ['¿Sabe cuántas ventas necesita al mes para cubrir sus gastos fijos?', ['Sí, calculo mi punto de equilibrio cada mes', 'Lo estimo, sin datos exactos', 'Vendo lo que puedo y reviso al final', 'Todavía no lo he calculado']],
+  ['¿Compara sus metas de venta con los resultados reales?', ['Cada semana, con un tablero', 'Una vez al mes', 'Cuando algo llama la atención', 'Aún no llevo seguimiento']],
+  ['¿Mide sus devoluciones o cambios y conoce las razones?', ['Sí, y tengo un plan de mejora', 'Las mido, sin plan de mejora', 'Sé que existen, sin analizarlas', 'Aún no las mido']],
+  ['¿Sabe cuánto gana el negocio al mes después de pagar todo?', ['Sí, tengo un estado de resultados al día', 'Sé si gané, sin la cifra exacta', 'Lo intuyo por el saldo del banco', 'Todavía no lo sé con certeza']],
+];
+const valores = {}, vista = $('sim-vista'), panel = $('sim-panel');
+let act = 'ganancia', D = { i: 0, r: [] }, ult = null;
+const leer = t => { let s = String(t).replace(/[^\d.,-]/g, ''); const dec = PAISES[pais][3];
+  if (/[.,]\d{1,2}$/.test(s) && (dec || !/\.\d{3}/.test(s))) { const i = Math.max(s.lastIndexOf('.'), s.lastIndexOf(',')); s = s.slice(0, i).replace(/[.,]/g, '') + '.' + s.slice(i + 1); } else s = s.replace(/[.,]/g, '');
+  const x = parseFloat(s); return isFinite(x) ? Math.max(0, x) : 0; };
+const escribir = (v, t) => t === '$' ? num(v, PAISES[pais][3]) : num(v, 2);
+
+function iniciarValores() { Object.entries(SIMS).forEach(([k, s]) => { valores[k] = Object.fromEntries(s.campos.map(c => [c[0], c[2] === '$' ? deCOP(c[3]) : c[3]])); }); }
+function pintarSim() {
+  const s = SIMS[act], sim = $m(1).replace(/[\d.,\s]/g, '');
+  vista.innerHTML = `<div class="kpis" aria-live="polite" id="kpis"></div><div class="sim-c"><div class="campos"><p>${s.intro}</p>${s.campos.map(([k, l, t, , h]) =>
+    `<div class="campo"><label for="c-${k}">${l}</label><div class="ent">${t === '$' ? `<span>${sim}</span>` : ''}<input id="c-${k}" data-k="${k}" data-tipo="${t}" inputmode="decimal" autocomplete="off" value="${escribir(valores[act][k], t)}">${t === '%' ? '<span class="d">%</span>' : ''}</div>${h ? `<small>${h}</small>` : ''}</div>`).join('')}</div><div class="res" id="res"></div></div>`;
+  vista.querySelectorAll('input').forEach(i => {
+    i.oninput = () => { let v = leer(i.value); if (i.dataset.tipo === '%') v = Math.min(v, 100); valores[act][i.dataset.k] = v; calcular(); };
+    i.onblur = () => { i.value = escribir(valores[act][i.dataset.k], i.dataset.tipo); };
+    i.onfocus = () => i.select();
+  });
+  calcular(); $('lead').hidden = false;
+}
+function calcular() {
+  const r = SIMS[act].calc(valores[act]);
+  $('kpis').innerHTML = r.kpis.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join(''); $('res').innerHTML = r.html;
+  ult = { sim: act, nombre: SIMS[act].nombre, resumen: r.resumen, datos: { ...valores[act], moneda: PAISES[pais][1] } };
+}
+function pintarDiag() {
+  const { i, r } = D;
+  if (i < 5) {
+    $('lead').hidden = true;
+    vista.innerHTML = `<div class="diag"><span class="fuente">Pregunta ${i + 1} de 5</span><div class="prog"><i style="width:${(i + 1) * 20}%"></i></div><h3 tabindex="-1">${PREG[i][0]}</h3><div class="ops">${PREG[i][1].map((o, j) => `<button type="button" data-j="${j}" class="${r[i] === 3 - j ? 'on' : ''}">${o}</button>`).join('')}</div>${i ? '<button type="button" class="atras">Volver a la pregunta anterior</button>' : ''}</div>`;
+    vista.querySelectorAll('.ops button').forEach(b => { b.onclick = () => { D.r[i] = 3 - b.dataset.j; D.i++; pintarDiag(); const h = vista.querySelector('h3'); if (h) h.focus({ preventScroll: true }); }; });
+    const a = vista.querySelector('.atras'); if (a) a.onclick = () => { D.i--; pintarDiag(); };
+    return;
+  }
+  const p = Math.round(r.reduce((a, b) => a + b, 0) / 15 * 100);
+  const [lv, tx] = p >= 80 ? ['Bases sólidas', 'Su negocio ya se maneja con datos. El siguiente paso es automatizar el seguimiento y crecer con el mismo margen.']
+    : p >= 55 ? ['En desarrollo', 'Tiene buena parte de la información. Falta unirla en un solo tablero para decidir cada semana con cifras.']
+      : p >= 30 ? ['Por estructurar', 'Hay una oportunidad clara: conocer el costo completo y el punto de equilibrio antes de invertir más en publicidad.']
+        : ['Punto de partida', 'Este es el mejor momento para ordenar los números. Con costos, equilibrio y un control semanal, el cambio se nota rápido.'];
+  window.dzDiag = { pct: p, lv };
+  const temas = ['Costo por producto', 'Punto de equilibrio', 'Seguimiento de metas', 'Devoluciones', 'Resultado del mes'];
+  vista.innerHTML = `<div class="diag"><p class="punt">${p} %</p><h3 style="margin:8px 0 10px" tabindex="-1">${lv}</h3><p style="margin-bottom:24px">${tx}</p><div class="g"><h3>Su avance por tema</h3>${barras(temas.map((n, k) => ({ n, v: r[k] || .02, t: `${r[k]} de 3`, c: r[k] >= 2 ? C.gan : C.pauta })))}</div><button type="button" class="atras">Repetir el diagnóstico</button></div>`;
+  vista.querySelector('.atras').onclick = () => { D = { i: 0, r: [] }; pintarDiag(); };
+  ult = { sim: 'diagnostico', nombre: 'Diagnóstico del negocio', resumen: `Diagnóstico: ${p} % (${lv})`, datos: Object.fromEntries(temas.map((t, k) => [t, r[k]])) };
+  $('lead').hidden = false;
+}
+const tabs = $$('.tabs button');
+function abrir(k, bajar) {
+  if (!SIMS[k] && k !== 'diagnostico') return;
+  act = k; ult = null; $('lead-ok').hidden = true; $('lead-form').hidden = false;
+  tabs.forEach(b => { const on = b.dataset.sim === k; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; if (on) { panel.setAttribute('aria-labelledby', b.id); const c = b.parentElement; c.scrollLeft = b.offsetLeft - c.offsetLeft - 20; } });
+  k === 'diagnostico' ? pintarDiag() : pintarSim();
+  if (bajar) $('simuladores').scrollIntoView();
+}
+tabs.forEach((b, i) => { b.onclick = () => abrir(b.dataset.sim); b.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; abrir(n.dataset.sim); n.focus(); } }; });
+$$('[data-abrir]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); abrir(a.dataset.abrir, true); }));
+
+/* ── Contactos ───────────────────────────────────────────────────── */
+// Origen de la visita (?utm_source=instagram…): se guarda con el contacto para saber qué red trae clientes
+const utm = (() => { const q = new URLSearchParams(location.search), o = {}; ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(k => { if (q.get(k)) o[k] = q.get(k).slice(0, 80); });
+  try { if (Object.keys(o).length) sessionStorage.setItem('dz_utm', JSON.stringify(o)); else return JSON.parse(sessionStorage.getItem('dz_utm') || '{}'); } catch (e) { /* sin almacenamiento */ } return o; })();
+$('lead-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const n = $('l-nombre').value.trim(), av = $('l-aviso'), p = PAISES[pais]; let w = $('l-wa').value.replace(/\D/g, ''); av.textContent = '';
+  if (n.length < 2) { av.textContent = 'Escriba su nombre.'; return $('l-nombre').focus(); }
+  if (w.length < 7) { av.textContent = 'Escriba su WhatsApp completo.'; return $('l-wa').focus(); }
+  if (!$('l-ok').checked) { av.textContent = 'Marque la autorización para poder contactarle.'; return $('l-ok').focus(); }
+  if (p[5] && w.length <= 10 && !w.startsWith(p[5] + p[5])) w = p[5] + w.replace(/^0/, '');
+  const b = e.target.querySelector('button[type=submit]'), t0 = b.textContent, u = ult || {}; b.disabled = true; b.textContent = 'Enviando…';
+  let ok = false;
+  try {
+    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 9000);
+    const r = await fetch(`${API}/api/public/leads`, { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ nombre: n, whatsapp: w, pais: p[0], interes: 'consultoria', acepta: true, website: $('l-web').value, herramienta: u.sim, resumen: u.resumen, datos: u.datos, utm, pagina: location.pathname }) });
+    clearTimeout(tm); ok = r.ok && (await r.json()).ok === true;
+  } catch (err) { ok = false; }
+  b.disabled = false; b.textContent = t0;
+  const wa = `https://wa.me/${WA}?text=${encodeURIComponent(`Hola, Joan. Soy ${n}. Usé el simulador "${u.nombre}" de www.dizgo.app.\n${u.resumen || ''}\nMe gustaría revisar el resultado con usted.`)}`;
+  $('lead-form').hidden = true; const caja = $('lead-ok'); caja.hidden = false;
+  caja.innerHTML = ok
+    ? `<h3>Listo, ${esc(n.split(' ')[0])}. Su resultado quedó guardado.</h3><p>Joan lo revisa y le escribe por WhatsApp. Si prefiere avanzar ya, elija una hora para la llamada gratuita.</p><div class="bs" style="margin-top:16px"><a class="b b-3" href="#agendar">Elegir hora</a><a class="b b-2" href="${wa}" target="_blank" rel="noopener">Escribirle ahora</a></div>`
+    : `<h3>Falta un paso, ${esc(n.split(' ')[0])}</h3><p>Envíe el resultado por WhatsApp para que Joan lo reciba. El mensaje ya va escrito.</p><div class="bs" style="margin-top:16px"><a class="b b-3" href="${wa}" target="_blank" rel="noopener">Enviar por WhatsApp</a></div>`;
+  caja.querySelector('h3').tabIndex = -1; caja.querySelector('h3').focus();
+  window.dzSim = u.resumen; if (!$('ag-nombre').value) { $('ag-nombre').value = n; $('ag-wa').value = '+' + w; }
+});
+const urlC = s => `https://www.dizgo.app/?utm_source=${s}&utm_medium=compartir#${act === 'diagnostico' ? 'diagnostico' : 'sim-' + act}`;
+$('c-wa').onclick = () => window.open(`https://wa.me/?text=${encodeURIComponent('Calcule cuánto le queda a su negocio con este simulador gratuito: ' + urlC('whatsapp'))}`, '_blank', 'noopener');
+$('c-link').onclick = async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(urlC('enlace')); b.textContent = 'Enlace copiado'; } catch (x) { prompt('Copie el enlace:', urlC('enlace')); } setTimeout(() => { b.textContent = 'Copiar enlace'; }, 2500); };
+
+/* ── Caso real y mercado ─────────────────────────────────────────── */
+function fijas() {
+  const cop = v => $m(v, 'COL');
+  $('g-hero').innerHTML = `<div class="barra">${[['Producto, flete y recaudo', 57.8, C.prod], ['Publicidad', 28.1, C.pauta], ['Devoluciones', 4.5, C.dev], ['Queda', 9.6, C.gan]].map(([n, v, c]) => `<span ${mk(`${n}: $${num(v, 1)}`)} style="width:${v}%;background:${c}"></span>`).join('')}</div>` +
+    leyenda([['Producto y envío', 57.8, C.prod], ['Publicidad', 28.1, C.pauta], ['Devoluciones', 4.5, C.dev], ['Queda', 9.6, C.gan]].map(([n, v, c]) => ({ n, c, t: '$' + num(v, 1) })));
+  $('g-estado').innerHTML = dona([['Entregados', 57.7, C.gan], ['Devueltos', 9.7, C.dev], ['Cancelados', 32.6, C.otro]].map(([n, v, c]) => ({ n, v, c, t: num(v, 1) })), '57,7', 'entregados');
+  const pasos = [['Ventas entregadas', 3206, C.prod], ['Producto, flete y recaudo', -1855, C.otro], ['Publicidad', -900, C.pauta], ['Devoluciones', -144, C.dev], ['Queda antes de fijos', 307, C.gan]];
+  let ac = 0; const W = ancho('g-cascada', 620), chico = W < 480, bh = 14, f = chico ? 50 : 40, x0 = chico ? 1 : 200, X = v => x0 + v / 3206 * (W - x0 - 96);
+  $('g-cascada').innerHTML = `<svg viewBox="0 0 ${W} ${pasos.length * f}" width="100%">${pasos.map(([n, v, c], i) => { const a = i === 4 ? 0 : v < 0 ? ac + v : 0, l = Math.abs(v); if (i < 4) ac += v; const y = i * f + (chico ? 26 : 13), t = cop(v * 1000);
+    return `${i && !chico ? `<line class="ej" x1="${X(i === 4 ? v : a + l)}" x2="${X(i === 4 ? v : a + l)}" y1="${y - f + bh}" y2="${y}"/>` : ''}<text x="0" y="${chico ? y - 8 : y + 11}" style="font-size:14px;fill:var(--texto)">${n}</text><rect ${mk(`${n}: ${t}`)} x="${X(a)}" y="${y}" width="${X(l) - X(0)}" height="${bh}" rx="3" fill="${c}"/><text class="v" x="${X(a + l) + 9}" y="${y + 11}" style="font-size:13.5px">${t}</text>`; }).join('')}</svg>`;
+  const Wt = ancho('g-tiempo', 1000), dias = [['Confirmación y guía', 1.3, C.fijo], ['En ruta hasta la entrega', 5.6, C.prod], ['Hasta recibir el dinero', 15, C.pauta]]; let xt = 0;
+  $('g-tiempo').innerHTML = `<div class="ley-l">${dias.map(([n, d, c]) => `<span><i class="pt" style="background:${c};height:10px;width:10px;border-radius:3px"></i>${n}: <b style="color:var(--tinta);font-weight:600">${num(d, 1)} días</b></span>`).join('')}</div><svg viewBox="0 0 ${Wt} 14" width="100%">${dias.map(([n, d, c]) => { const w = d / 21.9 * Wt, x = xt; xt += w; return `<rect ${mk(`${n}: ${num(d, 1)} días`)} x="${x}" y="1" width="${w - 2}" height="12" rx="3" fill="${c}"/>`; }).join('')}</svg>`;
+  $('g-col').innerHTML = columnas([{ n: '2019', v: 35.8, t: '35,8' }, { n: '2024', v: 130.9, t: '130,9' }, { n: '2025', v: 145.4, t: '145,4' }], { fT: x => `$${x.t} billones` });
+  $('g-pais').innerHTML = barras([['Ecuador', 22], ['Perú', 21.2], ['México', 20], ['Latinoamérica', 12.2], ['Colombia', 11.1]].map(([n, v], i) => ({ n: n + (i > 2 ? ' (2025)' : ' (2024)'), v, t: (n === 'México' ? 'más de ' : '') + pct(v), c: n === 'Colombia' ? C.gan : i === 3 ? C.otro : C.prod })));
+  $('g-cour').innerHTML = dona([['Interrapidísimo', 15.3, C.gan], ['Servientrega', 12.7, C.prod], ['Demás operadores', 72, C.otro]].map(([n, v, c]) => ({ n, v, c, t: pct(v) })), '360 M', 'envíos');
+  const db = [['Recomendación en ventas', 80, 94], ['Recomendación en talleres', 70, 85], ['Retornos en ventas', 15, 7], ['Retornos en talleres', 6, 2]], Wa = ancho('g-antes', 560), ch = Wa < 480, xa = ch ? 18 : 200, Xd = v => xa + v / 100 * (Wa - xa - 34), fa = ch ? 46 : 36, Ha = db.length * fa + 8;
+  $('g-antes').innerHTML = `<div class="ley-l"><span><i class="pt" style="height:10px;width:10px;border-radius:50%;background:${C.otro}"></i>Antes</span><span><i style="height:10px;width:10px;border-radius:50%;background:${C.gan}"></i>Después</span></div><svg viewBox="0 0 ${Wa} ${Ha + 22}" width="100%">${[0, 25, 50, 75, 100].map(t => `<line class="gd" x1="${Xd(t)}" x2="${Xd(t)}" y1="4" y2="${Ha}"/><text x="${Xd(t)}" y="${Ha + 18}" text-anchor="middle">${t} %</text>`).join('')}${db.map(([n, a, b], i) => { const y = (ch ? 32 : 22) + i * fa, iz = a < b; return `<text x="0" y="${ch ? y - 14 : y + 5}" style="font-size:14px;fill:var(--texto);paint-order:stroke;stroke:#fff;stroke-width:4px">${n}</text><line x1="${Xd(a)}" x2="${Xd(b)}" y1="${y}" y2="${y}" stroke="var(--linea2)" stroke-width="2"/><circle ${mk(`${n}, antes: ${a} %`)} cx="${Xd(a)}" cy="${y}" r="5" fill="${C.otro}"/><circle ${mk(`${n}, después: ${b} %`)} cx="${Xd(b)}" cy="${y}" r="5" fill="${C.gan}"/><text x="${Xd(a) + (iz ? -10 : 10)}" y="${y + 5}" text-anchor="${iz ? 'end' : 'start'}">${a}</text><text class="v" x="${Xd(b) + (iz ? 10 : -10)}" y="${y + 5}" text-anchor="${iz ? 'start' : 'end'}">${b}</text>`; }).join('')}</svg>`;
+}
+
+/* ── País, precios y arranque ────────────────────────────────────── */
+function precios() {
+  $$('[data-cop]').forEach(e => { const v = +e.dataset.cop; e.textContent = $m(v, 'COL'); });
+  $$('[data-eq]').forEach(e => { const v = +e.dataset.eq, x = v / tasa('COL') * tasa(pais); e.textContent = pais === 'COL' ? '' : `Aprox. ${$m(Math.round(x * 100) / 100)} ${PAISES[pais][1]}`; });
+}
+const ops = Object.entries(PAISES).map(([k, p]) => `<option value="${k}">${p[0]}</option>`).join('');
+$('pais').innerHTML = ops; $('ag-pais').innerHTML = ops;
+function ponerPais(k, guardar) {
+  pais = k; $('pais').value = k; if (!$('ag-pais').dataset.tocado) $('ag-pais').value = k;
+  $('l-wa').placeholder = PAISES[k][5] ? '+' + PAISES[k][5] + ' …' : 'Con indicativo de país';
+  if (guardar) try { localStorage.setItem('dz_pais', k); } catch (e) { /* sin almacenamiento */ }
+  iniciarValores(); precios(); if (SIMS[act]) pintarSim();
+}
+$('pais').onchange = e => ponerPais(e.target.value, true);
+$('ag-pais').onchange = e => { e.target.dataset.tocado = '1'; };
+fijas(); ponerPais(pais);
+let an = innerWidth, tr; addEventListener('resize', () => { if (innerWidth === an) return; an = innerWidth; clearTimeout(tr); tr = setTimeout(() => { fijas(); if (SIMS[act]) calcular(); }, 150); });
+let tocado = false; panel.addEventListener('input', () => { tocado = true; }, { once: true });
+fetch(API + '/api/tasas').then(r => r.json()).then(d => { if (d && d.rates) { tasas = d.rates; precios(); if (!tocado && pais !== 'COL') ponerPais(pais); } }).catch(() => { /* quedan las tasas de respaldo */ });
+
+function porHash() { const h = location.hash.slice(1); if (h === 'diagnostico') abrir('diagnostico', true); else if (h.startsWith('sim-')) abrir(h.slice(4), true); }
+addEventListener('hashchange', porHash); abrir('ganancia'); porHash();
+
+const mb = $('menu-b'), menu = $('menu'), cerrarMenu = () => { menu.classList.remove('on'); mb.setAttribute('aria-expanded', 'false'); };
+mb.onclick = () => mb.setAttribute('aria-expanded', menu.classList.toggle('on'));
+menu.addEventListener('click', e => { if (e.target.closest('a')) cerrarMenu(); });
+
+/* ── Ayuda: reúne el asesor virtual, WhatsApp, la agenda y la app ── */
+const ay = $('ayuda'), ab = $('ayuda-b'), cerrar = () => { ay.classList.remove('on'); ab.setAttribute('aria-expanded', 'false'); };
+ab.onclick = () => { const p = document.querySelector('.cw-panel.open'); if (p) { p.classList.remove('open'); return; } ab.setAttribute('aria-expanded', ay.classList.toggle('on')); };
+document.addEventListener('click', e => { if (!ay.contains(e.target)) cerrar(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { cerrar(); cerrarMenu(); tt.classList.remove('on'); } });
+ay.querySelectorAll('.ayuda-m a').forEach(a => a.addEventListener('click', cerrar));
+// El widget del bot carga desde el VPS; si no responde, la opción abre WhatsApp
+$('ay-bot').onclick = () => { cerrar(); const b = document.querySelector('.cw-btn'); if (b) b.click(); else window.open(`https://wa.me/${WA}`, '_blank', 'noopener'); };
+})();
