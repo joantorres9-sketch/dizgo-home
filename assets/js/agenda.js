@@ -23,11 +23,13 @@ const SERVICIOS = {
 };
 const TEMAS = [
   ['rentabilidad', 'Saber si mi negocio es rentable'], ['costos', 'Costos ocultos y punto de equilibrio'],
-  ['precio', 'Precio y costeo por producto'], ['fuga', 'Pedidos: de la pauta a la entrega'],
+  ['precio', 'Precio por producto'], ['fuga', 'Pedidos: de la pauta a la entrega'],
   ['caja', 'Caja, devoluciones y recaudo'], ['pauta', 'Crecer en pauta cuidando el margen'],
   ['equipo', 'Procesos, equipo e indicadores'], ['otro', 'Tienda física a digital u otro tema'],
 ];
-const E = { svc: 'orientacion', tema: null, dia: null, slot: null, cupos: {}, manual: false, ultima: null, n: 0 };
+// Los temas elegidos, en el orden en que se marcaron. El servidor guarda uno solo: va el primero y el resto llega en el reto.
+const elegidos = () => E.temas.map(k => TEMAS.find(x => x[0] === k)[1]);
+const E = { svc: 'orientacion', temas: [], dia: null, slot: null, cupos: {}, manual: false, ultima: null, n: 0 };
 
 const hora = (iso, tz) => new Date(iso).toLocaleTimeString('es-CO', { timeZone: tz, hour: 'numeric', minute: '2-digit' });
 const fecha = (iso, tz) => { const t = new Date(iso).toLocaleString('es-CO', { timeZone: tz, weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }); return (t[0].toUpperCase() + t.slice(1)).replace(/\s([ap])\.\s?m\./, '\u00a0$1.\u00a0m.'); };
@@ -77,9 +79,9 @@ function pintarHoras() {
 }
 
 function resumen() {
-  const s = SERVICIOS[E.svc], t = TEMAS.find(x => x[0] === E.tema);
+  const s = SERVICIOS[E.svc], t = elegidos();
   const cuando = E.manual ? 'Se acuerda con Joan por WhatsApp' : E.slot ? fecha(E.slot, TZ) + (igual(E.slot) ? '' : ` (${hora(E.slot, 'America/Bogota')} en Colombia)`) : 'Elija día y hora';
-  $('ag-resumen').innerHTML = [['Sesión', `${s.n}, ${s.d} min`], ['Fecha', cuando], ['Tema', t ? t[1] : 'Por definir'], ['Valor', s.precio]]
+  $('ag-resumen').innerHTML = [['Sesión', `${s.n}, ${s.d} min`], ['Fecha', cuando], [t.length > 1 ? 'Temas' : 'Tema', t.join(', ') || 'Por definir'], ['Valor', s.precio]]
     .map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('');
   $('ag-enviar').textContent = E.manual ? 'Solicitar por WhatsApp' : 'Reservar mi sesión';
 }
@@ -98,12 +100,12 @@ async function reservar(ev) {
   if (f.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) return error('Revise su correo, o déjelo vacío.', 'ag-email');
   if (!E.manual && !E.slot) return error('Elija un día y una hora de la agenda.');
   // El servicio elegido y el resultado del diagnóstico o simulador le llegan a Joan como contexto
-  const ctx = [s.nota && `[${s.nota}]`, window.dzDiag && `[Diagnóstico web: ${window.dzDiag.pct} %, ${window.dzDiag.lv}]`, window.dzSim && `[Simulador: ${window.dzSim}]`].filter(Boolean).join('\n');
+  const ctx = [E.temas.length > 1 && `[Temas: ${elegidos().join('; ')}]`, s.nota && `[${s.nota}]`, window.dzDiag && `[Diagnóstico web: ${window.dzDiag.pct} %, ${window.dzDiag.lv}]`, window.dzSim && `[Simulador: ${window.dzSim}]`].filter(Boolean).join('\n');
   if (ctx) f.reto = (f.reto ? f.reto + '\n\n' : '') + ctx;
-  const t = TEMAS.find(x => x[0] === E.tema);
+  const t = elegidos().join('; ');
 
   if (E.manual) {
-    const txt = ['Hola, Joan. Quiero agendar: ' + s.n, 'Nombre: ' + f.nombre, 'País: ' + f.pais, 'WhatsApp: ' + f.whatsapp, f.email && 'Correo: ' + f.email, t && 'Tema: ' + t[1],
+    const txt = ['Hola, Joan. Quiero agendar: ' + s.n, 'Nombre: ' + f.nombre, 'País: ' + f.pais, 'WhatsApp: ' + f.whatsapp, f.email && 'Correo: ' + f.email, t && 'Temas: ' + t,
       `Preferencia: ${$('ag-fecha').value || 'cualquier día'}, ${$('ag-franja').value}`, f.reto && 'Mi situación: ' + f.reto].filter(Boolean).join('\n');
     window.open(`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
     return;
@@ -111,7 +113,7 @@ async function reservar(ev) {
   const b = $('ag-enviar'); b.disabled = true; b.textContent = 'Reservando…'; aviso('');
   try {
     const r = await fetch(`${API}/api/public/asesorias/reservar`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...f, servicio: s.api, tema: E.tema, inicio: E.slot, zona_horaria: TZ }) });
+      body: JSON.stringify({ ...f, servicio: s.api, tema: E.temas[0] || null, inicio: E.slot, zona_horaria: TZ }) });
     const d = await r.json().catch(() => ({}));
     if (r.status === 409) { E.slot = null; await cargar(); return aviso('Ese horario acaba de ocuparse. Elija otro, por favor.'); }
     if (!r.ok) throw new Error(d.error || '');
@@ -125,7 +127,7 @@ function confirmada(d, f, t) {
   $('ag-form').hidden = true; $('ag-listo').hidden = false;
   $('ok-cuando').textContent = `${d.servicio}: ${fecha(d.inicio, TZ)}${igual(d.inicio) ? '' : ` (${hora(d.inicio, 'America/Bogota')} en Colombia)`}, ${d.duracionMin} minutos.`;
   $('ok-cod').textContent = d.codigo;
-  $('ok-wa').href = `https://wa.me/${WA}?text=${encodeURIComponent(`Hola, Joan. Reservé en www.dizgo.app.\nCódigo: ${d.codigo}\nSesión: ${d.servicio}\nFecha: ${fecha(d.inicio, 'America/Bogota')} (hora Colombia)\nNombre: ${f.nombre}${t ? '\nTema: ' + t[1] : ''}`)}`;
+  $('ok-wa').href = `https://wa.me/${WA}?text=${encodeURIComponent(`Hola, Joan. Reservé en www.dizgo.app.\nCódigo: ${d.codigo}\nSesión: ${d.servicio}\nFecha: ${fecha(d.inicio, 'America/Bogota')} (hora Colombia)\nNombre: ${f.nombre}${t ? '\nTemas: ' + t : ''}`)}`;
   if (/^https:\/\/([a-z]+\.)?google\.com\//.test(d.google_calendar || '')) $('ok-gcal').href = d.google_calendar; else $('ok-gcal').hidden = true;
   $('agendar').scrollIntoView();
 }
@@ -142,7 +144,7 @@ function ics() {
 }
 
 $('ag-temas').innerHTML = TEMAS.map(([k, l]) => `<button type="button" data-k="${k}" aria-pressed="false">${l}</button>`).join('');
-$('ag-temas').onclick = e => { const b = e.target.closest('button'); if (!b) return; E.tema = b.dataset.k; $('ag-temas').querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); resumen(); };
+$('ag-temas').onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k, on = !E.temas.includes(k); E.temas = on ? [...E.temas, k] : E.temas.filter(x => x !== k); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); resumen(); };
 $('ag-dias').onclick = e => { const b = e.target.closest('button'); if (!b) return; E.dia = b.dataset.d; E.slot = null; $('ag-dias').querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); pintarHoras(); resumen(); };
 $('ag-horas').onclick = e => { const b = e.target.closest('button'); if (!b) return; E.slot = b.dataset.i; pintarHoras(); aviso(''); resumen(); };
 document.querySelectorAll('.sv button').forEach(b => { b.onclick = () => elegir(b.dataset.svc); });

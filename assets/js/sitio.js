@@ -93,7 +93,9 @@ function columnas(d, { c = C.gan, H = 190, fT } = {}) {
   return `<svg viewBox="0 0 ${W} ${H}" width="100%"><line class="ej" x1="0" x2="${W}" y1="${H - 26}" y2="${H - 26}"/>${d.map((x, i) => { const h = x.v / mx * (H - 58), cx = s * (i + .5), y = H - 26 - h;
     return `<path ${mk(`${x.n}: ${fT ? fT(x) : x.t}`)} fill="${x.c || c}" d="M${cx - bw / 2} ${H - 26}V${y + 4}q0-4 4-4h${bw - 8}q4 0 4 4V${H - 26}Z"/><text class="v" x="${cx}" y="${y - 8}" text-anchor="middle" style="font-size:14px">${x.t}</text><text x="${cx}" y="${H - 8}" text-anchor="middle" style="font-size:13px">${x.n}</text>`; }).join('')}</svg>`;
 }
-const tabla = (h, f) => `<details class="tabla"><summary>Ver los datos en tabla</summary><div class="scroll"><table><thead><tr>${h.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${f.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`;
+// Aquí se muestra el resumen; el detalle se pide por WhatsApp y Joan lo envía en PDF
+const INF = `<div class="inf"><h3>En el informe</h3><ul><li>Las cinco mejoras comparadas</li><li>El valor de cada costo del mes</li><li>Una recomendación de Joan para su caso</li></ul><a class="b b-2" href="#lead">Pedir el PDF</a></div>`;
+const MAS = t => `<p class="mas">${t} <a href="#lead">Pedir el PDF</a></p>`;
 
 const tt = $('tt');
 function verTT(e) {
@@ -109,9 +111,9 @@ addEventListener('scroll', () => tt.classList.remove('on'), { passive: true });
 // t: '$' dinero, '%' porcentaje, 'n' cantidad. Los valores iniciales son un ejemplo editable.
 const calcEntrega = v => {
   const enviados = v.pedidos * (1 - v.cancel / 100), entregados = enviados * (1 - v.dev / 100), devueltos = enviados - entregados;
-  const ventas = entregados * v.precio, producto = entregados * v.costo, flete = entregados * v.flete, fdev = devueltos * v.fdev, pauta = v.pedidos * v.pauta;
-  const total = producto + flete + fdev + pauta + v.fijos;
-  return { enviados, entregados, devueltos, ventas, producto, flete, fdev, pauta, fijos: v.fijos, total, gan: ventas - total };
+  const ventas = entregados * v.precio, producto = entregados * v.costo, flete = entregados * v.flete, fdev = devueltos * v.fdev, pauta = v.pedidos * v.pauta, com = ventas * v.com / 100;
+  const total = producto + flete + com + fdev + pauta + v.fijos;
+  return { enviados, entregados, devueltos, ventas, producto, flete, com, fdev, pauta, fijos: v.fijos, total, gan: ventas - total };
 };
 const SIMS = {
   ganancia: {
@@ -120,18 +122,18 @@ const SIMS = {
       ['pedidos', 'Pedidos generados al mes', 'n', 600], ['precio', 'Precio de venta', '$', 89900], ['costo', 'Costo del producto', '$', 32000],
       ['flete', 'Flete por pedido entregado', '$', 15500], ['fdev', 'Cobro por pedido devuelto', '$', 18000, 'Lo que le descuenta la transportadora.'],
       ['pauta', 'Publicidad por pedido generado', '$', 13000, 'Inversión del mes dividida entre todos los pedidos.'],
-      ['cancel', 'Pedidos que se cancelan', '%', 25], ['dev', 'Enviados que se devuelven', '%', 18], ['fijos', 'Gastos fijos del mes', '$', 2500000, 'Equipo, plataforma, arriendo, herramientas.'],
+      ['cancel', 'Pedidos que se cancelan', '%', 25], ['dev', 'Enviados que se devuelven', '%', 18], ['com', 'Comisiones y recaudo', '%', 3, 'Sobre las ventas entregadas.'], ['fijos', 'Gastos fijos del mes', '$', 2500000, 'Equipo, plataforma, arriendo, herramientas.'],
     ],
     calc(v) {
       const r = calcEntrega(v), mg = r.ventas ? r.gan / r.ventas * 100 : 0, p = x => pct(r.ventas ? x / r.ventas * 100 : 0);
       const pal = [['Bajar las devoluciones 5 puntos', { dev: Math.max(0, v.dev - 5) }], ['Bajar las cancelaciones 5 puntos', { cancel: Math.max(0, v.cancel - 5) }], ['Subir el precio 5 %', { precio: v.precio * 1.05 }], ['Bajar 10 % la publicidad por pedido', { pauta: v.pauta * .9 }], ['Negociar 5 % el producto', { costo: v.costo * .95 }]]
         .map(([n, c]) => ({ n, v: calcEntrega({ ...v, ...c }).gan - r.gan })).sort((a, b) => b.v - a.v);
-      const segs = [['Producto', r.producto, C.prod], ['Fletes', r.flete, C.otro], ['Publicidad', r.pauta, C.pauta], ['Devoluciones', r.fdev, C.dev], ['Gastos fijos', r.fijos, C.fijo], ...(r.gan > 0 ? [['Le queda', r.gan, C.gan]] : [])].map(([n, x, c]) => ({ n, v: x, c, t: p(x) }));
+      const segs = [['Producto', r.producto, C.prod], ['Fletes y comisiones', r.flete + r.com, C.otro], ['Publicidad', r.pauta, C.pauta], ['Devoluciones', r.fdev, C.dev], ['Gastos fijos', r.fijos, C.fijo], ...(r.gan > 0 ? [['Le queda', r.gan, C.gan]] : [])].map(([n, x, c]) => ({ n, v: x, c, t: p(x) }));
       return {
         kpis: [['Ganancia del mes', $m(r.gan)], ['Margen sobre ventas', pct(mg)], ['Pedidos entregados', num(r.entregados)], ['Ganancia por entrega', $m(r.entregados ? r.gan / r.entregados : 0)]],
         html: `<div class="gr"><div class="g"><h3>Adónde va cada venta</h3><p>Ventas entregadas: ${$m(r.ventas)}</p>${dona(segs, pct(mg, 0), r.gan >= 0 ? 'le queda' : 'margen')}</div>
-          <div class="g"><h3>Qué mueve más su ganancia</h3><p>Lo que sumaría cada mejora al mes, con lo demás igual</p>${barras(pal.map(x => ({ ...x, t: '+' + $m(x.v) })))}</div></div>
-          <p class="lectura">${r.gan > 0 ? `De ${num(v.pedidos)} pedidos generados se entregan ${num(r.entregados)}. La mejora con más efecto hoy es <strong>${pal[0].n.toLowerCase()}</strong>: ${$m(pal[0].v)} más al mes.` : `Con estos valores el mes cierra en ${$m(r.gan)}. El primer paso sugerido es <strong>${pal[0].n.toLowerCase()}</strong>, que aporta ${$m(pal[0].v)} al mes.`}</p>`,
+          <div class="g"><h3>Qué mueve más su ganancia</h3><p>Lo que sumaría cada mejora al mes, con lo demás igual</p>${barras(pal.slice(0, 2).map(x => ({ ...x, t: '+' + $m(x.v) })))}</div></div>
+          <p class="lectura">${r.gan > 0 ? `De ${num(v.pedidos)} pedidos generados se entregan ${num(r.entregados)}. La mejora con más efecto hoy es <strong>${pal[0].n.toLowerCase()}</strong>: ${$m(pal[0].v)} más al mes.` : `Con estos valores el mes cierra en ${$m(r.gan)}. El primer paso sugerido es <strong>${pal[0].n.toLowerCase()}</strong>, que aporta ${$m(pal[0].v)} al mes.`}</p>${INF}`,
         resumen: `Ganancia del mes ${$m(r.gan)} (${pct(mg)}), ${num(v.pedidos)} pedidos, ${num(r.entregados)} entregados`,
       };
     },
@@ -148,12 +150,12 @@ const SIMS = {
       const P = m => { const q = 1 - (v.com + m) / 100; return q > .02 ? base / q : NaN; }, pv = P(v.mar);
       if (!isFinite(pv)) return { kpis: [['Precio sugerido', 'Revise los porcentajes'], ['Costo por entrega', $m(base)], ['Margen', pct(v.mar)], ['Comisiones', pct(v.com)]], html: '<p class="lectura">La suma de margen y comisiones se acerca al 100 %. Baje uno de los dos para calcular un precio.</p>', resumen: '' };
       const segs = [['Producto', v.costo, C.prod], ['Flete y empaque', v.flete + v.emp, C.otro], ['Publicidad', v.pauta, C.pauta], ['Devoluciones', reparto, C.dev], ['Comisiones', pv * v.com / 100, C.fijo], ['Le queda', pv * v.mar / 100, C.gan]].map(([n, x, c]) => ({ n, v: x, c, t: $m(Math.round(x * 100) / 100) }));
-      const op = [...new Set([5, 10, 15, 20, 25, 30, v.mar])].sort((a, b) => a - b).filter(m => isFinite(P(m)));
+      const op = [v.mar - 5, v.mar, v.mar + 5].filter(m => m >= 0 && isFinite(P(m)));
       const f = x => $m(PAISES[pais][3] ? Math.round(x * 100) / 100 : Math.ceil(x / 100) * 100);
       return {
         kpis: [['Precio sugerido', f(pv)], ['Le queda por entrega', $m(pv * v.mar / 100)], ['Costo por entrega', $m(base)], ['Veces el costo del producto', v.costo ? num(pv / v.costo, 1) + ' veces' : 'Sin costo']],
         html: `<div class="gr"><div class="g"><h3>De qué se compone el precio</h3><p>Cada parte, en ${PAISES[pais][1]}</p>${dona(segs, pct(v.mar, 0), 'le queda')}</div>
-          <div class="g"><h3>Precio según el margen</h3><p>Compare antes de decidir</p>${barras(op.map(m => ({ n: `Margen de ${pct(m)}`, v: P(m), t: f(P(m)), c: m === v.mar ? C.gan : C.otro })))}</div></div>
+          <div class="g"><h3>Precio según el margen</h3><p>Compare antes de decidir</p>${barras(op.map(m => ({ n: `Margen de ${pct(m)}`, v: P(m), t: f(P(m)), c: m === v.mar ? C.gan : C.otro })))}${MAS('La comparación completa va en el informe.')}</div></div>
           <p class="lectura">Vender a ${f(pv)} cubre el producto, la entrega, la publicidad y las devoluciones, y le deja ${$m(pv * v.mar / 100)} por pedido entregado. Los gastos fijos salen de ese valor.</p>`,
         resumen: `Precio sugerido ${f(pv)} con margen de ${pct(v.mar)}, costo por entrega ${$m(base)}`,
       };
@@ -173,8 +175,7 @@ const SIMS = {
       return {
         kpis: [['Punto de equilibrio', `${num(pe)} ventas`], ['En dinero', $m(pe * v.precio)], ['Ventas para su meta', num(pm)], ['Resultado con sus ventas de hoy', $m(g)]],
         html: `<div class="g"><h3>Ingresos y costos según las ventas del mes</h3><p>Donde se cruzan las líneas, el negocio cubre todo. A la derecha empieza la ganancia.</p>${lineas({ series: [{ n: 'Ingresos', c: C.gan, y: ing }, { n: 'Costos totales', c: C.pauta, y: cos }], x: xs.map(x => num(x)), cada: 2, marca: { i: pe / paso, t: `Equilibrio: ${num(pe)}` }, titulo: 'Ventas: ' })}</div>
-          <p class="lectura">Cada venta aporta ${$m(mc)} a los gastos fijos. ${g >= 0 ? `Hoy vende ${num(v.uds - pe)} por encima del equilibrio y gana ${$m(g)} al mes.` : `Le faltan <strong>${num(pe - v.uds)} ventas</strong> al mes para cubrir los gastos fijos, unas ${num(Math.ceil((pe - v.uds) / 26))} más por día hábil.`}</p>
-          ${tabla(['Ventas', 'Ingresos', 'Costos', 'Resultado'], xs.map((x, i) => [num(x), $m(ing[i]), $m(cos[i]), $m(ing[i] - cos[i])]))}`,
+          <p class="lectura">Cada venta aporta ${$m(mc)} a los gastos fijos. ${g >= 0 ? `Hoy vende ${num(v.uds - pe)} por encima del equilibrio y gana ${$m(g)} al mes.` : `Le faltan <strong>${num(pe - v.uds)} ventas</strong> al mes para cubrir los gastos fijos, unas ${num(Math.ceil((pe - v.uds) / 26))} más por día hábil.`}</p>`,
         resumen: `Punto de equilibrio ${num(pe)} ventas (${$m(pe * v.precio)}), resultado actual ${$m(g)}`,
       };
     },
@@ -194,8 +195,7 @@ const SIMS = {
       return {
         kpis: [['Recupera la inversión', mes > 0 ? `en el mes ${mes}` : 'después del año'], ['Ventas digitales al mes 12', $m(m12)], ['Aporte del primer año', $m(ap)], ['Queda de cada 100 vendidos', num(tc * 100, 1)]],
         html: `<div class="g"><h3>Dinero acumulado del canal digital</h3><p>Descuenta la inversión inicial, la publicidad, los envíos y el gasto fijo digital.</p>${lineas({ series: [{ n: 'Acumulado', c: C.gan, y: caja }], x: xs, cada: 3, marca: mes > 0 ? { i: mes, t: `Recupera: mes ${mes}` } : null })}</div>
-          <p class="lectura">${tc <= 0 ? 'Con este margen, la publicidad y los envíos se llevan el aporte del canal. Empiece por los productos de mayor margen y por el retiro en tienda.' : `Que ${pct(v.recoge)} de los clientes recoja en su local ahorra ${$m(ah)} de envíos en el mes 12 y lleva visitas a la tienda. ${mes > 0 ? `La inversión se recupera en el mes ${mes}.` : 'Para recuperar la inversión dentro del año, revise el gasto fijo o la meta de ventas.'}`}</p>
-          ${tabla(['Mes', 'Ventas digitales', 'Acumulado'], xs.map((x, i) => [x, $m(vs[i]), $m(caja[i])]))}`,
+          <p class="lectura">${tc <= 0 ? 'Con este margen, la publicidad y los envíos se llevan el aporte del canal. Empiece por los productos de mayor margen y por el retiro en tienda.' : `Que ${pct(v.recoge)} de los clientes recoja en su local ahorra ${$m(ah)} de envíos en el mes 12 y lleva visitas a la tienda. ${mes > 0 ? `La inversión se recupera en el mes ${mes}.` : 'Para recuperar la inversión dentro del año, revise el gasto fijo o la meta de ventas.'}`}</p>`,
         resumen: `Canal digital: ${$m(m12)} al mes 12, recuperación ${mes > 0 ? 'en el mes ' + mes : 'después del año'}, tienda vende ${$m(v.tienda)}`,
       };
     },
@@ -284,10 +284,10 @@ $('lead-form').addEventListener('submit', async e => {
     clearTimeout(tm); ok = r.ok && (await r.json()).ok === true;
   } catch (err) { ok = false; }
   b.disabled = false; b.textContent = t0;
-  const wa = `https://wa.me/${WA}?text=${encodeURIComponent(`Hola, Joan. Soy ${n}. Usé el simulador "${u.nombre}" de www.dizgo.app.\n${u.resumen || ''}\nMe gustaría revisar el resultado con usted.`)}`;
+  const wa = `https://wa.me/${WA}?text=${encodeURIComponent(`Hola, Joan. Soy ${n}. Usé el simulador "${u.nombre}" de www.dizgo.app.\n${u.resumen || ''}\nQuiero recibir el informe en PDF con el detalle.`)}`;
   $('lead-form').hidden = true; const caja = $('lead-ok'); caja.hidden = false;
   caja.innerHTML = ok
-    ? `<h3>Listo, ${esc(n.split(' ')[0])}. Su resultado quedó guardado.</h3><p>Joan lo revisa y le escribe por WhatsApp. Si prefiere avanzar ya, elija una hora para la llamada gratuita.</p><div class="bs" style="margin-top:16px"><a class="b b-3" href="#agendar">Elegir hora</a><a class="b b-2" href="${wa}" target="_blank" rel="noopener">Escribirle ahora</a></div>`
+    ? `<h3>Listo, ${esc(n.split(' ')[0])}. Su solicitud quedó guardada.</h3><p>Joan le escribe por WhatsApp para enviarle el informe. Si prefiere avanzar ya, elija una hora para la llamada gratuita.</p><div class="bs" style="margin-top:16px"><a class="b b-3" href="#agendar">Elegir hora</a><a class="b b-2" href="${wa}" target="_blank" rel="noopener">Escribirle ahora</a></div>`
     : `<h3>Falta un paso, ${esc(n.split(' ')[0])}</h3><p>Envíe el resultado por WhatsApp para que Joan lo reciba. El mensaje ya va escrito.</p><div class="bs" style="margin-top:16px"><a class="b b-3" href="${wa}" target="_blank" rel="noopener">Enviar por WhatsApp</a></div>`;
   caja.querySelector('h3').tabIndex = -1; caja.querySelector('h3').focus();
   window.dzSim = u.resumen; if (!$('ag-nombre').value) { $('ag-nombre').value = n; $('ag-wa').value = '+' + w; }

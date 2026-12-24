@@ -14,18 +14,18 @@
 <meta property="og:image" content="https://www.dizgo.app/assets/img/joan-montana.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E8A020'/%3E%3Ctext x='32' y='46' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='40' text-anchor='middle' fill='%2314232e'%3ED%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230D1E35'/%3E%3Cpath fill='%23F58720' d='M108 124 256 299 169 234 211 250 125 201 168 217ZM404 124 256 299 343 234 301 250 387 201 344 217ZM256 300l27.5 82-27.5 44-27.5-44Z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/sitio.css?v=3">
+<link rel="stylesheet" href="/assets/css/sitio.css?v=4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "DIZGO", "url": "https://www.dizgo.app/", "image": "https://www.dizgo.app/assets/img/joan-montana.jpg", "telephone": "+57 324 404 4773", "description": "Consultoría en rentabilidad, costos y procesos para tiendas en línea y físicas de Latinoamérica.", "founder": {"@type": "Person", "name": "Joan Torres", "sameAs": ["https://www.linkedin.com/in/joantorres9", "https://www.instagram.com/joan.torres.m/", "https://www.tiktok.com/@joan.torres.m"]}, "address": {"@type": "PostalAddress", "addressLocality": "Medellín", "addressCountry": "CO"}, "areaServed": ["Colombia", "Ecuador", "México", "Perú", "Chile", "Panamá"]}</script>
 </head>
 <body>
 <a class="salto" href="#contenido">Ir al contenido</a>
 <header class="nav">
   <div class="w">
-    <a class="logo" href="/"><i>D</i>DIZGO</a>
+    <a class="logo" href="/"><i><svg viewBox="88 100 336 346" fill="currentColor" aria-hidden="true"><path d="M108 124 256 299 169 234 211 250 125 201 168 217ZM404 124 256 299 343 234 301 250 387 201 344 217ZM256 300l27.5 82-27.5 44-27.5-44Z"/></svg></i>DIZGO</a>
     <nav aria-label="Principal"><a href="#simuladores">Simuladores</a><a href="#consultoria">Servicios</a><a href="#omnicanal">Tienda física y digital</a><a href="#mundo">Cifras</a><a href="#joan">Joan Torres</a><a href="/blog/">Blog</a></nav>
     <a class="b b-3" href="#agendar" data-servicio="orientacion">Llamada gratis</a>
     <button class="menu-b" id="menu-b" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -35,6 +35,7 @@
 
 <main id="contenido">
 <section class="hero" id="inicio">
+  <img class="fondo" src="/assets/img/fondo-tienda.webp" width="1920" height="1080" fetchpriority="high" alt="">
   <div class="w">
     <div>
       <h1><span>Su tienda vende.</span> Descubra cuánto&nbsp;le&nbsp;queda.</h1>
@@ -46,7 +47,6 @@
       <p class="nota">El simulador es gratuito y muestra el resultado sin registro.</p>
     </div>
     <div class="hero-f">
-      <img src="/assets/img/joan-montana-900.webp" srcset="/assets/img/joan-montana-560.webp 560w, /assets/img/joan-montana-900.webp 900w" sizes="(max-width:760px) 100vw, 520px" width="900" height="1125" fetchpriority="high" alt="Joan Torres, consultor de DIZGO, en las montañas de Antioquia">
       <div class="informe">
         <h2>De cada $100 que vendió esta tienda</h2>
         <div id="g-hero"></div>
@@ -69,12 +69,12 @@
       <div id="sim-vista"><noscript><p class="diag">Active JavaScript para usar los simuladores, o escríbanos por WhatsApp al +57 324 404 4773.</p></noscript></div>
       <div class="lead-f" id="lead">
         <form id="lead-form" class="f" novalidate>
-          <h3>¿Quiere que Joan revise este resultado?</h3>
-          <p>Deje su contacto y le escribe por WhatsApp con una recomendación para su negocio. Sin costo.</p>
+          <h3>Pida el detalle de su resultado en PDF</h3>
+          <p>Aquí ve el resumen. Deje su contacto y Joan le escribe por WhatsApp para enviarle el informe. El costeo completo de su negocio se trabaja en el <a href="#agendar" data-servicio="diagnostico">Diagnóstico Express</a>.</p>
           <div class="lead-g">
             <div><label for="l-nombre">Nombre</label><input id="l-nombre" autocomplete="name" required></div>
             <div><label for="l-wa">WhatsApp</label><input id="l-wa" type="tel" inputmode="tel" autocomplete="tel" required></div>
-            <button class="b b-3" type="submit">Quiero la revisión</button>
+            <button class="b b-1" type="submit">Pedir el PDF</button>
           </div>
           <input class="trampa" id="l-web" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label class="ok" for="l-ok"><input type="checkbox" id="l-ok"><span>Autorizo a DIZGO a guardar estos datos y contactarme por WhatsApp, según la <a href="https://app.dizgo.app/privacidad" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
@@ -87,7 +87,8 @@
   </div>
 </section>
 
-<section class="sec" id="caso">
+<section class="sec oscura" id="caso">
+  <img class="fondo" src="/assets/img/fondo-bodega.webp" width="1920" height="1080" loading="lazy" alt="">
   <div class="w">
     <div class="cab"><h2>Vender 100 pedidos no es cobrar 100 pedidos</h2><p>Así se ve la operación de una tienda contraentrega en Colombia cuando se mira pedido por pedido.</p></div>
     <div class="caso">
@@ -96,25 +97,30 @@
       <div class="g d"><h3>Cuánto tarda el dinero en volver</h3><p>Días promedio desde el pedido hasta el recaudo: 21,9</p><div id="g-tiempo"></div></div>
     </div>
     <p class="fuente caso-p">Base: 9.763 pedidos de 2023, sin datos del negocio ni de sus clientes. La publicidad ($9.000 por pedido) y los 15 días de recaudo son valores de referencia. El resultado es antes de equipo y gastos fijos.</p>
-    <div class="bs" style="margin-top:28px"><a class="b b-3" href="#simuladores" data-abrir="ganancia">Hacer esta cuenta con mis datos</a></div>
+    <div class="bs" style="margin-top:28px"><a class="b b-1" href="#simuladores" data-abrir="ganancia">Hacer esta cuenta con mis datos</a></div>
   </div>
 </section>
 
 <section class="sec niebla" id="metodo">
-  <div class="w met">
-    <figure><img src="/assets/img/proceso-mapa.webp" width="1200" height="810" loading="lazy" alt="Mapa de proceso dibujado a mano, con tiempos, documentos e indicadores en notas de colores"><figcaption>Mapa de una producción avícola, desde el alistamiento del corral hasta la entrega</figcaption></figure>
-    <div>
-      <h2>Los costos ocultos aparecen cuando se dibuja el proceso</h2>
-      <p style="margin-top:16px;font-size:18px">Cada paso de su operación queda a la vista, con su tiempo, sus responsables y su indicador. Ahí se ve qué se repite, qué espera y qué se puede cobrar mejor.</p>
-      <a class="b b-3" style="margin-top:26px" href="#agendar" data-servicio="diagnostico">Revisar mi proceso</a>
+  <div class="w">
+    <div class="cab"><h2>Del papel al tablero digital</h2><p>Primero se dibuja el proceso con su equipo. Después pasa a un tablero que todos consultan, donde se ve qué espera, qué se repite y qué mejorar.</p></div>
+    <div class="paso-d">
+      <figure><img src="/assets/img/proceso-mapa.webp" width="1200" height="810" loading="lazy" alt="Mapa de proceso dibujado a mano, con tiempos, documentos e indicadores en notas de colores"><figcaption>En papel: producción avícola, del corral a la entrega</figcaption></figure>
+      <svg class="flecha" viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h42M34 3l10 9-10 9"/></svg>
+      <figure><div class="tablero"><div class="tb"><b>Salida según el pedido</b><ul><li class="n-t">Tiempo</li><li class="n-o">Oportunidad de valor</li><li class="n-e">Espera por revisar</li></ul></div>
+<div class="carril"><h4>Venta directa</h4><ol><li class=""><b>Empaque</b><span>2 min</span></li><li class="fin"><b>Cliente</b><span>Entrega</span></li></ol></div><div class="carril"><h4>Cooperativa</h4><ol><li class=""><b>Empaque</b><span>2 min</span></li><li class="esp"><b>Refrigerar</b><span>½ día</span></li><li class="fin"><b>Cooperativa</b><span>Cuenta de cobro</span></li></ol></div><div class="carril"><h4>Distribución</h4><ol><li class="op"><b>Aliñado</b><span>1 min</span></li><li class=""><b>Reposo</b><span>10 min</span></li><li class=""><b>Empaque</b><span>2 min</span></li><li class="esp"><b>Refrigerar</b><span>½ día</span></li><li class="fin"><b>Entrega</b><span>Cuenta de cobro</span></li></ol></div>
+      </div><figcaption>En digital: la última etapa del mismo mapa, por canal de venta</figcaption></figure>
     </div>
+    <p class="hallazgo">En distribución, preparar el pedido toma <strong>13 minutos</strong> y la refrigeración <strong>medio día</strong>. Con eso a la vista, el equipo sabe por dónde empezar a mejorar.</p>
+    <a class="b b-3" href="#agendar" data-servicio="diagnostico">Revisar mi proceso</a>
   </div>
 </section>
 
-<section class="sec" id="consultoria">
+<section class="sec marca" id="consultoria">
+  <svg class="agua" viewBox="88 100 336 346" fill="currentColor" aria-hidden="true"><path d="M108 124 256 299 169 234 211 250 125 201 168 217ZM404 124 256 299 343 234 301 250 387 201 344 217ZM256 300l27.5 82-27.5 44-27.5-44Z"/></svg>
   <div class="w">
     <div class="cab"><h2>Elija cómo empezar</h2><p>Si no está seguro, comience por la <a class="enl" href="#agendar" data-servicio="orientacion">llamada de orientación gratuita</a>: 30 minutos para entender su caso y definir la ruta.</p></div>
-    <ul class="serv"><li><h3>Diagnóstico Express</h3><p>Una sesión de 60 minutos sobre sus costos, indicadores y punto de equilibrio. Se cruzan los pedidos de Meta Ads, Shopify y Dropi. Recibe un informe de hallazgos y un plan de acción.</p><div class="pr"><span data-cop="250000">$250.000</span> COP<small data-eq="250000"></small></div><a class="b b-2" href="#agendar" data-servicio="diagnostico">Reservar sesión</a></li><li><h3>Mentoría Premium</h3><p>Cuatro semanas trabajando sus costos, precios, operación y campañas. Incluye cuatro sesiones en vivo, las grabaciones y un repositorio de recursos.</p><div class="pr"><span data-cop="1200000">$1.200.000</span> COP<small data-eq="1200000"></small></div><a class="b b-2" href="#agendar" data-servicio="mentoria">Empezar mentoría</a></li><li><h3>Consultoría para empresas</h3><p>Procesos más ágiles, costos ocultos a la vista, tablero de indicadores y equipo entrenado. Para operaciones que venden en tienda, en línea o en ambos canales.</p><div class="pr">A la medida<small>Se cotiza después de la llamada</small></div><a class="b b-2" href="#agendar" data-servicio="empresarial">Contar mi caso</a></li></ul>
+    <ul class="serv"><li class="uno"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>Diagnóstico Express</h3><p>Una sesión de 60 minutos sobre sus costos, indicadores y punto de equilibrio. Se cruzan los pedidos de Meta Ads, Shopify y Dropi. Recibe un informe de hallazgos y un plan de acción.</p><div class="pr"><span data-cop="250000">$250.000</span> COP<small data-eq="250000"></small></div><a class="b b-1" href="#agendar" data-servicio="diagnostico">Reservar sesión</a></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-9M15 6h6v6"/></svg><h3>Mentoría Premium</h3><p>Cuatro semanas trabajando sus costos, precios, operación y campañas. Incluye cuatro sesiones en vivo, las grabaciones y un repositorio de recursos.</p><div class="pr"><span data-cop="1200000">$1.200.000</span> COP<small data-eq="1200000"></small></div><a class="b b-2" href="#agendar" data-servicio="mentoria">Empezar mentoría</a></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-3v19M12 8l8 3v10M2 21h20M8 8v.01M8 12v.01M8 16v.01M16 14v.01M16 17v.01"/></svg><h3>Consultoría para empresas</h3><p>Procesos más ágiles, costos ocultos a la vista, tablero de indicadores y equipo entrenado. Para operaciones que venden en tienda, en línea o en ambos canales.</p><div class="pr">A la medida<small>Se cotiza después de la llamada</small></div><a class="b b-2" href="#agendar" data-servicio="empresarial">Contar mi caso</a></li></ul>
   </div>
 </section>
 
@@ -135,7 +141,8 @@
   </div>
 </section>
 
-<section class="sec" id="mundo">
+<section class="sec conf" id="mundo">
+  <img class="fondo" src="/assets/img/fondo-ciudad.webp" width="1920" height="1080" loading="lazy" alt="">
   <div class="w">
     <div class="cab"><h2>El comercio en línea sigue creciendo en la región</h2><p>Cifras de gremios y entidades oficiales para decidir dónde y cómo vender.</p></div>
     <div class="merc">
@@ -182,7 +189,7 @@
           <button type="button" data-svc="mentoria" aria-pressed="false"><b>Mentoría Premium</b><span>4 semanas, $1.200.000 COP</span></button>
           <button type="button" data-svc="empresarial" aria-pressed="false"><b>Consultoría para empresas</b><span>30 min para definir el alcance</span></button>
         </div></fieldset>
-        <fieldset><legend>Tema principal</legend><div class="chips" id="ag-temas"></div></fieldset>
+        <fieldset><legend>Temas <small>Puede elegir varios</small></legend><div class="chips" id="ag-temas"></div></fieldset>
         <fieldset><legend>Día y hora</legend>
           <div id="ag-auto"><div class="dias" id="ag-dias"></div><div class="horas" id="ag-horas"></div><p class="tz" id="ag-tz"></p></div>
           <div id="ag-manual" hidden><p style="margin-bottom:14px">La agenda en línea no respondió. Díganos cuándo le queda bien y Joan confirma por WhatsApp.</p><div class="dos"><div><label for="ag-fecha">Fecha</label><input type="date" id="ag-fecha"></div><div><label for="ag-franja">Horario</label><select id="ag-franja"><option>en la mañana</option><option>en la tarde</option></select></div></div></div>
@@ -199,11 +206,11 @@
         <input class="trampa" id="ag-web" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"></fieldset>
       </div>
       <aside><div>
-        <img src="/assets/img/joan-torres-560.webp" width="144" height="144" loading="lazy" alt="">
-        <p class="ag-t" style="margin:14px 0 0">Su reserva</p>
+        <div class="ag-j"><img src="/assets/img/joan-torres-560.webp" width="144" height="144" loading="lazy" alt=""><div><p class="ag-t">Su reserva</p><p>Con Joan Torres</p></div></div>
         <dl id="ag-resumen"></dl>
         <button class="b b-1" type="submit" id="ag-enviar">Reservar mi sesión</button>
         <p class="aviso" id="ag-aviso" role="alert"></p>
+        <div class="ag-q"><h3>Qué sigue</h3><ol><li>Recibe un código de reserva.</li><li>Joan confirma por WhatsApp y le envía el enlace de Teams.</li><li>En la sesión revisan sus números y definen el siguiente paso.</li></ol><h3>Tenga a la mano</h3><ul><li>Ventas y pedidos del último mes</li><li>Costo de sus productos principales</li><li>Gasto en publicidad y envíos</li></ul><a href="https://wa.me/573244044773" target="_blank" rel="noopener">Resolver una duda por WhatsApp</a></div>
         <p class="fuente">Al reservar acepta la <a href="https://app.dizgo.app/privacidad" target="_blank" rel="noopener">política de privacidad</a>. Los datos de pago se envían al confirmar.</p>
       </div></aside>
     </form>
@@ -251,7 +258,7 @@
 <footer class="pie">
   <div class="w">
     <div>
-      <div><a class="logo" href="/"><i>D</i>DIZGO</a><p>Rentabilidad, costos y procesos para negocios que venden en línea, en tienda o en ambos.</p><p style="margin-top:12px">Medellín, Colombia</p></div>
+      <div><a class="logo" href="/"><i><svg viewBox="88 100 336 346" fill="currentColor" aria-hidden="true"><path d="M108 124 256 299 169 234 211 250 125 201 168 217ZM404 124 256 299 343 234 301 250 387 201 344 217ZM256 300l27.5 82-27.5 44-27.5-44Z"/></svg></i>DIZGO</a><p>Rentabilidad, costos y procesos para negocios que venden en línea, en tienda o en ambos.</p><p style="margin-top:12px">Medellín, Colombia</p></div>
       <div><h2>Empezar</h2><a href="#simuladores">Simuladores</a><a href="#consultoria">Servicios</a><a href="#agendar">Agendar</a><a href="#precios">Planes de la app</a></div>
       <div><h2>Aprender</h2><a href="/blog/">Blog</a><a href="#academia">Academia</a><a href="#mundo">Cifras del sector</a><a href="https://app.dizgo.app">Entrar a la app</a></div>
       <div><h2>Contacto</h2><a href="https://wa.me/573244044773" target="_blank" rel="noopener">WhatsApp +57 324 404 4773</a><a href="https://www.instagram.com/joan.torres.m/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@joan.torres.m" target="_blank" rel="noopener">TikTok</a><a href="https://www.linkedin.com/in/joantorres9" target="_blank" rel="noopener">LinkedIn</a></div>
@@ -270,8 +277,8 @@
   <button type="button" class="ayuda-b" id="ayuda-b" aria-expanded="false" aria-controls="ayuda-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="2.8" y="13" width="4.4" height="6.2" rx="1.8"/><rect x="16.8" y="13" width="4.4" height="6.2" rx="1.8"/><path d="M19 19.2c0 1.6-1.6 2.3-3.4 2.3h-2.1"/></svg>¿Necesita ayuda?</button>
 </div>
 <div id="tt" role="status"></div>
-<script src="/assets/js/sitio.js?v=2"></script>
-<script src="/assets/js/agenda.js?v=1"></script>
-<script src="https://bot.dizgo.app/widget.js" data-title="Asesor DIZGO" data-subtitle="Respuesta inmediata" data-color="#0f5c46" data-welcome="¡Hola! Soy el asistente de DIZGO. ¿En qué le puedo ayudar hoy?" data-whatsapp="573244044773" defer></script>
+<script src="/assets/js/sitio.js?v=3"></script>
+<script src="/assets/js/agenda.js?v=3"></script>
+<script src="https://bot.dizgo.app/widget.js" data-title="Asesor DIZGO" data-subtitle="Respuesta inmediata" data-color="#0d1e35" data-welcome="¡Hola! Soy el asistente de DIZGO. ¿En qué le puedo ayudar hoy?" data-whatsapp="573244044773" defer></script>
 </body>
 </html>
