@@ -3,6 +3,17 @@
 La app (`app.dizgo.app`) **sigue en Vercel**. Esto mueve únicamente el sitio estático.
 El agendamiento sigue funcionando porque la API (`app.dizgo.app`) ya acepta peticiones desde `https://www.dizgo.app`.
 
+## ¿Tu VPS ya tiene un Caddy en Docker (n8n, chatbot)?
+Si `instalar.sh` se detiene diciendo que los puertos 80/443 están ocupados por `docker-proxy`, usa en su lugar:
+
+```bash
+rm -rf /tmp/dizgo-kit && git clone -q https://github.com/joantorres9-sketch/dizgo-home.git /tmp/dizgo-kit && bash /tmp/dizgo-kit/deploy/vps/instalar-caddy.sh
+```
+
+Levanta un contenedor `dizgo-web` con el sitio, lo conecta a la red del Caddy existente y **añade** al final de su Caddyfile los bloques de `www.dizgo.app` y `dizgo.app` (con copia de respaldo). Valida antes de recargar; si falla, restaura el respaldo. No reinicia n8n ni el chatbot. HTTPS lo saca Caddy solo cuando el DNS apunte al VPS (no hace falta `--ssl`).
+
+Para quitarlo: borra el bloque entre `# >>> DIZGO web` y `# <<< DIZGO web` del Caddyfile, recarga Caddy y `docker rm -f dizgo-web`.
+
 ## Qué hace `instalar.sh`
 1. Revisa quién ocupa los puertos 80/443. Si es otro programa distinto de nginx (Docker, Caddy, Traefik), **se detiene sin tocar nada**.
 2. Instala nginx y git si faltan.
