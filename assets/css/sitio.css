@@ -299,7 +299,7 @@ th{color:var(--tinta);font-weight:600}
 .agf>.fondo{inset:0 0 auto auto;width:auto;height:470px;-webkit-mask:linear-gradient(90deg,#0000,#000 34%);mask:linear-gradient(90deg,#0000,#000 34%)}
 .agf .cab{max-width:480px;min-height:250px}
 .ag{display:grid;grid-template-columns:minmax(0,1fr) 340px;border:1px solid var(--linea);border-radius:14px;background:#fff;overflow:clip}
-.ag aside>div{position:sticky;top:calc(var(--nav) + 24px)}
+.ag aside>div{height:100%;display:flex;flex-direction:column}
 .ag-f{padding:30px 32px}
 .ag fieldset{border:0;margin-bottom:30px;min-width:0}
 .ag legend,.ag-t{font-family:'Manrope',sans-serif;font-weight:700;font-size:18px;color:var(--tinta);margin-bottom:13px;padding:0}
@@ -485,7 +485,11 @@ th{color:var(--tinta);font-weight:600}
 .ag-q li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:11px;color:var(--tinta)}
 .ag-q li::before{content:"✓";width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#0f8060;color:#fff;font-weight:700;font-size:14.5px;line-height:1}
 .ag-q ol li::before{counter-increment:q;content:counter(q);background:#2f66b0}.ag-q ol li:nth-child(2)::before{background:#7b5ea7}.ag-q ol li:nth-child(3)::before{background:#f58720;color:#0d1e35}
-.ag-q a{display:inline-block;margin:16px 0 18px;font-weight:600}
+.ag-q a{width:100%;margin:20px 0 18px}
+.ag-i{flex:1;position:relative;min-height:320px;margin:0}
+.ag-i img,.ag aside .ag-i img{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;object-fit:cover;object-position:46% 20%}
+.ag-i figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 26px 20px;background:linear-gradient(transparent,#0d1e35e6);color:#fff;font-weight:600;font-size:16.5px}
+.ag-fin{margin-top:24px}
 
 /* Documento con membrete (política de privacidad) */
 .doc{background:var(--niebla);padding:44px 18px 72px}
@@ -524,7 +528,7 @@ th{color:var(--tinta);font-weight:600}
   .serv li{grid-template-columns:1fr 1fr;gap:12px 28px}
   .serv{gap:18px}.serv .cinta{font-size:13px;padding:11px 12px;top:-19px}
   .mapa{grid-template-columns:minmax(0,1fr)}#mp-d{min-height:0;margin-bottom:22px}
-  .ag{grid-template-columns:minmax(0,1fr)}.ag aside{border-left:0;border-top:1px solid var(--linea)}
+  .ag-i,.ag-fin{display:none}.ag{grid-template-columns:minmax(0,1fr)}.ag aside{border-left:0;border-top:1px solid var(--linea)}
   .par{grid-template-columns:1fr}
   .hero .w,.joan,.omni,.redes{gap:40px}
   .caso .a,.caso .c{grid-column:1/-1;border-right:0}.caso .c{border-top:1px solid var(--linea)}

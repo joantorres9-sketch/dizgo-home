@@ -34,7 +34,9 @@ const E = { svc: 'orientacion', temas: [], dia: null, slot: null, cupos: {}, man
 const hora = (iso, tz) => new Date(iso).toLocaleTimeString('es-CO', { timeZone: tz, hour: 'numeric', minute: '2-digit' });
 const fecha = (iso, tz) => { const t = new Date(iso).toLocaleString('es-CO', { timeZone: tz, weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }); return (t[0].toUpperCase() + t.slice(1)).replace(/\s([ap])\.\s?m\./, '\u00a0$1.\u00a0m.'); };
 const igual = iso => hora(iso, TZ) === hora(iso, 'America/Bogota');
-const aviso = t => { $('ag-aviso').textContent = t || ''; };
+// En computador el botón y su aviso están también al final del formulario
+const aviso = t => { for (const i of ['ag-aviso', 'ag-aviso2']) $(i).textContent = t || ''; };
+const botones = (t, no) => { for (const i of ['ag-enviar', 'ag-enviar2']) { $(i).textContent = t; $(i).disabled = !!no; } };
 
 // Lleva al formulario con el servicio ya marcado. Las secciones de arriba cambian de alto al dibujarse:
 // se reajusta unas veces y se detiene si la persona se mueve
@@ -117,7 +119,8 @@ function resumen() {
   const k = $('ag-pais').value || 'COL', valor = s.usd && window.dzPrecio ? dzPrecio(s.usd, k) : s.precio, tasa = s.usd && window.dzTasa ? dzTasa(k) : '';
   $('ag-resumen').innerHTML = [['ses', 'Sesión', `${s.n}, ${s.d} min`], ['fec', 'Fecha', cuando], ['tem', t.length > 1 ? 'Temas' : 'Tema', t.join(', ') || 'Por definir'], ['val', 'Valor', valor, tasa]]
     .map(([c, a, b, n]) => `<div class="r-${c}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONOS[c]}"/></svg><dt>${a}</dt><dd>${esc(b)}${n ? `<small>${esc(n)}</small>` : ''}</dd></div>`).join('');
-  $('ag-enviar').textContent = E.manual ? 'Solicitar por WhatsApp' : 'Reservar mi sesión';
+  botones(E.manual ? 'Solicitar por WhatsApp' : 'Reservar mi sesión');
+  $('ag-duda').href = `https://wa.me/${WA}?text=${encodeURIComponent(`Hola, Joan. Tengo una duda antes de reservar: ${s.n}${t.length ? ` (${t.join('; ')})` : ''}.`)}`;
 }
 
 async function reservar(ev) {
@@ -145,7 +148,7 @@ async function reservar(ev) {
     window.open(`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
     return;
   }
-  const b = $('ag-enviar'); b.disabled = true; b.textContent = 'Reservando…'; aviso('');
+  botones('Reservando…', true); aviso('');
   try {
     const r = await fetch(`${API}/api/public/asesorias/reservar`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ ...f, servicio: s.api, tema: E.temas[0] || null, inicio: E.slot, zona_horaria: TZ }) });
@@ -155,7 +158,7 @@ async function reservar(ev) {
     E.ultima = { ...d, servicio: s.n }; confirmada(E.ultima, f, t);
   } catch (e) {
     aviso('La reserva no quedó guardada. ' + (e && e.message && !/fetch/i.test(e.message) ? e.message + ' ' : '') + 'Intente de nuevo o escríbale a Joan por WhatsApp.');
-  } finally { b.disabled = false; resumen(); }
+  } finally { resumen(); }
 }
 
 function confirmada(d, f, t) {
