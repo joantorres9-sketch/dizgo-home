@@ -244,9 +244,11 @@ th{color:var(--tinta);font-weight:600}
 /* Omnicanal */
 .omni{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:center}
 .omni img{border-radius:14px;aspect-ratio:4/5;object-fit:cover;width:100%}
-.pasos{list-style:none;margin:28px 0 30px;counter-reset:p}
-.pasos li{counter-increment:p;display:grid;grid-template-columns:38px 1fr;padding:15px 0;border-top:1px solid var(--linea)}
-.pasos li::before{content:counter(p);font-family:'Manrope',sans-serif;font-weight:800;font-size:20px;color:var(--marina);line-height:1.35}
+.pasos{list-style:none;margin:28px 0 30px;counter-reset:p;display:grid;gap:12px}
+.pasos li{--c:#2f66b0;--f:#dfeafa;counter-increment:p;display:grid;grid-template-columns:62px 1fr;background:var(--f);border-radius:12px;overflow:hidden;box-shadow:0 8px 20px -10px rgba(13,30,53,.3)}
+.pasos li:nth-child(2){--c:#0f8060;--f:#daf1e8}.pasos li:nth-child(3){--c:#f58720;--f:#ffebd6}.pasos li:nth-child(4){--c:#7b5ea7;--f:#ebe3f6}
+.pasos li>div{padding:15px 20px;color:#33445a}
+.pasos li::before{content:counter(p);display:grid;place-items:center;background:var(--c);font-family:'Manrope',sans-serif;font-weight:800;font-size:25px;color:#fff}.pasos li:nth-child(3)::before{color:var(--tinta)}
 .pasos b{color:var(--tinta);display:block}
 
 /* Mercado */
