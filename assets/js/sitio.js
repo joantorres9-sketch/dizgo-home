@@ -25,13 +25,12 @@ const PAISES = {
   PRY: ['Paraguay', 'PYG', 'es-PY', 0, 6180, '595', ['America/Asuncion']],
   VEN: ['Venezuela', 'USD', 'en-US', 2, 1, '58', ['America/Caracas']],
   ESP: ['España', 'EUR', 'es-ES', 2, .93, '34', ['Europe/Madrid', 'Atlantic/Canary']],
-  EUR: ['Otro país de Europa', 'EUR', 'es-ES', 2, .93, '', []],
   OTRO: ['Otro país', 'USD', 'en-US', 2, 1, '', []],
 };
 let tasas = null, pais = 'COL';
 try {
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-  pais = Object.keys(PAISES).find(k => PAISES[k][6].includes(tz)) || (tz.startsWith('America/Argentina/') ? 'ARG' : tz.startsWith('Europe/') ? 'EUR' : /Bogota|^$|UTC/.test(tz) ? 'COL' : 'OTRO');
+  pais = Object.keys(PAISES).find(k => PAISES[k][6].includes(tz)) || (tz.startsWith('America/Argentina/') ? 'ARG' : tz.startsWith('Europe/') ? 'ESP' : /Bogota|^$|UTC/.test(tz) ? 'COL' : 'OTRO');
   const g = localStorage.getItem('dz_pais'); if (PAISES[g]) pais = g;
 } catch (e) { /* sin almacenamiento: queda el país por zona horaria */ }
 const tasa = k => (tasas && tasas[PAISES[k][1]]) || PAISES[k][4];
@@ -89,8 +88,8 @@ function lineas({ series, x, fy = $c, ft = $m, marca, cada = 1, titulo = '' }) {
   return (series.length > 1 ? `<div class="ley-l">${series.map(s => `<span><i style="background:${s.c}"></i>${esc(s.n)}</span>`).join('')}</div>` : '') + `<svg viewBox="0 0 ${W} ${H}" width="100%">${g}${ex}${mr}${ls}${zonas}</svg>`;
 }
 function columnas(d, { c = C.gan, H = 190, fT } = {}) {
-  const W = 340, mx = Math.max(...d.map(x => x.v)), bw = 22, s = W / d.length;
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%"><line class="ej" x1="0" x2="${W}" y1="${H - 26}" y2="${H - 26}"/>${d.map((x, i) => { const h = x.v / mx * (H - 58), cx = s * (i + .5), y = H - 26 - h;
+  const W = 340, mx = Math.max(...d.map(x => x.v)), bw = 76, s = 104, x0 = (W - s * d.length) / 2;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%"><line class="ej" x1="0" x2="${W}" y1="${H - 26}" y2="${H - 26}"/>${d.map((x, i) => { const h = x.v / mx * (H - 58), cx = x0 + s * (i + .5), y = H - 26 - h;
     return `<path ${mk(`${x.n}: ${fT ? fT(x) : x.t}`)} fill="${x.c || c}" d="M${cx - bw / 2} ${H - 26}V${y + 4}q0-4 4-4h${bw - 8}q4 0 4 4V${H - 26}Z"/><text class="v" x="${cx}" y="${y - 8}" text-anchor="middle" style="font-size:14px">${x.t}</text><text x="${cx}" y="${H - 8}" text-anchor="middle" style="font-size:13px">${x.n}</text>`; }).join('')}</svg>`;
 }
 // Aquí se muestra el resumen; el detalle se pide por WhatsApp y Joan lo envía en PDF
@@ -326,7 +325,7 @@ function fijas() {
     return `${i && !chico ? `<line class="ej" x1="${X(i === 4 ? v : a + l)}" x2="${X(i === 4 ? v : a + l)}" y1="${y - f + bh}" y2="${y}"/>` : ''}<text x="0" y="${chico ? y - 8 : y + 11}" style="font-size:14px;fill:var(--texto)">${n}</text><rect ${mk(`${n}: ${t}`)} x="${X(a)}" y="${y}" width="${X(l) - X(0)}" height="${bh}" rx="3" fill="${c}"/><text class="v" x="${X(a + l) + 9}" y="${y + 11}" style="font-size:13.5px">${t}</text>`; }).join('')}</svg>`;
   $('g-col').innerHTML = columnas([{ n: '2019', v: 35.8, t: '35,8' }, { n: '2024', v: 130.9, t: '130,9' }, { n: '2025', v: 145.4, t: '145,4' }], { fT: x => `$${x.t} billones` });
   $('g-pais').innerHTML = barras([['Ecuador', 22], ['Perú', 21.2], ['México', 20], ['Latinoamérica', 12.2], ['Colombia', 11.1]].map(([n, v], i) => ({ n: n + (i > 2 ? ' (2025)' : ' (2024)'), v, t: (n === 'México' ? 'más de ' : '') + pct(v), c: n === 'Colombia' ? C.gan : i === 3 ? C.otro : C.prod })));
-  $('g-cour').innerHTML = dona([['Interrapidísimo', 15.3, C.gan], ['Servientrega', 12.7, C.prod], ['Demás operadores', 72, C.otro]].map(([n, v, c]) => ({ n, v, c, t: pct(v) })), '360 M', 'envíos');
+  $('g-cour').innerHTML = barras([['Inter Rapidísimo', 1200], ['Coordinadora', 893], ['Servientrega', 727], ['Envía', 491], ['4-72', 464], ['TCC', 413]].map(([n, v], i) => ({ n, v, t: '$' + num(v), c: i ? C.prod : C.gan })));
   const db = [['Recomendación en ventas', 80, 94], ['Recomendación en talleres', 70, 85], ['Retornos en ventas', 15, 7], ['Retornos en talleres', 6, 2]], Wa = ancho('g-antes', 560), ch = Wa < 480, xa = ch ? 18 : 200, Xd = v => xa + v / 100 * (Wa - xa - 34), fa = ch ? 46 : 36, Ha = db.length * fa + 8;
   $('g-antes').innerHTML = `<div class="ley-l"><span><i class="pt" style="height:10px;width:10px;border-radius:50%;background:${C.otro}"></i>Antes</span><span><i style="height:10px;width:10px;border-radius:50%;background:${C.gan}"></i>Después</span></div><svg viewBox="0 0 ${Wa} ${Ha + 22}" width="100%">${[0, 25, 50, 75, 100].map(t => `<line class="gd" x1="${Xd(t)}" x2="${Xd(t)}" y1="4" y2="${Ha}"/><text x="${Xd(t)}" y="${Ha + 18}" text-anchor="middle">${t} %</text>`).join('')}${db.map(([n, a, b], i) => { const y = (ch ? 32 : 22) + i * fa, iz = a < b; return `<text x="0" y="${ch ? y - 14 : y + 5}" style="font-size:14px;fill:var(--texto);paint-order:stroke;stroke:#fff;stroke-width:4px">${n}</text><line x1="${Xd(a)}" x2="${Xd(b)}" y1="${y}" y2="${y}" stroke="var(--linea2)" stroke-width="2"/><circle ${mk(`${n}, antes: ${a} %`)} cx="${Xd(a)}" cy="${y}" r="5" fill="${C.otro}"/><circle ${mk(`${n}, después: ${b} %`)} cx="${Xd(b)}" cy="${y}" r="5" fill="${C.gan}"/><text x="${Xd(a) + (iz ? -10 : 10)}" y="${y + 5}" text-anchor="${iz ? 'end' : 'start'}">${a}</text><text class="v" x="${Xd(b) + (iz ? 10 : -10)}" y="${y + 5}" text-anchor="${iz ? 'start' : 'end'}">${b}</text>`; }).join('')}</svg>`;
 }
@@ -355,7 +354,6 @@ const ops = Object.entries(PAISES).map(([k, p]) => `<option value="${k}">${p[0]}
 $('pais').innerHTML = ops; $('ag-pais').innerHTML = ops;
 // Botones de país: primero el del visitante (por la zona horaria del equipo) y luego los más frecuentes
 const MON = { COP: 'pesos colombianos', USD: 'dólares', MXN: 'pesos mexicanos', PEN: 'soles', CLP: 'pesos chilenos', ARS: 'pesos argentinos', CRC: 'colones', GTQ: 'quetzales', PYG: 'guaraníes', EUR: 'euros' };
-const suyo = PAISES[pais][5] ? pais : null;
 function ponerPais(k, guardar) {
   const [np, mo, , , , ind] = PAISES[k];
   $('pais-hero').textContent = ind ? `Con valores para ${np}, en ${MON[mo]}. También funciona para otros países de Latinoamérica y España.` : `Funciona para negocios de cualquier país, con valores en ${MON[mo]}.`;

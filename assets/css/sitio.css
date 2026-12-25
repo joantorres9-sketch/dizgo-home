@@ -255,8 +255,8 @@ th{color:var(--tinta);font-weight:600}
 .merc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 48px}
 .merc .g .fuente{margin-top:12px}
 .paises{margin-top:52px;border-top:1px solid var(--linea2);padding-top:26px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:40px}
-.paises ul{list-style:none;columns:4;column-gap:24px;font-size:15.5px}
-.paises li{padding:3px 0;break-inside:avoid}
+.paises ul{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 18px;font-size:16px}
+.paises li{display:flex;align-items:center;gap:11px;min-width:0}.paises li img{flex:none;width:36px;height:27px;border-radius:4px;box-shadow:0 0 0 1px #0d1e3526}
 .paises li b{color:var(--marina);font-weight:600}
 
 /* Joan */
@@ -514,7 +514,7 @@ th{color:var(--tinta);font-weight:600}
   .dona{flex-wrap:wrap;justify-content:center}.dona .ley{flex:1 1 100%}
   .plan{border-left:0;border-top:1px solid var(--linea)}.plan:first-child{border-top:0}
   .acad{grid-template-columns:1fr}
-  .paises ul{columns:2}
+  .paises ul{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ag-f,.ag aside,.listo{padding:22px 18px}
   .sv,.dos{grid-template-columns:1fr}
   .blog a{grid-template-columns:1fr;gap:3px}
