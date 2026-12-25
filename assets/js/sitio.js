@@ -303,17 +303,15 @@ $('lead-form').addEventListener('submit', async e => {
   const wa = `https://wa.me/${WA}?text=${encodeURIComponent(`Hola, Joan. Soy ${n} ${ap}. Usé el simulador "${u.nombre}" de www.dizgo.app.\n${u.resumen || ''}\nQuiero recibir el informe en PDF con el detalle.`)}`;
   $('lead-form').hidden = true; const caja = $('lead-ok'); caja.hidden = false;
   caja.innerHTML = ok
-    ? `<h3>Listo, ${esc(n.split(' ')[0])}. Su solicitud quedó guardada.</h3><p>Joan le escribe por WhatsApp para enviarle el informe. Si prefiere avanzar ya, elija una hora para la llamada gratuita.</p><div class="bs" style="margin-top:16px"><a class="b b-3" href="#agendar">Elegir hora</a><button type="button" class="b b-2" data-bot>Hablar con el asesor virtual</button></div><p style="margin-top:14px;font-size:15px">También puede <a class="enl" href="${wa}" target="_blank" rel="noopener">escribirle a Joan por WhatsApp</a>.</p>`
+    ? `<h3>Listo, ${esc(n.split(' ')[0])}. Su solicitud quedó guardada.</h3><p>Joan le escribe por WhatsApp para enviarle el informe. El asesor virtual puede resolver sus dudas mientras tanto.</p><div class="bs" style="margin-top:16px"><button type="button" class="b b-2" data-bot>Hablar con el asesor virtual</button></div><p style="margin-top:14px;font-size:15px">También puede <a class="enl" href="${wa}" target="_blank" rel="noopener">escribirle a Joan por WhatsApp</a> o <a class="enl" href="#agendar">elegir hora para la llamada gratuita</a>.</p>`
     : `<h3>Falta un paso, ${esc(n.split(' ')[0])}</h3><p>Envíe el resultado por WhatsApp para que Joan lo reciba. El mensaje ya va escrito.</p><div class="bs" style="margin-top:16px"><a class="b b-3" href="${wa}" target="_blank" rel="noopener">Enviar por WhatsApp</a></div>`;
-  caja.insertAdjacentHTML('beforeend', '<div class="reco"><p><b>¿Conoce a otro comerciante que no sepa cuánto le queda?</b> Envíele el simulador; es gratuito y sus datos no se comparten.</p><button type="button" class="b b-2">Recomendar por WhatsApp</button></div>');
   const bb = caja.querySelector('[data-bot]');
   if (bb) bb.onclick = () => { bb.disabled = true; asesor(`Hola, soy ${n} ${ap}. Mi celular es +${w}. Usé el simulador "${u.nombre}" en la página: ${u.resumen || ''}. Ya pedí el informe en PDF y quiero que me orienten.`); };
-  caja.querySelector('.reco button').onclick = () => $('c-wa').click();
   caja.querySelector('h3').tabIndex = -1; caja.querySelector('h3').focus();
   window.dzSim = u.resumen; if (!$('ag-nombre').value) { $('ag-nombre').value = `${n} ${ap}`; $('ag-wa').value = '+' + w; if (co && $('ag-email')) $('ag-email').value = co; }
 });
 const urlC = s => `https://www.dizgo.app/?utm_source=${s}&utm_medium=compartir#${act === 'diagnostico' ? 'diagnostico' : 'sim-' + act}`;
-$('c-wa').onclick = () => window.open(`https://wa.me/?text=${encodeURIComponent('Calcule cuánto le queda a su negocio con este simulador gratuito: ' + urlC('whatsapp'))}`, '_blank', 'noopener');
+$('c-wa').onclick = () => window.open(`https://wa.me/?text=${encodeURIComponent('Vender mucho no siempre es ganar. Con este simulador gratuito puede ver cuánto le queda a su negocio cada mes: ' + urlC('whatsapp'))}`, '_blank', 'noopener');
 $('c-link').onclick = async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(urlC('enlace')); b.textContent = 'Enlace copiado'; } catch (x) { prompt('Copie el enlace:', urlC('enlace')); } setTimeout(() => { b.textContent = 'Copiar enlace'; }, 2500); };
 
 /* ── Caso real y mercado ─────────────────────────────────────────── */
@@ -326,8 +324,6 @@ function fijas() {
   let ac = 0; const W = ancho('g-cascada', 620), chico = W < 480, bh = 14, f = chico ? 50 : 40, x0 = chico ? 1 : 200, X = v => x0 + v / 3206 * (W - x0 - 96);
   $('g-cascada').innerHTML = `<svg viewBox="0 0 ${W} ${pasos.length * f}" width="100%">${pasos.map(([n, v, c], i) => { const a = i === 4 ? 0 : v < 0 ? ac + v : 0, l = Math.abs(v); if (i < 4) ac += v; const y = i * f + (chico ? 26 : 13), t = cop(v * 1000);
     return `${i && !chico ? `<line class="ej" x1="${X(i === 4 ? v : a + l)}" x2="${X(i === 4 ? v : a + l)}" y1="${y - f + bh}" y2="${y}"/>` : ''}<text x="0" y="${chico ? y - 8 : y + 11}" style="font-size:14px;fill:var(--texto)">${n}</text><rect ${mk(`${n}: ${t}`)} x="${X(a)}" y="${y}" width="${X(l) - X(0)}" height="${bh}" rx="3" fill="${c}"/><text class="v" x="${X(a + l) + 9}" y="${y + 11}" style="font-size:13.5px">${t}</text>`; }).join('')}</svg>`;
-  const Wt = ancho('g-tiempo', 1000), dias = [['Confirmación y guía', 1.3, C.fijo], ['En ruta hasta la entrega', 5.6, C.prod], ['Hasta recibir el dinero', 15, C.pauta]]; let xt = 0;
-  $('g-tiempo').innerHTML = `<div class="ley-l">${dias.map(([n, d, c]) => `<span><i class="pt" style="background:${c};height:10px;width:10px;border-radius:3px"></i>${n}: <b style="color:var(--tinta);font-weight:600">${num(d, 1)} días</b></span>`).join('')}</div><svg viewBox="0 0 ${Wt} 14" width="100%">${dias.map(([n, d, c]) => { const w = d / 21.9 * Wt, x = xt; xt += w; return `<rect ${mk(`${n}: ${num(d, 1)} días`)} x="${x}" y="1" width="${w - 2}" height="12" rx="3" fill="${c}"/>`; }).join('')}</svg>`;
   $('g-col').innerHTML = columnas([{ n: '2019', v: 35.8, t: '35,8' }, { n: '2024', v: 130.9, t: '130,9' }, { n: '2025', v: 145.4, t: '145,4' }], { fT: x => `$${x.t} billones` });
   $('g-pais').innerHTML = barras([['Ecuador', 22], ['Perú', 21.2], ['México', 20], ['Latinoamérica', 12.2], ['Colombia', 11.1]].map(([n, v], i) => ({ n: n + (i > 2 ? ' (2025)' : ' (2024)'), v, t: (n === 'México' ? 'más de ' : '') + pct(v), c: n === 'Colombia' ? C.gan : i === 3 ? C.otro : C.prod })));
   $('g-cour').innerHTML = dona([['Interrapidísimo', 15.3, C.gan], ['Servientrega', 12.7, C.prod], ['Demás operadores', 72, C.otro]].map(([n, v, c]) => ({ n, v, c, t: pct(v) })), '360 M', 'envíos');
@@ -359,6 +355,7 @@ function ponerPais(k, guardar) {
 $('pais').onchange = e => ponerPais(e.target.value, true);
 $('ag-pais').onchange = e => { e.target.dataset.tocado = '1'; };
 fijas(); ponerPais(pais);
+$('lt-n').oninput = e => { const n = +e.target.value; $('lt-v').textContent = n; $('lt-t').textContent = $m(n * 9000 * 21.9, 'COL'); };
 let an = innerWidth, tr; addEventListener('resize', () => { if (innerWidth === an) return; an = innerWidth; clearTimeout(tr); tr = setTimeout(() => { fijas(); if (SIMS[act]) calcular(); }, 150); });
 let tocado = false; panel.addEventListener('input', () => { tocado = true; }, { once: true });
 fetch(API + '/api/tasas').then(r => r.json()).then(d => { if (d && d.rates) { tasas = d.rates; precios(); if (!tocado && pais !== 'COL') ponerPais(pais); } }).catch(() => { /* quedan las tasas de respaldo */ });
