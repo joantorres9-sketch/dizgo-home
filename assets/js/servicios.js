@@ -17,6 +17,7 @@
       e.textContent = new Intl.NumberFormat(M[mo][0], { style: 'currency', currency: mo, currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0, minimumFractionDigits: 0 }).format(v).replace(/^\$\s/, '$') + ' ' + mo;
     });
     const f = new Date(d.actualizado);
-    nota.textContent += ` Conversión con la tasa del ${f.toLocaleDateString('es-CO', { day: 'numeric', month: 'long', timeZone: 'UTC' })}.`;
+    const uno = new Intl.NumberFormat(M[mo][0], { style: 'currency', currency: mo, currencyDisplay: 'narrowSymbol', maximumFractionDigits: t < 100 ? 2 : 0, minimumFractionDigits: 0 }).format(t).replace(/^\$\s/, '$');
+    nota.textContent += ` Tasa del ${f.toLocaleDateString('es-CO', { day: 'numeric', month: 'long', timeZone: 'UTC' })}: 1 dólar = ${uno} ${mo}. La conversión se actualiza cada día.`;
   }).catch(() => { /* quedan los dólares */ });
 })();

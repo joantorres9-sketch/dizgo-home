@@ -157,7 +157,7 @@ $('ag-temas').onclick = e => { const b = e.target.closest('button'); if (!b) ret
 $('ag-dias').onclick = e => { const b = e.target.closest('button'); if (!b) return; E.dia = b.dataset.d; E.slot = null; $('ag-dias').querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); pintarHoras(); resumen(); };
 $('ag-horas').onclick = e => { const b = e.target.closest('button'); if (!b) return; E.slot = b.dataset.i; pintarHoras(); aviso(''); resumen(); };
 document.querySelectorAll('.sv button').forEach(b => { b.onclick = () => elegir(b.dataset.svc); });
-document.querySelectorAll('a[data-servicio]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); history.replaceState(null, '', '#agendar'); elegir(a.dataset.servicio, true); }));
+document.querySelectorAll('a[data-servicio]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); history.replaceState(null, '', '#agendar'); elegir(a.dataset.servicio, true); const t = a.dataset.tema; if (t && !E.temas.includes(t)) document.querySelector(`#ag-temas [data-k="${t}"]`).click(); }));
 window.dzResumen = resumen;
 $('ag-form').addEventListener('submit', reservar);
 $('ok-ics').onclick = ics;

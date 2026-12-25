@@ -347,7 +347,8 @@ function precios() {
   $$('[data-loc]').forEach(e => { e.textContent = enLocal(enCop(e.dataset.loc)); });
   $$('[data-los]').forEach(e => { e.textContent = dzPrecio(e.dataset.los); });
   const mo = PAISES[pais][1];
-  $$('[data-tasa]').forEach(e => { e.textContent = (e.dataset.tasa === 'usd' ? 'Precio fijo en dólares. ' : 'Precio fijo en pesos colombianos. ') + (mo === 'USD' && e.dataset.tasa === 'usd' ? '' : `Conversión con ${tasaDia ? 'la tasa del ' + tasaDia : 'una tasa de referencia'}.`); });
+  const x1 = tasa(pais), uno = `1 dólar = ${PAISES[pais][2] === 'es-CO' ? $m(Math.round(x1)) : $m(Math.round(x1 * 100) / 100)} ${mo}`;
+  $$('[data-tasa]').forEach(e => { e.textContent = (e.dataset.tasa === 'usd' ? 'Precio fijo en dólares.' : 'Precio fijo en pesos colombianos.') + (mo === 'USD' ? (e.dataset.tasa === 'usd' ? '' : ' El valor en dólares se actualiza cada día.') : ` ${tasaDia ? 'Tasa del ' + tasaDia : 'Tasa de referencia'}: ${uno}. La conversión se actualiza cada día.`); });
   if (window.dzResumen) dzResumen();
 }
 const ops = Object.entries(PAISES).map(([k, p]) => `<option value="${k}">${p[0]}</option>`).join('');
