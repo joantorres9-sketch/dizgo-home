@@ -332,20 +332,22 @@ function fijas() {
 }
 
 /* ── País, precios y arranque ────────────────────────────────────── */
-// Los precios se fijan en pesos colombianos (así los cobra la app) y se muestran en dólares y en la moneda del visitante
+// Servicios: precio fijo en dólares ("u75"). Planes de la app: precio en pesos, como los cobra Wompi ("89000").
+// Todos se muestran en dólares y en la moneda del visitante
+const enCop = t => String(t)[0] === 'u' ? Math.round(+t.slice(1) * tasa('COL') / 100) * 100 : +t;
 const enUSD = v => 'USD ' + num(v / tasa('COL'));
 function enLocal(v) {
   const mo = PAISES[pais][1]; if (mo === 'USD') return ''; if (mo === 'COP') return `${$m(v, 'COL')} COP`;
   const x = v / tasa('COL') * tasa(pais); return `${$m(x < 1000 ? Math.round(x) : Math.round(x / 10) * 10)} ${mo}`;
 }
-window.dzPrecio = v => [enUSD(v), enLocal(v)].filter(Boolean).join(' · ');
+window.dzPrecio = t => [enUSD(enCop(t)), enLocal(enCop(t))].filter(Boolean).join(' · ');
 let tasaDia = '';
 function precios() {
-  $$('[data-usd]').forEach(e => { e.textContent = enUSD(+e.dataset.usd); });
-  $$('[data-loc]').forEach(e => { e.textContent = enLocal(+e.dataset.loc); });
-  $$('[data-los]').forEach(e => { e.textContent = dzPrecio(+e.dataset.los); });
+  $$('[data-usd]').forEach(e => { e.textContent = enUSD(enCop(e.dataset.usd)); });
+  $$('[data-loc]').forEach(e => { e.textContent = enLocal(enCop(e.dataset.loc)); });
+  $$('[data-los]').forEach(e => { e.textContent = dzPrecio(e.dataset.los); });
   const mo = PAISES[pais][1];
-  $$('[data-tasa]').forEach(e => { e.textContent = `Conversión con ${tasaDia ? 'la tasa del ' + tasaDia : 'una tasa de referencia'}. El valor base está en pesos colombianos${mo === 'COP' ? '' : ' y puede variar un poco al pagar'}.`; });
+  $$('[data-tasa]').forEach(e => { e.textContent = (e.dataset.tasa === 'usd' ? 'Precio fijo en dólares. ' : 'Precio fijo en pesos colombianos. ') + (mo === 'USD' && e.dataset.tasa === 'usd' ? '' : `Conversión con ${tasaDia ? 'la tasa del ' + tasaDia : 'una tasa de referencia'}.`); });
   if (window.dzResumen) dzResumen();
 }
 const ops = Object.entries(PAISES).map(([k, p]) => `<option value="${k}">${p[0]}</option>`).join('');

@@ -17,8 +17,8 @@ const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 // orientación usa la franja de 30 minutos sin costo que ya existe allí.
 const SERVICIOS = {
   orientacion: { api: 'empresarial', n: 'Llamada de orientación', d: 30, precio: 'Gratis', nota: 'Llamada de orientación gratuita' },
-  diagnostico: { api: 'diagnostico', n: 'Diagnóstico Express', d: 60, precio: '$250.000 COP', cop: 250000 },
-  mentoria: { api: 'mentoria', n: 'Mentoría Premium, 4 semanas', d: 60, precio: '$1.200.000 COP', cop: 1200000 },
+  diagnostico: { api: 'diagnostico', n: 'Diagnóstico Express', d: 60, precio: 'USD 75', usd: 'u75' },
+  mentoria: { api: 'mentoria', n: 'Mentoría Premium, 4 semanas', d: 60, precio: 'USD 350', usd: 'u350' },
   empresarial: { api: 'empresarial', n: 'Consultoría para empresas', d: 30, precio: 'Se cotiza según el alcance', nota: 'Consultoría para empresas' },
 };
 const TEMAS = [
@@ -81,7 +81,7 @@ function pintarHoras() {
 function resumen() {
   const s = SERVICIOS[E.svc], t = elegidos();
   const cuando = E.manual ? 'Se acuerda con Joan por WhatsApp' : E.slot ? fecha(E.slot, TZ) + (igual(E.slot) ? '' : ` (${hora(E.slot, 'America/Bogota')} en Colombia)`) : 'Elija día y hora';
-  $('ag-resumen').innerHTML = [['Sesión', `${s.n}, ${s.d} min`], ['Fecha', cuando], [t.length > 1 ? 'Temas' : 'Tema', t.join(', ') || 'Por definir'], ['Valor', s.cop && window.dzPrecio ? dzPrecio(s.cop) : s.precio]]
+  $('ag-resumen').innerHTML = [['Sesión', `${s.n}, ${s.d} min`], ['Fecha', cuando], [t.length > 1 ? 'Temas' : 'Tema', t.join(', ') || 'Por definir'], ['Valor', s.usd && window.dzPrecio ? dzPrecio(s.usd) : s.precio]]
     .map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('');
   $('ag-enviar').textContent = E.manual ? 'Solicitar por WhatsApp' : 'Reservar mi sesión';
 }
@@ -155,4 +155,15 @@ $('ok-ics').onclick = ics;
 $('ok-otra').onclick = () => { $('ag-listo').hidden = true; $('ag-form').hidden = false; E.slot = null; cargar(); };
 $('ag-fecha').min = new Date().toISOString().slice(0, 10);
 elegir('orientacion'); cargar();
+// Llegada desde /servicios/: deja el servicio elegido y a la vista, también cuando la página termina de cargar
+{
+  const k = new URLSearchParams(location.search).get('servicio');
+  if (SERVICIOS[k]) {
+    const b = document.querySelector(`.sv [data-svc="${k}"]`), ver = () => b.closest('fieldset').scrollIntoView({ behavior: 'instant' });
+    // Las secciones de arriba cambian de alto al dibujarse: se reajusta unas veces y se detiene si la persona se mueve
+    let n = 0; const t = setInterval(() => { ver(); if (++n > 7) clearInterval(t); }, 200);
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(e => addEventListener(e, () => clearInterval(t), { once: true, passive: true }));
+    b.click();
+  }
+}
 })();
