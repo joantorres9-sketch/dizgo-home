@@ -348,9 +348,9 @@ function precios() {
   $$('[data-tasa]').forEach(e => { e.textContent = (e.dataset.tasa === 'usd' ? 'Precio fijo en dólares.' : 'Precio fijo en pesos colombianos.') + (mo === 'USD' ? (e.dataset.tasa === 'usd' ? '' : ' El valor en dólares se actualiza cada día.') : ` ${tasaDia ? 'Tasa del ' + tasaDia : 'Tasa de referencia'}: ${uno}. La conversión se actualiza cada día.`); });
   if (window.dzResumen) dzResumen();
 }
-// Publicaciones de Instagram, la más reciente primero. Para agregar una: sus láminas en /assets/ig/<carpeta>/01.webp… y una línea aquí.
+// Publicaciones de Instagram, la más reciente primero. Para agregar una: sus láminas en /assets/ig/<carpeta>/01.webp… y una línea aquí; "u" es su enlace.
 const PUBS = [
-  { c: 'costos-ocultos', t: 'Costos ocultos', d: 'Cinco costos ocultos del contraentrega que se comen la rentabilidad.', n: 7 },
+  { c: 'costos-ocultos', t: 'Costos ocultos', d: 'Cinco costos ocultos del contraentrega que se comen la rentabilidad.', n: 7, u: 'https://www.instagram.com/p/DhT4C85jWkW/' },
   { c: 'whatsapp', t: 'Confirmación por WhatsApp', d: 'Cómo automatizar la confirmación de pedidos por WhatsApp.', n: 7 },
 ];
 function publicacion(i) {
@@ -358,7 +358,7 @@ function publicacion(i) {
   $('pubs').innerHTML = PUBS.map((x, k) => `<button type="button" data-i="${k}" class="${k === i ? 'on' : ''}" aria-pressed="${k === i}">${x.t}</button>`).join('');
   c.innerHTML = Array.from({ length: p.n }, (_, k) => `<img src="/assets/ig/${p.c}/0${k + 1}.webp" width="600" height="750" loading="lazy" alt="${p.t}, lámina ${k + 1} de ${p.n}">`).join('');
   c.scrollLeft = 0;
-  $('carr-p').textContent = p.d;
+  $('carr-p').innerHTML = p.d + (p.u ? ` <a href="${p.u}" target="_blank" rel="noopener">Ver en Instagram</a>` : '');
 }
 $('pubs').onclick = e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; publicacion(i); $('pubs').children[i].focus(); };
 publicacion(0);
