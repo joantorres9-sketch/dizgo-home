@@ -417,6 +417,7 @@ th{color:var(--tinta);font-weight:600}
 .carril li:not(:last-child)::after{content:"";position:absolute;left:100%;top:50%;width:18px;height:2px;background:#7f93ad}
 .carril .op{background:#ffe3c7;border-color:var(--naranja)}.carril .esp{background:#f9dcd7;border-color:var(--g-dev)}
 .carril .fin{background:var(--tinta);border-color:var(--tinta);color:#d5deea}.carril .fin b{color:#fff}
+.ancho{padding:26px 28px 30px}.ancho .carril{margin-top:22px}.ancho .carril h4{font-size:16.5px}.ancho .carril ol{gap:26px}.ancho .carril li{max-width:none;padding:12px}.ancho .carril li b{font-size:16px}.ancho .carril li span{font-size:14.5px}.ancho .carril li:not(:last-child)::after{width:26px}
 .hallazgo{font-size:18px;max-width:44em;margin:30px 0 24px}
 
 /* Agenda: columna de la reserva */
@@ -456,6 +457,7 @@ th{color:var(--tinta);font-weight:600}
   .comp{grid-template-columns:auto minmax(0,1fr)}.comp .bs{grid-column:1/-1}
   .tabs{grid-template-columns:repeat(5,minmax(172px,1fr))}
   .lead-g{grid-template-columns:1fr 1fr}
+  .ancho{padding:20px 16px}.ancho .carril ol{gap:14px}.ancho .carril li{padding:10px 6px}.ancho .carril li b{font-size:14.5px}.ancho .carril li span{font-size:12.5px}.ancho .carril li:not(:last-child)::after{width:14px}
   .paso-d{grid-template-columns:minmax(0,1fr);gap:18px}.flecha{transform:rotate(90deg);margin:4px auto}
   .nav nav,.nav .b{display:none}.menu-b{display:grid}
   .sim-c{grid-template-columns:minmax(0,340px) minmax(0,1fr)}
@@ -483,6 +485,7 @@ th{color:var(--tinta);font-weight:600}
   .oferta{flex-direction:column;align-items:stretch;padding:28px 18px}.oferta .gr-t{font-size:25px}
   .comp{padding:24px 18px;grid-template-columns:minmax(0,1fr)}
   .tablero{padding:14px}.carril ol{flex-direction:column;gap:20px}.carril li{max-width:none}.carril li:not(:last-child)::after{right:auto;left:50%;top:100%;width:2px;height:20px}
+  .ancho .carril ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ancho .carril li{padding:9px 6px}.ancho .carril .fin:nth-child(3n+1){grid-column:1/-1}.ancho .carril li:not(:last-child)::after{display:none}.ancho .carril li b{font-size:14px}.ancho .carril li span{font-size:12.5px}
   .serv{grid-template-columns:minmax(0,1fr);gap:26px}.serv .uno{margin-top:16px;padding:44px 24px 32px}.serv .cinta{font-size:15px;padding:12px 18px;top:-22px}
   .hero>.fondo{object-position:78% 50%}
   .aula{grid-template-columns:minmax(0,1fr);margin-top:36px}
