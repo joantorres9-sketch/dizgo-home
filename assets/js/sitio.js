@@ -483,6 +483,18 @@ mb.onclick = () => mb.setAttribute('aria-expanded', menu.classList.toggle('on'))
 menu.addEventListener('click', e => { if (e.target.closest('a')) cerrarMenu(); });
 
 /* ── Ayuda: reúne el asesor virtual, WhatsApp, la agenda y la app ── */
+/* ── Embudo en celular: figura continua; al tocar una etapa se abre su detalle ── */
+(() => {
+  const L = $('emb'), M = $('emb-m'); if (!L || !M) return;
+  const li = [...L.children];
+  M.innerHTML = '<p>Toque una etapa para ver qué se pierde</p>' + li.map((l, i) => { const e = l.querySelector('.et'), m = l.querySelector('.me');
+    return `<button type="button" aria-pressed="false" style="${e.getAttribute('style')}"><span><b>${i + 1}. ${e.querySelector('b').textContent}</b><small>${e.querySelector('span').textContent}${m ? ` <em>${m.textContent.replace(' pedidos', '')}</em>` : ''}</small></span></button>`; }).join('');
+  const bs = [...M.querySelectorAll('button')];
+  const ver = k => { bs.forEach((b, i) => b.setAttribute('aria-pressed', i === k)); li.forEach((l, i) => l.classList.toggle('on', i === k)); };
+  bs.forEach((b, i) => { b.onclick = () => { ver(i); const r = L.getBoundingClientRect(); if (r.top + 150 > innerHeight) L.scrollIntoView({ block: 'end', behavior: 'smooth' }); }; });
+  li.forEach((l, i) => { l.style.counterReset = `e ${i}`; }); // el número se conserva aunque las demás estén ocultas
+  L.classList.add('toca'); ver(2); // empieza en Confirmación, donde más pedidos se pierden
+})();
 const ay = $('ayuda'), ab = $('ayuda-b'), cerrar = () => { ay.classList.remove('on'); ab.setAttribute('aria-expanded', 'false'); };
 ab.onclick = () => { const p = document.querySelector('.cw-panel.open'); if (p) { p.classList.remove('open'); return; } ab.setAttribute('aria-expanded', ay.classList.toggle('on')); };
 document.addEventListener('click', e => { if (!ay.contains(e.target)) cerrar(); });
