@@ -36,6 +36,15 @@ const fecha = (iso, tz) => { const t = new Date(iso).toLocaleString('es-CO', { t
 const igual = iso => hora(iso, TZ) === hora(iso, 'America/Bogota');
 const aviso = t => { $('ag-aviso').textContent = t || ''; };
 
+// Lleva al formulario con el servicio ya marcado. Las secciones de arriba cambian de alto al dibujarse:
+// se reajusta unas veces y se detiene si la persona se mueve
+function aLaReserva() {
+  const f = document.querySelector('.sv').closest('fieldset'), ver = () => f.scrollIntoView({ behavior: 'instant' });
+  $('ag-form').hidden = false; $('ag-listo').hidden = true;
+  let n = 0; const t = setInterval(() => { ver(); if (++n > 7) clearInterval(t); }, 200); ver();
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(e => addEventListener(e, () => clearInterval(t), { once: true, passive: true }));
+}
+
 function elegir(k, bajar) {
   if (!SERVICIOS[k]) return;
   const antes = SERVICIOS[E.svc].api; E.svc = k;
@@ -43,7 +52,7 @@ function elegir(k, bajar) {
   $('ag-pago').hidden = SERVICIOS[k].api === 'empresarial';
   if (antes !== SERVICIOS[k].api) { E.slot = null; cargar(); }
   resumen();
-  if (bajar) $('agendar').scrollIntoView();
+  if (bajar) aLaReserva();
 }
 
 async function cargar() {
@@ -155,15 +164,6 @@ $('ok-ics').onclick = ics;
 $('ok-otra').onclick = () => { $('ag-listo').hidden = true; $('ag-form').hidden = false; E.slot = null; cargar(); };
 $('ag-fecha').min = new Date().toISOString().slice(0, 10);
 elegir('orientacion'); cargar();
-// Llegada desde /servicios/: deja el servicio elegido y a la vista, también cuando la página termina de cargar
-{
-  const k = new URLSearchParams(location.search).get('servicio');
-  if (SERVICIOS[k]) {
-    const b = document.querySelector(`.sv [data-svc="${k}"]`), ver = () => b.closest('fieldset').scrollIntoView({ behavior: 'instant' });
-    // Las secciones de arriba cambian de alto al dibujarse: se reajusta unas veces y se detiene si la persona se mueve
-    let n = 0; const t = setInterval(() => { ver(); if (++n > 7) clearInterval(t); }, 200);
-    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(e => addEventListener(e, () => clearInterval(t), { once: true, passive: true }));
-    b.click();
-  }
-}
+// Llegada desde /servicios/ con un servicio elegido
+elegir(new URLSearchParams(location.search).get('servicio'), true);
 })();

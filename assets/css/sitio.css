@@ -233,6 +233,13 @@ th{color:var(--tinta);font-weight:600}
 .agua{position:absolute;right:-60px;top:-70px;width:560px;color:var(--naranja);opacity:.16;z-index:-1}
 .serv li{border-top:4px solid var(--naranja)}
 .serv .ic{width:46px;height:46px;padding:10px;border-radius:11px;background:var(--naranja);color:var(--tinta);margin-bottom:18px}
+.serv{align-items:center;gap:24px}
+.serv li{position:relative;background:#19365d;border-color:var(--naranja) #35537c #35537c;box-shadow:0 18px 40px -14px rgba(0,0,0,.55);transition:transform .2s,box-shadow .2s}
+.serv li:hover{transform:translateY(-6px);box-shadow:0 28px 54px -14px rgba(0,0,0,.65)}
+.serv .uno{background:#fff;border:0;border-top:6px solid var(--naranja);padding:56px 30px 46px;box-shadow:0 34px 70px -16px rgba(0,0,0,.7)}
+.serv .uno h3{font-size:27px}.serv .uno .pr{font-size:36px}
+.serv .cinta{position:absolute;top:-22px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--naranja);color:var(--tinta);font-weight:700;font-size:15px;line-height:1;padding:12px 18px;border-radius:20px;margin:0}
+.nota-p{font-size:14.5px;color:var(--suave);margin-top:8px}
 
 /* Omnicanal */
 .omni{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:center}
@@ -452,6 +459,7 @@ th{color:var(--tinta);font-weight:600}
   .sim-c{grid-template-columns:minmax(0,340px) minmax(0,1fr)}
   .gr{grid-template-columns:1fr}
   .serv li{grid-template-columns:1fr 1fr;gap:12px 28px}
+  .serv{gap:18px}.serv .cinta{font-size:13px;padding:11px 12px;top:-19px}
   .merc{grid-template-columns:1fr 1fr}
   .ag{grid-template-columns:minmax(0,1fr)}.ag aside{border-left:0;border-top:1px solid var(--linea)}
   .hero .w,.joan,.omni,.redes{gap:40px}
@@ -473,7 +481,7 @@ th{color:var(--tinta);font-weight:600}
   .oferta{flex-direction:column;align-items:stretch;padding:28px 18px}.oferta .gr-t{font-size:25px}
   .comp{padding:24px 18px;grid-template-columns:minmax(0,1fr)}
   .tablero{padding:14px}.carril ol{flex-direction:column;gap:20px}.carril li{max-width:none}.carril li:not(:last-child)::after{right:auto;left:50%;top:100%;width:2px;height:20px}
-  .serv{grid-template-columns:minmax(0,1fr)}
+  .serv{grid-template-columns:minmax(0,1fr);gap:26px}.serv .uno{margin-top:16px;padding:44px 24px 32px}.serv .cinta{font-size:15px;padding:12px 18px;top:-22px}
   .hero>.fondo{object-position:78% 50%}
   .aula{grid-template-columns:minmax(0,1fr);margin-top:36px}
   .aula figure:not(.pan) img{height:auto}.aula .pan img{height:190px;object-fit:cover;object-position:50% 50%}
