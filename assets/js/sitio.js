@@ -13,19 +13,19 @@ const C = { prod: 'var(--g-prod)', pauta: 'var(--g-pauta)', dev: 'var(--g-dev)',
 /* ── Países y moneda ─────────────────────────────────────────────── */
 // [nombre, moneda, formato, decimales, unidades por dólar (respaldo si /api/tasas no responde), indicativo, zonas horarias]
 const PAISES = {
-  COL: ['Colombia', 'COP', 'es-CO', 0, 4000, '57', ['America/Bogota']],
+  COL: ['Colombia', 'COP', 'es-CO', 0, 3420, '57', ['America/Bogota']],
   ECU: ['Ecuador', 'USD', 'en-US', 2, 1, '593', ['America/Guayaquil', 'Pacific/Galapagos']],
-  MEX: ['México', 'MXN', 'es-MX', 2, 17, '52', ['America/Mexico_City', 'America/Monterrey', 'America/Cancun', 'America/Merida', 'America/Tijuana', 'America/Hermosillo', 'America/Chihuahua', 'America/Mazatlan']],
-  PER: ['Perú', 'PEN', 'es-PE', 2, 3.7, '51', ['America/Lima']],
-  CHL: ['Chile', 'CLP', 'es-CL', 0, 950, '56', ['America/Santiago', 'America/Punta_Arenas']],
-  ARG: ['Argentina', 'ARS', 'es-AR', 0, 1200, '54', ['America/Argentina/Buenos_Aires', 'America/Buenos_Aires', 'America/Argentina/Cordoba']],
+  MEX: ['México', 'MXN', 'es-MX', 2, 19.9, '52', ['America/Mexico_City', 'America/Monterrey', 'America/Cancun', 'America/Merida', 'America/Tijuana', 'America/Hermosillo', 'America/Chihuahua', 'America/Mazatlan']],
+  PER: ['Perú', 'PEN', 'es-PE', 2, 3.5, '51', ['America/Lima']],
+  CHL: ['Chile', 'CLP', 'es-CL', 0, 1013, '56', ['America/Santiago', 'America/Punta_Arenas']],
+  ARG: ['Argentina', 'ARS', 'es-AR', 0, 1630, '54', ['America/Argentina/Buenos_Aires', 'America/Buenos_Aires', 'America/Argentina/Cordoba']],
   PAN: ['Panamá', 'USD', 'en-US', 2, 1, '507', ['America/Panama']],
-  CRI: ['Costa Rica', 'CRC', 'es-CR', 0, 520, '506', ['America/Costa_Rica']],
-  GTM: ['Guatemala', 'GTQ', 'es-GT', 2, 7.8, '502', ['America/Guatemala']],
-  PRY: ['Paraguay', 'PYG', 'es-PY', 0, 7300, '595', ['America/Asuncion']],
+  CRI: ['Costa Rica', 'CRC', 'es-CR', 0, 443, '506', ['America/Costa_Rica']],
+  GTM: ['Guatemala', 'GTQ', 'es-GT', 2, 7.65, '502', ['America/Guatemala']],
+  PRY: ['Paraguay', 'PYG', 'es-PY', 0, 6180, '595', ['America/Asuncion']],
   VEN: ['Venezuela', 'USD', 'en-US', 2, 1, '58', ['America/Caracas']],
-  ESP: ['España', 'EUR', 'es-ES', 2, .92, '34', ['Europe/Madrid', 'Atlantic/Canary']],
-  EUR: ['Otro país de Europa', 'EUR', 'es-ES', 2, .92, '', []],
+  ESP: ['España', 'EUR', 'es-ES', 2, .93, '34', ['Europe/Madrid', 'Atlantic/Canary']],
+  EUR: ['Otro país de Europa', 'EUR', 'es-ES', 2, .93, '', []],
   OTRO: ['Otro país', 'USD', 'en-US', 2, 1, '', []],
 };
 let tasas = null, pais = 'COL';
@@ -332,9 +332,21 @@ function fijas() {
 }
 
 /* ── País, precios y arranque ────────────────────────────────────── */
+// Los precios se fijan en pesos colombianos (así los cobra la app) y se muestran en dólares y en la moneda del visitante
+const enUSD = v => 'USD ' + num(v / tasa('COL'));
+function enLocal(v) {
+  const mo = PAISES[pais][1]; if (mo === 'USD') return ''; if (mo === 'COP') return `${$m(v, 'COL')} COP`;
+  const x = v / tasa('COL') * tasa(pais); return `${$m(x < 1000 ? Math.round(x) : Math.round(x / 10) * 10)} ${mo}`;
+}
+window.dzPrecio = v => [enUSD(v), enLocal(v)].filter(Boolean).join(' · ');
+let tasaDia = '';
 function precios() {
-  $$('[data-cop]').forEach(e => { const v = +e.dataset.cop; e.textContent = $m(v, 'COL'); });
-  $$('[data-eq]').forEach(e => { const v = +e.dataset.eq, x = v / tasa('COL') * tasa(pais); e.textContent = pais === 'COL' ? '' : `Aprox. ${$m(Math.round(x * 100) / 100)} ${PAISES[pais][1]}`; });
+  $$('[data-usd]').forEach(e => { e.textContent = enUSD(+e.dataset.usd); });
+  $$('[data-loc]').forEach(e => { e.textContent = enLocal(+e.dataset.loc); });
+  $$('[data-los]').forEach(e => { e.textContent = dzPrecio(+e.dataset.los); });
+  const mo = PAISES[pais][1];
+  $$('[data-tasa]').forEach(e => { e.textContent = `Conversión con ${tasaDia ? 'la tasa del ' + tasaDia : 'una tasa de referencia'}. El valor base está en pesos colombianos${mo === 'COP' ? '' : ' y puede variar un poco al pagar'}.`; });
+  if (window.dzResumen) dzResumen();
 }
 const ops = Object.entries(PAISES).map(([k, p]) => `<option value="${k}">${p[0]}</option>`).join('');
 $('pais').innerHTML = ops; $('ag-pais').innerHTML = ops;
@@ -358,7 +370,7 @@ fijas(); ponerPais(pais);
 $('lt-n').oninput = e => { const n = +e.target.value; $('lt-v').textContent = n; $('lt-t').textContent = $m(n * 9000 * 21.9, 'COL'); };
 let an = innerWidth, tr; addEventListener('resize', () => { if (innerWidth === an) return; an = innerWidth; clearTimeout(tr); tr = setTimeout(() => { fijas(); if (SIMS[act]) calcular(); }, 150); });
 let tocado = false; panel.addEventListener('input', () => { tocado = true; }, { once: true });
-fetch(API + '/api/tasas').then(r => r.json()).then(d => { if (d && d.rates) { tasas = d.rates; precios(); if (!tocado && pais !== 'COL') ponerPais(pais); } }).catch(() => { /* quedan las tasas de respaldo */ });
+fetch(API + '/api/tasas').then(r => r.json()).then(d => { if (d && d.rates) { tasas = d.rates; const f = new Date(d.actualizado); if (!isNaN(f)) tasaDia = f.toLocaleDateString('es-CO', { day: 'numeric', month: 'long', timeZone: 'UTC' }); precios(); if (!tocado && pais !== 'COL') ponerPais(pais); } }).catch(() => { /* quedan las tasas de respaldo */ });
 
 function porHash() { const h = location.hash.slice(1); if (h === 'diagnostico') abrir('diagnostico', true); else if (h.startsWith('sim-')) abrir(h.slice(4), true); }
 addEventListener('hashchange', porHash); abrir('ganancia'); porHash();

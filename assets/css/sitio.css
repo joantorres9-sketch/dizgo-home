@@ -224,9 +224,10 @@ th{color:var(--tinta);font-weight:600}
 .serv h3{font-size:23px;color:#fff;margin-bottom:12px}
 .serv p{font-size:16px;margin-bottom:26px}
 .serv .pr{margin-top:auto;font-family:'Manrope',sans-serif;font-weight:800;color:#ffa552;font-size:27px;line-height:1.2;margin-bottom:20px}
-.serv .pr small{display:block;font-family:'DM Sans',sans-serif;font-weight:400;font-size:14.5px;color:#a9b8cb;margin-top:4px;min-height:1.5em}
+.serv .pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;min-height:62px;align-content:flex-start}.serv .pr small{font-family:'DM Sans',sans-serif;font-weight:600;font-size:18px;color:#fff}
+.tasa{font-size:14.5px;margin-top:18px;color:var(--suave)}.marca .tasa{color:#a9b8cb}.per b{color:var(--tinta)}
 .serv .uno{background:#fff;border-color:var(--naranja) #fff #fff;color:var(--texto)}
-.serv .uno h3,.serv .uno .pr{color:var(--tinta)}.serv .uno .pr small{color:var(--suave)}
+.serv .uno h3,.serv .uno .pr{color:var(--tinta)}.serv .uno .pr small{color:var(--marina)}
 
 .marca{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(120deg,#0d1e35 30%,#1c4175)}
 .agua{position:absolute;right:-60px;top:-70px;width:560px;color:var(--naranja);opacity:.16;z-index:-1}

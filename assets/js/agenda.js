@@ -17,8 +17,8 @@ const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 // orientación usa la franja de 30 minutos sin costo que ya existe allí.
 const SERVICIOS = {
   orientacion: { api: 'empresarial', n: 'Llamada de orientación', d: 30, precio: 'Gratis', nota: 'Llamada de orientación gratuita' },
-  diagnostico: { api: 'diagnostico', n: 'Diagnóstico Express', d: 60, precio: '$250.000 COP' },
-  mentoria: { api: 'mentoria', n: 'Mentoría Premium, 4 semanas', d: 60, precio: '$1.200.000 COP' },
+  diagnostico: { api: 'diagnostico', n: 'Diagnóstico Express', d: 60, precio: '$250.000 COP', cop: 250000 },
+  mentoria: { api: 'mentoria', n: 'Mentoría Premium, 4 semanas', d: 60, precio: '$1.200.000 COP', cop: 1200000 },
   empresarial: { api: 'empresarial', n: 'Consultoría para empresas', d: 30, precio: 'Se cotiza según el alcance', nota: 'Consultoría para empresas' },
 };
 const TEMAS = [
@@ -81,7 +81,7 @@ function pintarHoras() {
 function resumen() {
   const s = SERVICIOS[E.svc], t = elegidos();
   const cuando = E.manual ? 'Se acuerda con Joan por WhatsApp' : E.slot ? fecha(E.slot, TZ) + (igual(E.slot) ? '' : ` (${hora(E.slot, 'America/Bogota')} en Colombia)`) : 'Elija día y hora';
-  $('ag-resumen').innerHTML = [['Sesión', `${s.n}, ${s.d} min`], ['Fecha', cuando], [t.length > 1 ? 'Temas' : 'Tema', t.join(', ') || 'Por definir'], ['Valor', s.precio]]
+  $('ag-resumen').innerHTML = [['Sesión', `${s.n}, ${s.d} min`], ['Fecha', cuando], [t.length > 1 ? 'Temas' : 'Tema', t.join(', ') || 'Por definir'], ['Valor', s.cop && window.dzPrecio ? dzPrecio(s.cop) : s.precio]]
     .map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('');
   $('ag-enviar').textContent = E.manual ? 'Solicitar por WhatsApp' : 'Reservar mi sesión';
 }
@@ -149,6 +149,7 @@ $('ag-dias').onclick = e => { const b = e.target.closest('button'); if (!b) retu
 $('ag-horas').onclick = e => { const b = e.target.closest('button'); if (!b) return; E.slot = b.dataset.i; pintarHoras(); aviso(''); resumen(); };
 document.querySelectorAll('.sv button').forEach(b => { b.onclick = () => elegir(b.dataset.svc); });
 document.querySelectorAll('a[data-servicio]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); history.replaceState(null, '', '#agendar'); elegir(a.dataset.servicio, true); }));
+window.dzResumen = resumen;
 $('ag-form').addEventListener('submit', reservar);
 $('ok-ics').onclick = ics;
 $('ok-otra').onclick = () => { $('ag-listo').hidden = true; $('ag-form').hidden = false; E.slot = null; cargar(); };
