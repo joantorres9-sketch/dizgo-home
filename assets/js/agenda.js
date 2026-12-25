@@ -110,7 +110,7 @@ async function reservar(ev) {
   if (!E.manual && !E.slot) return error('Elija un día y una hora de la agenda.');
   // El servicio elegido y el resultado del diagnóstico o simulador le llegan a Joan como contexto
   const ctx = [E.temas.length > 1 && `[Temas: ${elegidos().join('; ')}]`, s.nota && `[${s.nota}]`, window.dzDiag && `[Diagnóstico web: ${window.dzDiag.pct} %, ${window.dzDiag.lv}]`, window.dzSim && `[Simulador: ${window.dzSim}]`].filter(Boolean).join('\n');
-  if (ctx) f.reto = (f.reto ? f.reto + '\n\n' : '') + ctx;
+  if (ctx) f.reto = ctx + (f.reto ? '\n\n' + f.reto : ''); // primero el contexto: el servidor recorta a 1.500 caracteres
   const t = elegidos().join('; ');
 
   if (E.manual) {
