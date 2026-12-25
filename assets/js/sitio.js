@@ -356,12 +356,9 @@ $('pais').innerHTML = ops; $('ag-pais').innerHTML = ops;
 // Botones de país: primero el del visitante (por la zona horaria del equipo) y luego los más frecuentes
 const MON = { COP: 'pesos colombianos', USD: 'dólares', MXN: 'pesos mexicanos', PEN: 'soles', CLP: 'pesos chilenos', ARS: 'pesos argentinos', CRC: 'colones', GTQ: 'quetzales', PYG: 'guaraníes', EUR: 'euros' };
 const suyo = PAISES[pais][5] ? pais : null;
-$('paises-b').innerHTML = [...new Set([suyo, 'COL', 'PER', 'MEX', 'ECU', 'CHL'])].filter(Boolean).slice(0, 5).map(k => `<button type="button" data-p="${k}">${PAISES[k][0]}</button>`).join('');
-$$('#paises-b button').forEach(b => { b.onclick = () => ponerPais(b.dataset.p, true); });
 function ponerPais(k, guardar) {
   const [np, mo, , , , ind] = PAISES[k];
   $('pais-hero').textContent = ind ? `Con valores para ${np}, en ${MON[mo]}. También funciona para otros países de Latinoamérica y España.` : `Funciona para negocios de cualquier país, con valores en ${MON[mo]}.`;
-  $$('#paises-b button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === k));
   pais = k; $('pais').value = k; if (!$('ag-pais').dataset.tocado) $('ag-pais').value = k;
   $('l-wa').placeholder = PAISES[k][5] ? '+' + PAISES[k][5] + ' …' : 'Con indicativo de país';
   if (guardar) try { localStorage.setItem('dz_pais', k); } catch (e) { /* sin almacenamiento */ }

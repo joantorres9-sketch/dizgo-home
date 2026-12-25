@@ -78,10 +78,6 @@ h1{text-wrap:wrap;font-size:clamp(37px,4.7vw,60px);font-weight:800;letter-spacin
 .sim-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:28px}
 .sim-cab .cab{margin:0}
 .donde{display:flex;gap:8px;align-items:flex-start}.donde svg{width:19px;flex:none;margin-top:2px;color:var(--marina)}
-.paises-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.paises-b button{border:1px solid var(--linea2);border-radius:8px;background:#fff;color:var(--tinta);font-weight:600;font-size:15px;min-height:44px;padding:0 16px}
-.paises-b button:hover{border-color:var(--marina)}
-.paises-b button[aria-pressed=true]{background:var(--marina);border-color:var(--marina);color:#fff}
 .pais{min-width:220px}
 .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
