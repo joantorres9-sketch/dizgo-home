@@ -107,11 +107,16 @@ function pintarHoras() {
   $('ag-tz').innerHTML = `<b>Horario de atención, hora de Colombia</b><span>Lunes a jueves: 8 a. m. a 12 m. y 2 a 6 p. m.</span><span>Viernes: 8 a. m. a 12 m. y 2 a 5 p. m.</span><span>Sábados: 8 a. m. a 12 m.</span>${l.length && !igual(l[0]) ? `<em>Arriba ve las horas en su zona horaria (${esc(TZ.replace(/_/g, ' '))}) y, debajo de cada una, la de Colombia.</em>` : ''}`;
 }
 
+const ICONOS = {
+  ses: 'M3 6h12v12H3zM15 10l6-3v10l-6-3', fec: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
+  tem: 'M4 5h16v11H11l-4 4v-4H4zM8 9h8M8 12h5', val: 'M12 3v18M16.5 7.5C15.5 6 14 5.5 12 5.5c-2.500 0-4.500 1.200-4.500 3.200 0 4.300 9.500 2.200 9.500 6.600 0 2-2 3.200-4.800 3.200-2.200 0-4-.8-5-2.500',
+};
 function resumen() {
   const s = SERVICIOS[E.svc], t = elegidos();
   const cuando = E.manual ? 'Se acuerda con Joan por WhatsApp' : E.slot ? fecha(E.slot, TZ) + (igual(E.slot) ? '' : ` (${hora(E.slot, 'America/Bogota')} en Colombia)`) : 'Elija día y hora';
-  $('ag-resumen').innerHTML = [['Sesión', `${s.n}, ${s.d} min`], ['Fecha', cuando], [t.length > 1 ? 'Temas' : 'Tema', t.join(', ') || 'Por definir'], ['Valor', s.usd && window.dzPrecio ? dzPrecio(s.usd) : s.precio]]
-    .map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('');
+  const k = $('ag-pais').value || 'COL', valor = s.usd && window.dzPrecio ? dzPrecio(s.usd, k) : s.precio, tasa = s.usd && window.dzTasa ? dzTasa(k) : '';
+  $('ag-resumen').innerHTML = [['ses', 'Sesión', `${s.n}, ${s.d} min`], ['fec', 'Fecha', cuando], ['tem', t.length > 1 ? 'Temas' : 'Tema', t.join(', ') || 'Por definir'], ['val', 'Valor', valor, tasa]]
+    .map(([c, a, b, n]) => `<div class="r-${c}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONOS[c]}"/></svg><dt>${a}</dt><dd>${esc(b)}${n ? `<small>${esc(n)}</small>` : ''}</dd></div>`).join('');
   $('ag-enviar').textContent = E.manual ? 'Solicitar por WhatsApp' : 'Reservar mi sesión';
 }
 

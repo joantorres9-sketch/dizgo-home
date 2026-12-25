@@ -331,18 +331,20 @@ function fijas() {
 // Todos se muestran en dólares y en la moneda del visitante
 const enCop = t => String(t)[0] === 'u' ? Math.round(+t.slice(1) * tasa('COL') / 100) * 100 : +t;
 const enUSD = v => 'USD ' + num(v / tasa('COL'));
-function enLocal(v) {
-  const mo = PAISES[pais][1]; if (mo === 'USD') return ''; if (mo === 'COP') return `${$m(v, 'COL')} COP`;
-  const x = v / tasa('COL') * tasa(pais); return `${$m(x < 1000 ? Math.round(x) : Math.round(x / 10) * 10)} ${mo}`;
+function enLocal(v, k = pais) {
+  const mo = PAISES[k][1]; if (mo === 'USD') return ''; if (mo === 'COP') return `${$m(v, 'COL')} COP`;
+  const x = v / tasa('COL') * tasa(k); return `${$m(x < 1000 ? Math.round(x) : Math.round(x / 10) * 10, k)} ${mo}`;
 }
-window.dzPrecio = t => [enUSD(enCop(t)), enLocal(enCop(t))].filter(Boolean).join(' · ');
+window.dzPrecio = (t, k) => [enUSD(enCop(t)), enLocal(enCop(t), k)].filter(Boolean).join(' · ');
 let tasaDia = '';
+const unDolar = k => { const x = tasa(k); return `1 dólar = ${$m(PAISES[k][2] === 'es-CO' ? Math.round(x) : Math.round(x * 100) / 100, k)} ${PAISES[k][1]}`; };
+window.dzTasa = k => PAISES[k][1] === 'USD' ? '' : `${tasaDia ? 'Tasa del ' + tasaDia : 'Tasa de referencia'}: ${unDolar(k)}`;
 function precios() {
   $$('[data-usd]').forEach(e => { e.textContent = enUSD(enCop(e.dataset.usd)); });
   $$('[data-loc]').forEach(e => { e.textContent = enLocal(enCop(e.dataset.loc)); });
-  $$('[data-los]').forEach(e => { e.textContent = dzPrecio(e.dataset.los); });
+  $$('[data-los]').forEach(e => { e.textContent = dzPrecio(e.dataset.los, e.closest('.ag') ? $('ag-pais').value : pais); });
   const mo = PAISES[pais][1];
-  const x1 = tasa(pais), uno = `1 dólar = ${PAISES[pais][2] === 'es-CO' ? $m(Math.round(x1)) : $m(Math.round(x1 * 100) / 100)} ${mo}`;
+  const uno = unDolar(pais);
   $$('[data-tasa]').forEach(e => { e.textContent = (e.dataset.tasa === 'usd' ? 'Precio fijo en dólares.' : 'Precio fijo en pesos colombianos.') + (mo === 'USD' ? (e.dataset.tasa === 'usd' ? '' : ' El valor en dólares se actualiza cada día.') : ` ${tasaDia ? 'Tasa del ' + tasaDia : 'Tasa de referencia'}: ${uno}. La conversión se actualiza cada día.`); });
   if (window.dzResumen) dzResumen();
 }
@@ -429,7 +431,7 @@ function verMapa(k) {
 $$('#mp-l button').forEach(b => { b.onclick = () => verMapa(b.dataset.p); });
 $$('.mapa-v .mp').forEach(g => { g.onclick = () => verMapa(g.dataset.p); });
 $('pais').onchange = e => ponerPais(e.target.value, true);
-$('ag-pais').onchange = e => { e.target.dataset.tocado = '1'; if (!$('ag-wa-i').dataset.tocado) ponerInd('ag-wa', e.target.value); };
+$('ag-pais').onchange = e => { e.target.dataset.tocado = '1'; if (!$('ag-wa-i').dataset.tocado) ponerInd('ag-wa', e.target.value); precios(); };
 fijas(); ponerPais(pais);
 $('lt-n').oninput = e => { const n = +e.target.value; $('lt-v').textContent = n; $('lt-t').textContent = $m(n * 9000 * 21.9, 'COL'); };
 let an = innerWidth, tr; addEventListener('resize', () => { if (innerWidth === an) return; an = innerWidth; clearTimeout(tr); tr = setTimeout(() => { fijas(); if (SIMS[act]) calcular(); }, 150); });
