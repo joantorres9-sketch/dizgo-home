@@ -308,13 +308,24 @@ th{color:var(--tinta);font-weight:600}
 .chips button::before{content:"+";flex:none;width:23px;height:23px;border-radius:6px;background:var(--marina);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;line-height:1}
 .chips button.on::before{content:"✓";background:var(--naranja);color:var(--tinta);font-size:14px}
 .chips button:active{transform:translateY(1px);box-shadow:none}
-.dias{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:thin}
-.dias button{flex:0 0 76px;padding:9px 4px;text-align:center;line-height:1.25}
+.dias{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 14px;scrollbar-width:thin}
+.dias button{flex:0 0 80px;padding:0 0 9px;text-align:center;line-height:1.25;border:2px solid var(--marina);border-radius:10px;overflow:hidden;box-shadow:0 3px 0 #14305a33;cursor:pointer}
 .dias small{display:block;font-size:13.5px;color:var(--suave);text-transform:capitalize}
-.dias b{display:block;font-family:'Manrope',sans-serif;font-size:22px;color:var(--tinta)}
-.horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:8px}
-.horas button{min-height:46px;padding:7px 4px;font-weight:600;color:var(--tinta);font-size:15.5px;line-height:1.25}
+.dias small:first-child{background:var(--marina);color:#fff;font-weight:600;padding:4px 0;margin-bottom:6px}
+.dias b{display:block;font-family:'Manrope',sans-serif;font-size:24px;color:var(--tinta)}
+.ag .dias button.on small:first-child{background:var(--naranja);color:var(--tinta)}
+.dias .fest{border-color:#b9483a;background:#fdeeeb;box-shadow:none;cursor:not-allowed}
+.dias .fest b,.dias .fest small{color:#9c3528;font-weight:700}.dias .fest small:first-child{background:#b9483a;color:#fff}
+.ag .dias .fest:hover{border-color:#b9483a!important;background:#fdeeeb!important}
+.fest-n{font-size:15px;color:#9c3528;margin:2px 0 0}
+.ag-h{font-weight:600;color:var(--tinta);margin-top:18px}
+.horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin-top:10px}
+.horas button{min-height:48px;padding:7px 4px;font-weight:700;color:var(--marina);font-size:15.5px;line-height:1.25;border:2px solid var(--marina);box-shadow:0 3px 0 #14305a33;cursor:pointer}
 .horas small{display:block;font-weight:400;font-size:12.5px;color:var(--suave)}
+.horas button.on::before{content:"✓ ";color:var(--naranja)}
+.dias button:not(.fest):active,.horas button:active{transform:translateY(2px);box-shadow:none}
+.hor{display:grid;gap:3px;margin-top:20px;padding:15px 18px;border-left:5px solid var(--naranja);border-radius:8px;background:var(--marina-c);font-size:16px;color:var(--tinta);line-height:1.5}
+.hor b{font-size:17px}.hor em{font-style:normal;font-size:15px;margin-top:5px}
 .ag .tz{font-size:14px;color:var(--suave);margin-top:10px}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .dos .f.t{grid-column:1/-1}

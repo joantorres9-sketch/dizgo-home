@@ -63,6 +63,7 @@ async function cargar() {
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const d = await r.json(); if (pedido !== E.n) return;
     E.cupos = d.cupos || {}; E.manual = false;
+    festivosEnAgenda().forEach(([k]) => { delete E.cupos[k]; });
     const dias = Object.keys(E.cupos);
     if (!E.dia || !E.cupos[E.dia]) E.dia = dias[0] || null;
     if (E.slot && !(E.cupos[E.dia] || []).includes(E.slot)) E.slot = null;
@@ -72,19 +73,38 @@ async function cargar() {
   resumen();
 }
 
+// Festivos de Colombia de un año: fijos, los que pasan al lunes y los que dependen de la Pascua
+function festivos(y) {
+  const o = {}, iso = t => new Date(t).toISOString().slice(0, 10), DIA = 864e5;
+  const fijo = (m, d, n) => { o[iso(Date.UTC(y, m - 1, d))] = n; };
+  const lunes = (t, n) => { const w = new Date(t).getUTCDay(); o[iso(t + ((8 - w) % 7) * DIA)] = n; };
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+  const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), q = h + l - 7 * m + 114;
+  const pascua = Date.UTC(y, Math.floor(q / 31) - 1, (q % 31) + 1);
+  [[1, 1, 'Año Nuevo'], [5, 1, 'Día del Trabajo'], [7, 20, 'Independencia'], [8, 7, 'Batalla de Boyacá'], [12, 8, 'Inmaculada Concepción'], [12, 25, 'Navidad']].forEach(x => fijo(...x));
+  [[1, 6, 'Reyes Magos'], [3, 19, 'San José'], [6, 29, 'San Pedro y San Pablo'], [8, 15, 'Asunción de la Virgen'], [10, 12, 'Día de la Raza'], [11, 1, 'Todos los Santos'], [11, 11, 'Independencia de Cartagena']].forEach(([k, d, n]) => lunes(Date.UTC(y, k - 1, d), n));
+  [[-3, 'Jueves Santo'], [-2, 'Viernes Santo'], [43, 'Ascensión'], [64, 'Corpus Christi'], [71, 'Sagrado Corazón']].forEach(([d, n]) => { o[iso(pascua + d * DIA)] = n; });
+  return o;
+}
+// Los festivos que caen entre hoy y el último día con cupo
+function festivosEnAgenda() {
+  const hoy = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Bogota' }), dias = Object.keys(E.cupos).sort(), fin = dias[dias.length - 1] || hoy, y = +hoy.slice(0, 4);
+  return Object.entries({ ...festivos(y), ...festivos(y + 1) }).filter(([d]) => d >= hoy && d <= fin).sort();
+}
+
 function pintarDias() {
-  const dias = Object.keys(E.cupos);
-  $('ag-dias').innerHTML = dias.length ? dias.map(d => {
-    const t = new Date(d + 'T12:00:00Z'), f = o => t.toLocaleDateString('es-CO', { ...o, timeZone: 'UTC' }).replace('.', '');
-    return `<button type="button" data-d="${esc(d)}" class="${d === E.dia ? 'on' : ''}" aria-pressed="${d === E.dia}"><small>${f({ weekday: 'short' })}</small><b>${t.getUTCDate()}</b><small>${f({ month: 'short' })}</small></button>`;
+  const fest = Object.fromEntries(festivosEnAgenda()), dias = Object.keys(E.cupos);
+  const txt = (d, o) => new Date(d + 'T12:00:00Z').toLocaleDateString('es-CO', { ...o, timeZone: 'UTC' }).replace('.', '');
+  $('ag-dias').innerHTML = dias.length ? [...dias, ...Object.keys(fest)].sort().map(d => {
+    const n = fest[d], cl = n ? 'fest' : d === E.dia ? 'on' : '';
+    return `<button type="button" data-d="${esc(d)}" class="${cl}" ${n ? `disabled aria-label="${txt(d, { weekday: 'long', day: 'numeric', month: 'long' })}, festivo: ${n}"` : `aria-pressed="${d === E.dia}"`}><small>${txt(d, { weekday: 'short' })}</small><b>${+d.slice(8)}</b><small>${n ? 'Festivo' : txt(d, { month: 'short' })}</small></button>`;
   }).join('') : `<p>La agenda de las próximas tres semanas está completa. Escríbale a Joan por <a href="https://wa.me/${WA}" target="_blank" rel="noopener">WhatsApp</a> y le abre un espacio.</p>`;
+  $('ag-fest').innerHTML = dias.length && Object.keys(fest).length ? '<b>Festivos, sin atención:</b> ' + Object.entries(fest).map(([d, n]) => `${txt(d, { day: 'numeric', month: 'long' })} (${n})`).join(', ') + '.' : '';
 }
 function pintarHoras() {
   const l = E.cupos[E.dia] || [];
   $('ag-horas').innerHTML = l.map(i => `<button type="button" data-i="${esc(i)}" class="${i === E.slot ? 'on' : ''}" aria-pressed="${i === E.slot}">${hora(i, TZ)}${igual(i) ? '' : `<small>${hora(i, 'America/Bogota')} Colombia</small>`}</button>`).join('');
-  $('ag-tz').textContent = l.length && !igual(l[0])
-    ? `Las horas están en su zona horaria (${TZ.replace(/_/g, ' ')}). Debajo, la hora de Colombia.`
-    : 'Hora de Colombia. Lunes a viernes de 8 a 12 y de 2 a 6; sábados de 8 a 12.';
+  $('ag-tz').innerHTML = `<b>Horario de atención, hora de Colombia</b><span>Lunes a jueves: 8 a. m. a 12 m. y 2 a 6 p. m.</span><span>Viernes: 8 a. m. a 12 m. y 2 a 5 p. m.</span><span>Sábados: 8 a. m. a 12 m.</span>${l.length && !igual(l[0]) ? `<em>Arriba ve las horas en su zona horaria (${esc(TZ.replace(/_/g, ' '))}) y, debajo de cada una, la de Colombia.</em>` : ''}`;
 }
 
 function resumen() {

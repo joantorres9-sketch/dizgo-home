@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/sitio.css?v=22">
+<link rel="stylesheet" href="/assets/css/sitio.css?v=23">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "DIZGO", "url": "https://www.dizgo.app/", "image": "https://www.dizgo.app/assets/img/joan-montana.jpg", "telephone": "+57 324 404 4773", "description": "Consultoría en rentabilidad, costos y procesos para tiendas en línea y físicas de Latinoamérica.", "founder": {"@type": "Person", "name": "Joan Torres", "sameAs": ["https://www.linkedin.com/in/joantorres9", "https://www.instagram.com/joan.torres.m/", "https://www.tiktok.com/@joan.torres.m"]}, "address": {"@type": "PostalAddress", "addressLocality": "Medellín", "addressCountry": "CO"}, "areaServed": ["Colombia", "Ecuador", "México", "Perú", "Chile", "Panamá"]}</script>
 </head>
 <body>
@@ -251,8 +251,8 @@
           <button type="button" data-svc="empresarial" aria-pressed="false"><b>Consultoría para empresas</b><span>30 min para definir el alcance</span></button>
         </div></fieldset>
         <fieldset><legend>Temas <small>Toque uno o varios; Joan los recibe con su reserva</small></legend><div class="chips" id="ag-temas"></div></fieldset>
-        <fieldset><legend>Día y hora</legend>
-          <div id="ag-auto"><div class="dias" id="ag-dias"></div><div class="horas" id="ag-horas"></div><p class="tz" id="ag-tz"></p></div>
+        <fieldset><legend>Día y hora <small>Toque una fecha y luego una hora</small></legend>
+          <div id="ag-auto"><div class="dias" id="ag-dias"></div><p class="fest-n" id="ag-fest"></p><p class="ag-h">Elija la hora</p><div class="horas" id="ag-horas"></div><p class="hor" id="ag-tz"></p></div>
           <div id="ag-manual" hidden><p style="margin-bottom:14px">La agenda en línea no respondió. Díganos cuándo le queda bien y Joan confirma por WhatsApp.</p><div class="dos"><div><label for="ag-fecha">Fecha</label><input type="date" id="ag-fecha"></div><div><label for="ag-franja">Horario</label><select id="ag-franja"><option>en la mañana</option><option>en la tarde</option></select></div></div></div>
         </fieldset>
         <fieldset style="margin:0"><legend>Sus datos</legend><div class="dos">
@@ -340,7 +340,7 @@
 </div>
 <div id="tt" role="status"></div>
 <script src="/assets/js/sitio.js?v=12"></script>
-<script src="/assets/js/agenda.js?v=8"></script>
+<script src="/assets/js/agenda.js?v=9"></script>
 <script src="https://bot.dizgo.app/widget.js" data-title="Asesor DIZGO" data-subtitle="Respuesta inmediata" data-color="#0d1e35" data-welcome="¡Hola! Soy el asistente de DIZGO. ¿En qué le puedo ayudar hoy?" data-whatsapp="573244044773" defer></script>
 </body>
 </html>
