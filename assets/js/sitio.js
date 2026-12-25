@@ -260,7 +260,22 @@ function pintarDiag() {
         : ['Punto de partida', 'Este es el mejor momento para ordenar los números. Con costos, equilibrio y un control semanal, el cambio se nota rápido.'];
   window.dzDiag = { pct: p, lv };
   const temas = ['Costo por producto', 'Punto de equilibrio', 'Seguimiento de metas', 'Devoluciones', 'Resultado del mes'];
-  vista.innerHTML = `<div class="diag"><p class="punt">${p} %</p><h3 style="margin:8px 0 10px" tabindex="-1">${lv}</h3><p style="margin-bottom:24px">${tx}</p><div class="g"><h3>Su avance por tema</h3>${barras(temas.map((n, k) => ({ n, v: r[k] || .02, t: `${r[k]} de 3`, c: r[k] >= 2 ? C.gan : C.pauta })))}</div><button type="button" class="atras">Repetir el diagnóstico</button></div>`;
+  // Qué hacer primero en cada tema y con qué simulador
+  const HACER = [
+    ['Sume producto, envío, devoluciones y publicidad de cada producto.', 'precio', 'Calcular mi precio'],
+    ['Calcule cuántas ventas cubren sus gastos fijos del mes.', 'equilibrio', 'Calcular mi equilibrio'],
+    ['Fije una meta de ganancia al mes y compárela cada semana con lo real.', 'ganancia', 'Ver mi ganancia'],
+    ['Anote cada devolución con su causa y mire cuánto le cuesta.', 'ganancia', 'Medir su efecto'],
+    ['Reste todos los costos y gastos a lo que vendió en el mes.', 'ganancia', 'Ver mi ganancia']];
+  const NIV = ['Sin datos', 'Inicial', 'Parcial', 'Al día'], ETAPAS = ['Punto de partida', 'Por estructurar', 'En desarrollo', 'Bases sólidas'], eta = ETAPAS.indexOf(lv);
+  const faltan = temas.map((n, k) => ({ n, k, v: r[k] })).filter(t => t.v < 3).sort((a, b) => a.v - b.v || a.k - b.k).slice(0, 3);
+  vista.innerHTML = `<div class="diag dq dr"><div class="dr-c"><svg viewBox="0 0 120 120" role="img" aria-label="Resultado: ${p} %"><circle cx="60" cy="60" r="50"/><circle class="v" cx="60" cy="60" r="50" pathLength="100" stroke-dasharray="${p} 100" transform="rotate(-90 60 60)"${p ? '' : ' visibility="hidden"'}/><text x="60" y="70" text-anchor="middle">${p} %</text></svg>
+    <div><span>Su resultado</span><h3 tabindex="-1">${lv}</h3><p>${tx}</p></div></div>
+    <ol class="etapas">${ETAPAS.map((e, k) => `<li class="${k === eta ? 'on' : k < eta ? 'ya' : ''}"${k === eta ? ' aria-current="step"' : ''}>${e}</li>`).join('')}</ol>
+    <div class="dr-g"><section><h4>Su avance por tema</h4>${temas.map((n, k) => `<div class="tema n${r[k]}"><b>${n}</b><span>${NIV[r[k]]}</span><i></i><i></i><i></i></div>`).join('')}</section>
+    <section><h4>${faltan.length ? 'Empiece por aquí' : 'Siguiente paso'}</h4>${faltan.length ? `<ol class="dr-p">${faltan.map((t, k) => `<li><em>${k + 1}</em><div><b>${t.n}</b><p>${HACER[t.k][0]}</p><button type="button" data-ir="${HACER[t.k][1]}">${HACER[t.k][2]}</button></div></li>`).join('')}</ol>` : '<p>Ya tiene al día los cinco temas. Use el simulador para probar qué pasa si vende más o cambia sus precios.</p><button type="button" class="ir" data-ir="ganancia">Probar escenarios</button>'}</section></div>
+    <button type="button" class="atras">Repetir el diagnóstico</button></div>`;
+  vista.querySelectorAll('[data-ir]').forEach(b => { b.onclick = () => abrir(b.dataset.ir, true); });
   vista.querySelector('.atras').onclick = () => { D = { i: 0, r: [] }; pintarDiag(); };
   ult = { sim: 'diagnostico', nombre: 'Diagnóstico del negocio', resumen: `Diagnóstico: ${p} % (${lv})`, datos: Object.fromEntries(temas.map((t, k) => [t, r[k]])) };
   $('lead').hidden = false;
