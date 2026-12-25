@@ -242,8 +242,14 @@ function pintarDiag() {
   const { i, r } = D;
   if (i < 5) {
     $('lead').hidden = true;
-    vista.innerHTML = `<div class="diag"><span class="fuente">Pregunta ${i + 1} de 5</span><div class="prog"><i style="width:${(i + 1) * 20}%"></i></div><h3 tabindex="-1">${PREG[i][0]}</h3><div class="ops">${PREG[i][1].map((o, j) => `<button type="button" data-j="${j}" class="${r[i] === 3 - j ? 'on' : ''}">${o}</button>`).join('')}</div>${i ? '<button type="button" class="atras">Volver a la pregunta anterior</button>' : ''}</div>`;
-    vista.querySelectorAll('.ops button').forEach(b => { b.onclick = () => { D.r[i] = 3 - b.dataset.j; D.i++; pintarDiag(); const h = vista.querySelector('h3'); if (h) h.focus({ preventScroll: true }); }; });
+    vista.innerHTML = `<div class="diag dq"><div class="dq-c"><span>Pregunta ${i + 1} de 5</span><div class="prog"><i style="width:${(i + 1) * 20}%"></i></div><h3 tabindex="-1">${PREG[i][0]}</h3></div><p class="dq-p">Toque la respuesta que más se parece a su negocio</p><div class="ops">${PREG[i][1].map((o, j) => `<button type="button" data-j="${j}" class="${r[i] === 3 - j ? 'on' : ''}"><i aria-hidden="true"></i>${o}</button>`).join('')}</div>${i ? '<button type="button" class="atras">Volver a la pregunta anterior</button>' : ''}</div>`;
+    vista.querySelectorAll('.ops button').forEach(b => { b.onclick = () => {
+      if (b.parentElement.dataset.ya) return; // evita que un doble toque salte una pregunta
+      b.parentElement.dataset.ya = 1; vista.querySelectorAll('.ops button').forEach(x => x.classList.toggle('on', x === b));
+      D.r[i] = 3 - b.dataset.j;
+      // Se alcanza a ver la marca antes de pasar a la siguiente
+      setTimeout(() => { if (!b.isConnected) return; D.i = i + 1; pintarDiag(); const h = vista.querySelector('h3'); if (h) h.focus({ preventScroll: true }); }, 320);
+    }; });
     const a = vista.querySelector('.atras'); if (a) a.onclick = () => { D.i--; pintarDiag(); };
     return;
   }
