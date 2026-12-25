@@ -119,13 +119,14 @@ async function reservar(ev) {
   ev.preventDefault();
   const s = SERVICIOS[E.svc], p = $('ag-pais'), v = id => $(id).value.trim();
   const f = {
-    nombre: v('ag-nombre'), whatsapp: v('ag-wa'), email: v('ag-email'),
+    nombre: v('ag-nombre'), whatsapp: dzTel('ag-wa'), email: v('ag-email'),
     pais: p.options[p.selectedIndex] ? p.options[p.selectedIndex].text : '', reto: v('ag-reto'),
     tiene_cuenta: $('ag-cuenta').checked, metodo_pago: s.api === 'empresarial' ? 'Por definir' : $('ag-metodo').value, website: $('ag-web').value,
   };
   const error = (t, id) => { aviso(t); if (id) $(id).focus(); };
-  if (f.nombre.length < 2) return error('Escriba su nombre para reservar.', 'ag-nombre');
-  if (f.whatsapp.replace(/\D/g, '').length < 7) return error('Escriba su WhatsApp con el indicativo del país; por ahí le confirmamos.', 'ag-wa');
+  if (!/\S{2,}\s+\S{2,}/.test(f.nombre)) return error('Escriba sus nombres y apellidos para reservar.', 'ag-nombre');
+  if (!f.whatsapp) return error('Revise su número de WhatsApp y el país de la bandera; por ahí le confirmamos.', 'ag-wa');
+  f.whatsapp = '+' + f.whatsapp;
   if (f.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) return error('Revise su correo, o déjelo vacío.', 'ag-email');
   if (!E.manual && !E.slot) return error('Elija un día y una hora de la agenda.');
   // El servicio elegido y el resultado del diagnóstico o simulador le llegan a Joan como contexto

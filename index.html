@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/sitio.css?v=23">
+<link rel="stylesheet" href="/assets/css/sitio.css?v=24">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "DIZGO", "url": "https://www.dizgo.app/", "image": "https://www.dizgo.app/assets/img/joan-montana.jpg", "telephone": "+57 324 404 4773", "description": "Consultoría en rentabilidad, costos y procesos para tiendas en línea y físicas de Latinoamérica.", "founder": {"@type": "Person", "name": "Joan Torres", "sameAs": ["https://www.linkedin.com/in/joantorres9", "https://www.instagram.com/joan.torres.m/", "https://www.tiktok.com/@joan.torres.m"]}, "address": {"@type": "PostalAddress", "addressLocality": "Medellín", "addressCountry": "CO"}, "areaServed": ["Colombia", "Ecuador", "México", "Perú", "Chile", "Panamá"]}</script>
 </head>
 <body>
@@ -75,7 +75,7 @@
           <div class="lead-g">
             <div><label for="l-nombre">Nombre</label><input id="l-nombre" autocomplete="given-name" maxlength="50" required></div>
             <div><label for="l-apellidos">Apellidos</label><input id="l-apellidos" autocomplete="family-name" maxlength="60" required></div>
-            <div><label for="l-wa">Celular con WhatsApp</label><input id="l-wa" type="tel" inputmode="tel" autocomplete="tel" required></div>
+            <div><label for="l-wa">Celular con WhatsApp</label><div class="tel"><span class="tel-i"><span id="l-wa-v" aria-hidden="true"></span><select id="l-wa-i" aria-label="País del número"></select></span><input id="l-wa" type="tel" inputmode="tel" autocomplete="tel" required></div></div>
             <div><label for="l-correo">Correo (opcional)</label><input id="l-correo" type="email" inputmode="email" autocomplete="email" maxlength="80"></div>
             <button class="b b-1" type="submit">Pedir el PDF</button>
           </div>
@@ -256,12 +256,12 @@
           <div id="ag-manual" hidden><p style="margin-bottom:14px">La agenda en línea no respondió. Díganos cuándo le queda bien y Joan confirma por WhatsApp.</p><div class="dos"><div><label for="ag-fecha">Fecha</label><input type="date" id="ag-fecha"></div><div><label for="ag-franja">Horario</label><select id="ag-franja"><option>en la mañana</option><option>en la tarde</option></select></div></div></div>
         </fieldset>
         <fieldset style="margin:0"><legend>Sus datos</legend><div class="dos">
-          <div class="f"><label for="ag-nombre">Nombre</label><input id="ag-nombre" autocomplete="name"></div>
-          <div class="f"><label for="ag-wa">WhatsApp con indicativo</label><input id="ag-wa" type="tel" autocomplete="tel" placeholder="+57 …"></div>
+          <div class="f"><label for="ag-nombre">Nombres y apellidos</label><input id="ag-nombre" autocomplete="name" maxlength="120"></div>
+          <div class="f"><label for="ag-wa">WhatsApp</label><div class="tel"><span class="tel-i"><span id="ag-wa-v" aria-hidden="true"></span><select id="ag-wa-i" aria-label="País del número"></select></span><input id="ag-wa" type="tel" inputmode="tel" autocomplete="tel"></div></div>
           <div class="f"><label for="ag-email">Correo (opcional)</label><input id="ag-email" type="email" autocomplete="email"></div>
           <div class="f"><label for="ag-pais">País</label><select id="ag-pais"></select></div>
           <div class="f t" id="ag-pago"><label for="ag-metodo">Medio de pago</label><select id="ag-metodo"><option>Bancolombia</option><option>Nequi</option><option value="Stripe">Tarjeta internacional (Stripe)</option></select><p class="nota-p">Hoy no se le cobra. Joan confirma el horario y le envía los datos de pago por WhatsApp.</p></div>
-          <div class="f t"><label for="ag-reto">¿Qué quiere lograr? (opcional)</label><textarea id="ag-reto" rows="3"></textarea></div>
+          <div class="f t"><label for="ag-reto">¿Qué quiere lograr? (opcional)</label><textarea id="ag-reto" rows="5" placeholder="Ej.: Tengo unos 300 pedidos al mes y no sé cuánto me queda de ganancia. Quiero saber cuánto puedo invertir en publicidad y cómo bajar las devoluciones."></textarea></div>
         </div>
         <label class="ok" for="ag-cuenta"><input type="checkbox" id="ag-cuenta"><span>Ya uso la app DIZGO</span></label>
         <input class="trampa" id="ag-web" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"></fieldset>
@@ -339,8 +339,8 @@
   <button type="button" class="ayuda-b" id="ayuda-b" aria-expanded="false" aria-controls="ayuda-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="2.8" y="13" width="4.4" height="6.2" rx="1.8"/><rect x="16.8" y="13" width="4.4" height="6.2" rx="1.8"/><path d="M19 19.2c0 1.6-1.6 2.3-3.4 2.3h-2.1"/></svg>¿Necesita ayuda?</button>
 </div>
 <div id="tt" role="status"></div>
-<script src="/assets/js/sitio.js?v=12"></script>
-<script src="/assets/js/agenda.js?v=9"></script>
+<script src="/assets/js/sitio.js?v=13"></script>
+<script src="/assets/js/agenda.js?v=10"></script>
 <script src="https://bot.dizgo.app/widget.js" data-title="Asesor DIZGO" data-subtitle="Respuesta inmediata" data-color="#0d1e35" data-welcome="¡Hola! Soy el asistente de DIZGO. ¿En qué le puedo ayudar hoy?" data-whatsapp="573244044773" defer></script>
 </body>
 </html>

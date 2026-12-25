@@ -150,6 +150,14 @@ th{color:var(--tinta);font-weight:600}
 .lead-f>div>p{font-size:15.5px;max-width:44em}
 .lead-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:12px;margin-top:16px;align-items:end}
 .f input:not([type=checkbox]),.f select,.f textarea,.pais select{width:100%;border:1px solid var(--linea2);border-radius:8px;background:#fff;min-height:46px;padding:10px 12px;font-size:16px}
+.f ::placeholder{color:#717f91;opacity:1}
+.tel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
+.tel-i{position:relative;display:block;border:1px solid var(--linea2);border-radius:8px;background:#fff}
+.tel-i>span{display:flex;align-items:center;gap:8px;height:100%;min-height:44px;padding:0 28px 0 10px;color:var(--tinta);white-space:nowrap}
+.tel-i img{border-radius:3px;width:28px;height:21px}
+.tel-i::after{content:"";position:absolute;right:11px;top:50%;width:7px;height:7px;margin-top:-6px;border:solid var(--marina);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+.f .tel-i select{position:absolute;inset:0;height:100%;opacity:0;cursor:pointer}
+.tel-i:hover,.tel-i:focus-within{border-color:var(--marina)}.tel-i:focus-within{box-shadow:0 0 0 3px #cddaec}
 .f input:focus,.f select:focus,.f textarea:focus{border-color:var(--marina);outline:0;box-shadow:0 0 0 3px #cddaec}
 .f .ok{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14.5px;color:var(--texto);margin-top:14px}
 .f .ok input{width:19px;height:19px;accent-color:var(--marina);flex:none;margin-top:2px}

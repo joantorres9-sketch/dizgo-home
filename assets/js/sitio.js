@@ -283,13 +283,12 @@ function asesor(txt) {
 }
 $('lead-form').addEventListener('submit', async e => {
   e.preventDefault();
-  const n = $('l-nombre').value.trim(), av = $('l-aviso'), p = PAISES[pais]; let w = $('l-wa').value.replace(/\D/g, ''); av.textContent = '';
+  const n = $('l-nombre').value.trim(), av = $('l-aviso'), p = PAISES[pais]; const w = dzTel('l-wa'); av.textContent = '';
   if (n.length < 2) { av.textContent = 'Escriba su nombre.'; return $('l-nombre').focus(); }
   const ap = $('l-apellidos').value.trim(); if (ap.length < 2) { av.textContent = 'Escriba sus apellidos.'; return $('l-apellidos').focus(); }
   if (w.length < 7) { av.textContent = 'Escriba su número de celular completo.'; return $('l-wa').focus(); }
   const co = $('l-correo').value.trim(); if (co && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(co)) { av.textContent = 'Revise el correo o déjelo vacío.'; return $('l-correo').focus(); }
   if (!$('l-ok').checked) { av.textContent = 'Marque la autorización para poder contactarle.'; return $('l-ok').focus(); }
-  if (p[5] && w.length <= 10 && !w.startsWith(p[5] + p[5])) w = p[5] + w.replace(/^0/, '');
   const b = e.target.querySelector('button[type=submit]'), t0 = b.textContent, u = ult || {}; b.disabled = true; b.textContent = 'Enviando…';
   let ok = false;
   try {
@@ -307,7 +306,7 @@ $('lead-form').addEventListener('submit', async e => {
   const bb = caja.querySelector('[data-bot]');
   if (bb) bb.onclick = () => { bb.disabled = true; asesor(`Hola, soy ${n} ${ap}. Mi celular es +${w}. Usé el simulador "${u.nombre}" en la página: ${u.resumen || ''}. Ya pedí el informe en PDF y quiero que me orienten.`); };
   caja.querySelector('h3').tabIndex = -1; caja.querySelector('h3').focus();
-  window.dzSim = u.resumen; if (!$('ag-nombre').value) { $('ag-nombre').value = `${n} ${ap}`; $('ag-wa').value = '+' + w; if (co && $('ag-email')) $('ag-email').value = co; }
+  window.dzSim = u.resumen; if (!$('ag-nombre').value) { $('ag-nombre').value = `${n} ${ap}`; ponerInd('ag-wa', $('l-wa-i').value); $('ag-wa-i').dataset.tocado = '1'; $('ag-wa').value = $('l-wa').value; if (co && $('ag-email')) $('ag-email').value = co; }
 });
 const urlC = s => `https://www.dizgo.app/?utm_source=${s}&utm_medium=compartir#${act === 'diagnostico' ? 'diagnostico' : 'sim-' + act}`;
 $('c-wa').onclick = () => window.open(`https://wa.me/?text=${encodeURIComponent('Vender mucho no siempre es ganar. Con este simulador gratuito puede ver cuánto le queda a su negocio cada mes: ' + urlC('whatsapp'))}`, '_blank', 'noopener');
@@ -349,13 +348,58 @@ function precios() {
 }
 const ops = Object.entries(PAISES).map(([k, p]) => `<option value="${k}">${p[0]}</option>`).join('');
 $('pais').innerHTML = ops; $('ag-pais').innerHTML = ops;
-// Botones de país: primero el del visitante (por la zona horaria del equipo) y luego los más frecuentes
+// Celular: bandera e indicativo del país del visitante, que se pueden cambiar. [nombre, indicativo, ejemplo, bandera]
+const EJ = { COL: '300 123 4567', ECU: '99 123 4567', MEX: '55 1234 5678', PER: '912 345 678', CHL: '9 1234 5678', ARG: '11 2345 6789', PAN: '6123 4567', CRI: '8312 3456', GTM: '5123 4567', PRY: '961 456 789', VEN: '412 123 4567', ESP: '612 345 678' };
+const TELS = Object.fromEntries(Object.keys(EJ).map(k => [k, [PAISES[k][0], PAISES[k][5], EJ[k], document.querySelector(`#mp-l [data-p="${k}"] img`).src]]));
+Object.assign(TELS, {
+  BOL: ['Bolivia', '591', '71234567', 'data:image/webp;base64,UklGRhYBAABXRUJQVlA4IAoBAACwCACdASo4ACoAPrVQo0wnJL+iJXgMy/AWiWYAzBkANZs4tJy9BB5gP2A9cDTAOeq/Zn4bAVJBuWfYwOpZVwYdiJGTx9M7G7d+5Mc60QAA/srI/di+bWw5Hk9M2ZAvKGU+j0F5Qyn/0mz+Js7LcKDeVSBGWh138bx/VONq5oi/tlZ5G++9ITdZXk9cJ/wujZVVORuyqoQLcDPcvtwKP/QhSPjG7z5Qf2ehS8sU427trnsqQj4JSam8UXhwfBo88z5sD7vxO8DoTAkkyxQlx5UqXVq31CZcRgkf1fLHBzbgAZzgxt2PbNrY2u7+/5TXZpG+SUbNn7+o+HMGm7N5uTKPNAzI/7eEu2wAAA=='],
+  BRA: ['Brasil', '55', '11 91234 5678', 'data:image/webp;base64,UklGRjACAABXRUJQVlA4ICQCAADQDQCdASo4ACoAPrVMoEmnJKMhLVZskOAWiWwAwCA5f/eycOFzCQX8Uv9V5wDcAfsN6yHSAf9jqAN4j/Zj0mWiCtnlk/7esvaAOU/gR2ox/zeYTOBC+k8cUmqivCEYYEbpiymHQtt7OdM8ZEAGM7fDhLbY9CpCQAD+bVQMZ0TV/rSNCDv4YER6tLDQh3/5SvG662lHCrf8FFz7GOKfg5Vp7bJlziIt9ydwLpjg03Y5FPRyqCZ+LBkgOHKxRFPkqrbQm/FcC4PxjB/JQhFgP1GsE1FW8qPSC8N5EXgptbTrJKDN6sKA72hcIC2SulhffUf5Em5kDwwRTIubJ2BzrFE/YxFOwjhFyT7kzvLrdgmqRK7/5/3eA8jBNQTrKFZ6HtT/HK8QQbjyDoowM4jVhEPbwoCkA0ZVMGwfxhewHzTCkiO84KDEu8Rt2v7KOEmBSMmsyHVJsGOy1F4DnOfgxFBcCWLLOcP3h2K+/qq0i+M9hD6Wvj/7O2V0h/1ShYfjDLNzKYwJGZ1b6msqGZ2EKIsP7aqgTcE6S8VwauAC98Afy45R0ieq02o4B+M0zWXY/lro3+dXg6ScjrxjAbX626Cne54idpln1KJJ7GidrwFrB6pku7IWvxEso+tsopK6LUF9VJyeL6zVO02njbf2U0NXAljkzaflWXo0PfdzFCFykU3L1vS2sBs3wm3IAqPMll/2X58gRaxcclIDugfvYjuYAAAAAA=='],
+  CAN: ['Canadá', '1', '506 234 5678', 'data:image/webp;base64,UklGRk4BAABXRUJQVlA4IEIBAABQCACdASo4ACoAPrVKoUonJCMhqrgM+OAWiWYAyQ2hfquhVolHiA59UkQNpvJIf63WQ4zVic81ZcuzROtqJDKXIs6aOkyy7A7W+jAA/tjWfb92Bfm7lxbLxdWxmidWh+BdEtv/LQ8MbVJHiZjzX3g0oJkCUeMpsgibABo4/VPnrnyFzzsuumy6Y6t6Mk73+lpUOVuqrC7kEpRvQLVceAUA/I8d47dTqArnU6mtPieil7H5O7HMYWeZjlIQFEAFse5hnvYk2FkKSuYODrt/55TyBFgvehMSxQd/2v9j15C78uqZMzA5vmWtF4j4CzavdXCdbTvEjSdghwfgGE7RQrrGXMLl1yXK3daAyPteT8EOAnvOqe8soe+DL7SR4GtcdbDcl6t+t65rUMfKyiU0vMUkPLQtqlN4n9g9ocrRdJ04AAAA'],
+  SLV: ['El Salvador', '503', '7012 3456', 'data:image/webp;base64,UklGRuIAAABXRUJQVlA4INYAAACQBgCdASo4ACoAPrVKo0unP6MhrVM7a/AWiWIAx8V/94e32AHpYb+S8/q9hQ8H2679A9ZaURpwblSpUpNAAP7ucWPhs/4P5eB+//G8f67vzmfbuYx3w0P+tXuv6X1zPaDjqUn2sphzNwfW2gc6suD/J6UWtTwrVT/ZxlpcHhDM1XskqhThoMJM1JbgrT72PdRtzJzqNuRVyCaOuP/1I42eJlh+x+p35HVRS4Hi8P+Zr/g3ZaaLppwt2mVtLUrdAwqz/wIDOz3TYvJslHToPD8la84AAAAA'],
+  USA: ['Estados Unidos', '1', '201 555 0123', 'data:image/webp;base64,UklGRlwCAABXRUJQVlA4IFACAABwDQCdASo4ACoAPrVOokynJCMiKrv4AOAWiWgAxQe1k/4Ax4gH6ge//dx37Adn/dQf1WegP53MAdgTw79oMZD+dfof5LXYn6jdNBnP+qP+d7hXRsCX45XdoRK6VHFXLVOG/qRfj6Kz3po37K2YhVVqtYSn9AD+5ogzdkIcBMldEbwnSmK97FJLcyCD2k5mOcuBl0shpv2fFIvIS/WNw9TW+Dotq0RRnbDA5wRvwvh38QXsj3niuez5/G94TJsjSWnAjGqobwBCtwmsLub2GEv9MLvrY8o18r42sqeq10nv1hxnfmula10dDuq1ulEL5MdawAdIjUCraMwVUwxZL0BTSx4+j1U+1Myf+JcVlFPDxhgwsCCANVnPlcvZHvPFc9nz8ILKaX6GBgX4f8aANXFlINQbdNDDmdb+HMlDJBGqM3KU0gqJdGkp1GhPkf3X6+/RZctW4gIObbzC4MWjHQ4j3RrXnDi//HapvM/sXc4V/iCGr15rHq2ovO2iMhNkpyMNI6Cd6KWIOAOwo20GWHV2wm0RB9uev7RfZJtnNpgq85MPG1B3xxNfSTcYUWHSaH8f7gD6nMTGSZ6o6oxtrsNcryH+L2PO5KH964WIf3W86K65gyJdlsv5JguFuILlcVdeGdLVWhe+yB4UmQnKtEM5IMz2WkNG4BbcjRTeUUFceB9A3cVfotWbokOw04xm9nV2ufCNrg3UZ5Nl8hybDzoAHHwiAGmj9r9B0OICe7CtF9gU/bz4b1rfZwOOK9HTtvf/+Wh/CPR+iKh97F9ucwAA'],
+  HND: ['Honduras', '504', '9123 4567', 'data:image/webp;base64,UklGRv4AAABXRUJQVlA4IPIAAABQBwCdASo4ACoAPrVOo0onJCOhqrgMAOAWiUAZkNAJMBb3QtjtzESUQmsRpjEtgS6SD7Xs/YT78l+sZaf+BDNx7LEAAP7wuR/my/5zM+hff/ggtqNrps8+zd+22/17/68E0OtT2udnMkXM3nTjC/6JmljS09upAoTCqfoN9p816MuvkppX/0JgdSz4eVQoo6QEdvhjOE49XyYfZY4rdD918TdHfz2a4hS1U5KvTJLJ2cdrngMGKou1ls4UnHEmDGUkASqcDGtAbpOR2wujFUBw+MRIjkUwLt/UAtwk2p/1dL0iaAQsAtKRmFAKEYcwAAAAAA=='],
+  NIC: ['Nicaragua', '505', '8123 4567', 'data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAACwBgCdASo4ACoAPrVMn0onP6KhtVIIA/AWiUAZL1QKX/2xMEA9e4C35k7hE97bNuL5cce/uX/gyL7ykc+fKAD+2IY/gEf1eD9C+//JT+3ffg2UPJW05Q8v/yDHsa58LFSUcKu/+K6Qwa5YnXR8CAAFVbHSm3kTFBzSu1QtqV2n2P6uCmXh2vVYjaGxHOAIDLblZcjBGrRfDxsVWcg4/tJc8eVEMSwO2W2MiXQTuVtyypYqixfIQsEdFXcAAA=='],
+  DOM: ['República Dominicana', '1', '809 234 5678', 'data:image/webp;base64,UklGRhIBAABXRUJQVlA4IAYBAAAwCACdASo4ACoAPrVIoEonJCMhtVIKAOAWiWYAsSYBXL55/N+RM2tL/15n67YG5nWzO3rEvgOJEy2GoQZRMbtG8enJrIKKcK0/AAD+9Bi2RzHlfVxPWfcZZz+nBFvJ6rgregFMq4p8LBg/6TZ/IM2ls7gLar1qLNELl/u4fyjvGlvwvP/VClAo4LWiVev+Kd5b4ClEiKOS6Rb08zzfc6LLZdMe8BkOJsI9P9F7ZEKwLBIBSxfsND1OIddpHilXZIlPwvBaC81Gr7X6LjGyznfTpXevRvZj++xf+Q0aY8orNw5EG9f/E72ZlOJyVY6XMmqqM2WXZkAjm2ZJqC+akRdXeQHoAAAA'],
+  URY: ['Uruguay', '598', '94 231 234', 'data:image/webp;base64,UklGRnQBAABXRUJQVlA4IGgBAAAQCQCdASo4ACoAPrVSpE4nJCMiKBVY4OAWiWwAxemQfb/4e2rgsHrottyggNXqFlVavcFhlFLDsrdcXBhgwsDzohzU25D36c/7Z8tJWAfILsAA/viy0LYJ7GBfJ21zUwH3uLZZQQwABbh/I994hwguHF8wo+pLf6DFQC3S51ZgkNjj8oRzR4nksfVWu4/SMINEk8KfMo2fEbuIrZ1Gq+t4l8GL0AyAmgts+grdy/DV1nsoZKbQKZrMEcZXcucExt/G9VjyUD1GP/3ExuCEVel2OCJgIz1gdQL0o+ybbVfK4ipZQKhRzT9hdEeNg5UkYfrz4ej5IuqylNHc2+sRkWBMaflvvrOu514euqudczHKRux1yub7qQFA6WsFeMiS9SpPAVVm7GcPSaaPDK4aPnjgP2C4NiOQC2dhyef0IGeo9abxP/bniT/wVTcb3/0PudbSCfxatyb73c8kX98zyoqo0dwT/VpwAAA='],
+  OTRO: ['Otro indicativo', '', '+ indicativo y número', ''],
+});
+const opsTel = Object.entries(TELS).sort((a, b) => (a[0] === 'OTRO') - (b[0] === 'OTRO') || a[1][0].localeCompare(b[1][0], 'es')).map(([k, t]) => `<option value="${k}">${t[0]}${t[1] ? ` (+${t[1]})` : ''}</option>`).join('');
+function ponerInd(id, k) {
+  if (!TELS[k]) k = 'OTRO';
+  const [, ind, ej, img] = TELS[k], v = $(id + '-v');
+  $(id + '-i').value = k; $(id).placeholder = ind ? 'Ej.: ' + ej : ej;
+  v.innerHTML = (img ? `<img src="${img}" width="28" height="21" alt="">` : '') + `<b>${ind ? '+' + ind : 'Otro'}</b>`;
+}
+// Si pegan el número con "+", reconoce el país y deja solo el número
+function separarTel(id) {
+  const t = $(id).value.trim(); if (!/^(\+|00)/.test(t)) return;
+  const n = t.replace(/\D/g, '').replace(/^00/, ''), act = $(id + '-i').value, va = k => TELS[k][1] && n.startsWith(TELS[k][1]);
+  const k = va(act) ? act : Object.keys(TELS).filter(va).sort((a, b) => TELS[b][1].length - TELS[a][1].length || (b === 'USA') - (a === 'USA'))[0];
+  if (!k) return ponerInd(id, 'OTRO');
+  ponerInd(id, k); $(id).value = n.slice(TELS[k][1].length);
+}
+// Número completo, solo dígitos y con indicativo; vacío si está incompleto
+function dzTel(id) {
+  separarTel(id);
+  const k = $(id + '-i').value, ind = TELS[k][1]; let n = $(id).value.replace(/\D/g, '');
+  if (!ind) return n.length >= 9 && n.length <= 15 ? n : '';
+  if (n.length > 10 && n.startsWith(ind) && n.length - ind.length >= 8) n = n.slice(ind.length);
+  n = n.replace(/^0+/, ''); if (n.length < 7 || (k === 'COL' && n.length !== 10)) return '';
+  if (k === 'ARG' && n.length === 10) n = '9' + n; // WhatsApp pide el 9 en los celulares argentinos
+  return (ind + n).length <= 15 ? ind + n : '';
+}
+window.dzTel = dzTel;
+['l-wa', 'ag-wa'].forEach(id => {
+  $(id + '-i').innerHTML = opsTel;
+  $(id + '-i').onchange = e => { e.target.dataset.tocado = '1'; ponerInd(id, e.target.value); $(id).focus(); };
+  $(id).addEventListener('change', () => separarTel(id));
+});
 const MON = { COP: 'pesos colombianos', USD: 'dólares', MXN: 'pesos mexicanos', PEN: 'soles', CLP: 'pesos chilenos', ARS: 'pesos argentinos', CRC: 'colones', GTQ: 'quetzales', PYG: 'guaraníes', EUR: 'euros' };
 function ponerPais(k, guardar) {
   const [np, mo, , , , ind] = PAISES[k];
   $('pais-hero').textContent = ind ? `Con valores para ${np}, en ${MON[mo]}. También funciona para otros países de Latinoamérica y España.` : `Funciona para negocios de cualquier país, con valores en ${MON[mo]}.`;
   pais = k; $('pais').value = k; if (!$('ag-pais').dataset.tocado) $('ag-pais').value = k;
-  $('l-wa').placeholder = PAISES[k][5] ? '+' + PAISES[k][5] + ' …' : 'Con indicativo de país';
+  ['l-wa', 'ag-wa'].forEach(id => { if (!$(id + '-i').dataset.tocado) ponerInd(id, k); });
   if (guardar) try { localStorage.setItem('dz_pais', k); } catch (e) { /* sin almacenamiento */ }
   iniciarValores(); precios(); verMapa(k); if (SIMS[act]) pintarSim();
 }
@@ -385,7 +429,7 @@ function verMapa(k) {
 $$('#mp-l button').forEach(b => { b.onclick = () => verMapa(b.dataset.p); });
 $$('.mapa-v .mp').forEach(g => { g.onclick = () => verMapa(g.dataset.p); });
 $('pais').onchange = e => ponerPais(e.target.value, true);
-$('ag-pais').onchange = e => { e.target.dataset.tocado = '1'; };
+$('ag-pais').onchange = e => { e.target.dataset.tocado = '1'; if (!$('ag-wa-i').dataset.tocado) ponerInd('ag-wa', e.target.value); };
 fijas(); ponerPais(pais);
 $('lt-n').oninput = e => { const n = +e.target.value; $('lt-v').textContent = n; $('lt-t').textContent = $m(n * 9000 * 21.9, 'COL'); };
 let an = innerWidth, tr; addEventListener('resize', () => { if (innerWidth === an) return; an = innerWidth; clearTimeout(tr); tr = setTimeout(() => { fijas(); if (SIMS[act]) calcular(); }, 150); });
