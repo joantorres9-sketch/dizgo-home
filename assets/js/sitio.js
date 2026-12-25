@@ -204,6 +204,7 @@ const PREG = [
   ['¿Sabe cuánto le cuesta vender cada producto, con envíos, devoluciones y publicidad?', ['Sí, tengo el costo completo por producto', 'Sé el costo del producto, los demás no', 'Hago un cálculo aproximado', 'Todavía no lo he calculado']],
   ['¿Sabe cuántas ventas necesita al mes para cubrir sus gastos fijos?', ['Sí, calculo mi punto de equilibrio cada mes', 'Lo estimo, sin datos exactos', 'Vendo lo que puedo y reviso al final', 'Todavía no lo he calculado']],
   ['¿Compara sus metas de venta con los resultados reales?', ['Cada semana, con un tablero', 'Una vez al mes', 'Cuando algo llama la atención', 'Aún no llevo seguimiento']],
+  ['De cada 100 pedidos que le entran, ¿sabe cuántos terminan en dinero en su cuenta?', ['Sí, sé cuántos se pierden en cada paso', 'Sé cuántos se entregan, no dónde se pierden los demás', 'Solo cuento los pedidos que entran', 'Nunca lo he medido']],
   ['¿Mide sus devoluciones o cambios y conoce las razones?', ['Sí, y tengo un plan de mejora', 'Las mido, sin plan de mejora', 'Sé que existen, sin analizarlas', 'Aún no las mido']],
   ['¿Sabe cuánto gana el negocio al mes después de pagar todo?', ['Sí, tengo un estado de resultados al día', 'Sé si gané, sin la cifra exacta', 'Lo intuyo por el saldo del banco', 'Todavía no lo sé con certeza']],
 ];
@@ -217,7 +218,7 @@ const escribir = (v, t) => t === '$' ? num(v, PAISES[pais][3]) : num(v, 2);
 function iniciarValores() { Object.entries(SIMS).forEach(([k, s]) => { hechos[k] = new Set(); valores[k] = Object.fromEntries(s.campos.map(c => [c[0], c[2] === '$' ? deCOP(c[3]) : c[3]])); }); }
 // Avance de cada pestaña: cuántos datos del ejemplo ya cambió el visitante por los suyos
 function avance() {
-  $$('.tabs button').forEach(b => { const k = b.dataset.sim, dg = k === 'diagnostico', n = dg ? D.r.length : hechos[k].size, t = dg ? 5 : SIMS[k].campos.length;
+  $$('.tabs button').forEach(b => { const k = b.dataset.sim, dg = k === 'diagnostico', n = dg ? D.r.length : hechos[k].size, t = dg ? PREG.length : SIMS[k].campos.length;
     b.classList.toggle('lleno', n >= t); b.querySelector('small').textContent = n >= t ? 'Completo' : `${n} de ${t} ${dg ? 'respuestas' : 'datos suyos'}`; b.querySelector('.av i').style.width = n / t * 100 + '%'; });
 }
 $$('.tabs button').forEach(b => b.insertAdjacentHTML('beforeend', '<small></small><span class="av"><i></i></span>'));
@@ -240,9 +241,9 @@ function calcular() {
 function pintarDiag() {
   avance();
   const { i, r } = D;
-  if (i < 5) {
+  if (i < PREG.length) {
     $('lead').hidden = true;
-    vista.innerHTML = `<div class="diag dq"><div class="dq-c"><span>Pregunta ${i + 1} de 5</span><div class="prog"><i style="width:${(i + 1) * 20}%"></i></div><h3 tabindex="-1">${PREG[i][0]}</h3></div><p class="dq-p">Toque la respuesta que más se parece a su negocio</p><div class="ops">${PREG[i][1].map((o, j) => `<button type="button" data-j="${j}" class="${r[i] === 3 - j ? 'on' : ''}"><i aria-hidden="true"></i>${o}</button>`).join('')}</div>${i ? '<button type="button" class="atras">Volver a la pregunta anterior</button>' : ''}</div>`;
+    vista.innerHTML = `<div class="diag dq"><div class="dq-c"><span>Pregunta ${i + 1} de ${PREG.length}</span><div class="prog"><i style="width:${(i + 1) / PREG.length * 100}%"></i></div><h3 tabindex="-1">${PREG[i][0]}</h3></div><p class="dq-p">Toque la respuesta que más se parece a su negocio</p><div class="ops">${PREG[i][1].map((o, j) => `<button type="button" data-j="${j}" class="${r[i] === 3 - j ? 'on' : ''}"><i aria-hidden="true"></i>${o}</button>`).join('')}</div>${i ? '<button type="button" class="atras">Volver a la pregunta anterior</button>' : ''}</div>`;
     vista.querySelectorAll('.ops button').forEach(b => { b.onclick = () => {
       if (b.parentElement.dataset.ya) return; // evita que un doble toque salte una pregunta
       b.parentElement.dataset.ya = 1; vista.querySelectorAll('.ops button').forEach(x => x.classList.toggle('on', x === b));
@@ -253,18 +254,19 @@ function pintarDiag() {
     const a = vista.querySelector('.atras'); if (a) a.onclick = () => { D.i--; pintarDiag(); };
     return;
   }
-  const p = Math.round(r.reduce((a, b) => a + b, 0) / 15 * 100);
+  const p = Math.round(r.reduce((a, b) => a + b, 0) / (PREG.length * 3) * 100);
   const [lv, tx] = p >= 80 ? ['Bases sólidas', 'Su negocio ya se maneja con datos. El siguiente paso es automatizar el seguimiento y crecer con el mismo margen.']
     : p >= 55 ? ['En desarrollo', 'Tiene buena parte de la información. Falta unirla en un solo tablero para decidir cada semana con cifras.']
       : p >= 30 ? ['Por estructurar', 'Hay una oportunidad clara: conocer el costo completo y el punto de equilibrio antes de invertir más en publicidad.']
         : ['Punto de partida', 'Este es el mejor momento para ordenar los números. Con costos, equilibrio y un control semanal, el cambio se nota rápido.'];
   window.dzDiag = { pct: p, lv };
-  const temas = ['Costo por producto', 'Punto de equilibrio', 'Seguimiento de metas', 'Devoluciones', 'Resultado del mes'];
+  const temas = ['Costo por producto', 'Punto de equilibrio', 'Seguimiento de metas', 'Pedidos que se cobran', 'Devoluciones', 'Resultado del mes'];
   // Qué hacer primero en cada tema y con qué simulador
   const HACER = [
     ['Sume producto, envío, devoluciones y publicidad de cada producto.', 'precio', 'Calcular mi precio'],
     ['Calcule cuántas ventas cubren sus gastos fijos del mes.', 'equilibrio', 'Calcular mi equilibrio'],
     ['Fije una meta de ganancia al mes y compárela cada semana con lo real.', 'ganancia', 'Ver mi ganancia'],
+    ['Cuente cuántos pedidos pasan cada paso: confirmado, despachado, entregado y pagado.', 'ganancia', 'Ver cuánto se pierde'],
     ['Anote cada devolución con su causa y mire cuánto le cuesta.', 'ganancia', 'Medir su efecto'],
     ['Reste todos los costos y gastos a lo que vendió en el mes.', 'ganancia', 'Ver mi ganancia']];
   const NIV = ['Sin datos', 'Inicial', 'Parcial', 'Al día'], ETAPAS = ['Punto de partida', 'Por estructurar', 'En desarrollo', 'Bases sólidas'], eta = ETAPAS.indexOf(lv);
@@ -273,7 +275,7 @@ function pintarDiag() {
     <div><span>Su resultado</span><h3 tabindex="-1">${lv}</h3><p>${tx}</p></div></div>
     <ol class="etapas">${ETAPAS.map((e, k) => `<li class="${k === eta ? 'on' : k < eta ? 'ya' : ''}"${k === eta ? ' aria-current="step"' : ''}>${e}</li>`).join('')}</ol>
     <div class="dr-g"><section><h4>Su avance por tema</h4>${temas.map((n, k) => `<div class="tema n${r[k]}"><b>${n}</b><span>${NIV[r[k]]}</span><i></i><i></i><i></i></div>`).join('')}</section>
-    <section><h4>${faltan.length ? 'Empiece por aquí' : 'Siguiente paso'}</h4>${faltan.length ? `<ol class="dr-p">${faltan.map((t, k) => `<li><em>${k + 1}</em><div><b>${t.n}</b><p>${HACER[t.k][0]}</p><button type="button" data-ir="${HACER[t.k][1]}">${HACER[t.k][2]}</button></div></li>`).join('')}</ol>` : '<p>Ya tiene al día los cinco temas. Use el simulador para probar qué pasa si vende más o cambia sus precios.</p><button type="button" class="ir" data-ir="ganancia">Probar escenarios</button>'}</section></div>
+    <section><h4>${faltan.length ? 'Empiece por aquí' : 'Siguiente paso'}</h4>${faltan.length ? `<ol class="dr-p">${faltan.map((t, k) => `<li><em>${k + 1}</em><div><b>${t.n}</b><p>${HACER[t.k][0]}</p><button type="button" data-ir="${HACER[t.k][1]}">${HACER[t.k][2]}</button></div></li>`).join('')}</ol>` : '<p>Ya tiene al día los seis temas. Use el simulador para probar qué pasa si vende más o cambia sus precios.</p><button type="button" class="ir" data-ir="ganancia">Probar escenarios</button>'}</section></div>
     <button type="button" class="atras">Repetir el diagnóstico</button></div>`;
   vista.querySelectorAll('[data-ir]').forEach(b => { b.onclick = () => abrir(b.dataset.ir, true); });
   vista.querySelector('.atras').onclick = () => { D = { i: 0, r: [] }; pintarDiag(); };
