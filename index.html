@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/sitio.css?v=4">
+<link rel="stylesheet" href="/assets/css/sitio.css?v=5">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "DIZGO", "url": "https://www.dizgo.app/", "image": "https://www.dizgo.app/assets/img/joan-montana.jpg", "telephone": "+57 324 404 4773", "description": "Consultoría en rentabilidad, costos y procesos para tiendas en línea y físicas de Latinoamérica.", "founder": {"@type": "Person", "name": "Joan Torres", "sameAs": ["https://www.linkedin.com/in/joantorres9", "https://www.instagram.com/joan.torres.m/", "https://www.tiktok.com/@joan.torres.m"]}, "address": {"@type": "PostalAddress", "addressLocality": "Medellín", "addressCountry": "CO"}, "areaServed": ["Colombia", "Ecuador", "México", "Perú", "Chile", "Panamá"]}</script>
 </head>
 <body>
@@ -35,16 +35,17 @@
 
 <main id="contenido">
 <section class="hero" id="inicio">
-  <img class="fondo" src="/assets/img/fondo-tienda.webp" width="1920" height="1080" fetchpriority="high" alt="">
+  <img class="fondo" src="/assets/img/fondo-procesos.webp" width="1920" height="1080" fetchpriority="high" alt="">
   <div class="w">
     <div>
       <h1><span>Su tienda vende.</span> Descubra cuánto&nbsp;le&nbsp;queda.</h1>
-      <p class="lead">DIZGO encuentra los costos que no se ven en sus procesos y los convierte en ganancia. Para tiendas en línea y negocios físicos que quieren vender por los dos canales.</p>
+      <p class="lead">DIZGO encuentra los costos que no se ven en sus procesos y los convierte en ganancia. Para <b>tiendas en línea y negocios físicos</b> que quieren vender por uno o los dos canales.</p>
       <div class="bs">
         <a class="b b-1" href="#simuladores">Calcular mi ganancia</a>
         <a class="b b-2" href="#agendar" data-servicio="orientacion">Agendar llamada gratis</a>
       </div>
-      <p class="nota">El simulador es gratuito y muestra el resultado sin registro.</p>
+      <p class="nota">El simulador es gratuito y muestra el resultado sin registro. Si quiere el informe en PDF, deje su WhatsApp.</p>
+      <p class="nota donde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span id="pais-hero">Funciona para negocios de Latinoamérica y España.</span></p>
     </div>
     <div class="hero-f">
       <div class="informe">
@@ -59,8 +60,8 @@
 <section class="sec niebla" id="simuladores">
   <div class="w">
     <div class="sim-cab">
-      <div class="cab"><h2>Haga las cuentas de su negocio</h2><p>Escriba sus valores y el resultado cambia al instante. Los que ve ahora son un ejemplo.</p></div>
-      <div class="f pais"><label for="pais">País y moneda</label><select id="pais"></select></div>
+      <div class="cab"><h2>Haga las cuentas de su negocio</h2><p>Los valores en azul son un ejemplo: cámbielos por los suyos y el resultado se actualiza al instante. La barra de cada pestaña muestra cuántos datos lleva.</p><div class="paises-b" id="paises-b" role="group" aria-label="Elija su país"></div></div>
+      <div class="f pais"><label for="pais">Todos los países</label><select id="pais"></select></div>
     </div>
     <div class="tabs" role="tablist" aria-label="Simuladores" id="diagnostico">
       <button type="button" role="tab" id="t-ganancia" data-sim="ganancia" aria-controls="sim-panel" aria-selected="false">Ganancia del mes</button><button type="button" role="tab" id="t-precio" data-sim="precio" aria-controls="sim-panel" aria-selected="false">Precio de venta</button><button type="button" role="tab" id="t-equilibrio" data-sim="equilibrio" aria-controls="sim-panel" aria-selected="false">Punto de equilibrio</button><button type="button" role="tab" id="t-omnicanal" data-sim="omnicanal" aria-controls="sim-panel" aria-selected="false">Tienda física a digital</button><button type="button" role="tab" id="t-diagnostico" data-sim="diagnostico" aria-controls="sim-panel" aria-selected="false">Diagnóstico en 5 preguntas</button>
@@ -70,14 +71,16 @@
       <div class="lead-f" id="lead">
         <form id="lead-form" class="f" novalidate>
           <h3>Pida el detalle de su resultado en PDF</h3>
-          <p>Aquí ve el resumen. Deje su contacto y Joan le escribe por WhatsApp para enviarle el informe. El costeo completo de su negocio se trabaja en el <a href="#agendar" data-servicio="diagnostico">Diagnóstico Express</a>.</p>
+          <p>Aquí ve el resumen. Deje sus datos y Joan le escribe por WhatsApp para enviarle el informe. Mientras tanto, el asesor virtual puede resolver sus dudas. El costeo completo de su negocio se trabaja en el <a href="#agendar" data-servicio="diagnostico">Diagnóstico Express</a>.</p>
           <div class="lead-g">
-            <div><label for="l-nombre">Nombre</label><input id="l-nombre" autocomplete="name" required></div>
-            <div><label for="l-wa">WhatsApp</label><input id="l-wa" type="tel" inputmode="tel" autocomplete="tel" required></div>
+            <div><label for="l-nombre">Nombre</label><input id="l-nombre" autocomplete="given-name" maxlength="50" required></div>
+            <div><label for="l-apellidos">Apellidos</label><input id="l-apellidos" autocomplete="family-name" maxlength="60" required></div>
+            <div><label for="l-wa">Celular con WhatsApp</label><input id="l-wa" type="tel" inputmode="tel" autocomplete="tel" required></div>
+            <div><label for="l-correo">Correo (opcional)</label><input id="l-correo" type="email" inputmode="email" autocomplete="email" maxlength="80"></div>
             <button class="b b-1" type="submit">Pedir el PDF</button>
           </div>
           <input class="trampa" id="l-web" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <label class="ok" for="l-ok"><input type="checkbox" id="l-ok"><span>Autorizo a DIZGO a guardar estos datos y contactarme por WhatsApp, según la <a href="https://app.dizgo.app/privacidad" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
+          <label class="ok" for="l-ok"><input type="checkbox" id="l-ok"><span>Autorizo a DIZGO a guardar estos datos y contactarme por WhatsApp o correo, según la <a href="https://app.dizgo.app/privacidad" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
           <p class="aviso" id="l-aviso" role="alert"></p>
         </form>
         <div id="lead-ok" hidden></div>
@@ -277,7 +280,7 @@
   <button type="button" class="ayuda-b" id="ayuda-b" aria-expanded="false" aria-controls="ayuda-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="2.8" y="13" width="4.4" height="6.2" rx="1.8"/><rect x="16.8" y="13" width="4.4" height="6.2" rx="1.8"/><path d="M19 19.2c0 1.6-1.6 2.3-3.4 2.3h-2.1"/></svg>¿Necesita ayuda?</button>
 </div>
 <div id="tt" role="status"></div>
-<script src="/assets/js/sitio.js?v=3"></script>
+<script src="/assets/js/sitio.js?v=4"></script>
 <script src="/assets/js/agenda.js?v=3"></script>
 <script src="https://bot.dizgo.app/widget.js" data-title="Asesor DIZGO" data-subtitle="Respuesta inmediata" data-color="#0d1e35" data-welcome="¡Hola! Soy el asistente de DIZGO. ¿En qué le puedo ayudar hoy?" data-whatsapp="573244044773" defer></script>
 </body>

@@ -31,7 +31,7 @@ const PAISES = {
 let tasas = null, pais = 'COL';
 try {
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-  pais = Object.keys(PAISES).find(k => PAISES[k][6].includes(tz)) || (tz.startsWith('Europe/') ? 'EUR' : /Bogota|^$|UTC/.test(tz) ? 'COL' : 'OTRO');
+  pais = Object.keys(PAISES).find(k => PAISES[k][6].includes(tz)) || (tz.startsWith('America/Argentina/') ? 'ARG' : tz.startsWith('Europe/') ? 'EUR' : /Bogota|^$|UTC/.test(tz) ? 'COL' : 'OTRO');
   const g = localStorage.getItem('dz_pais'); if (PAISES[g]) pais = g;
 } catch (e) { /* sin almacenamiento: queda el país por zona horaria */ }
 const tasa = k => (tasas && tasas[PAISES[k][1]]) || PAISES[k][4];
@@ -208,24 +208,30 @@ const PREG = [
   ['¿Mide sus devoluciones o cambios y conoce las razones?', ['Sí, y tengo un plan de mejora', 'Las mido, sin plan de mejora', 'Sé que existen, sin analizarlas', 'Aún no las mido']],
   ['¿Sabe cuánto gana el negocio al mes después de pagar todo?', ['Sí, tengo un estado de resultados al día', 'Sé si gané, sin la cifra exacta', 'Lo intuyo por el saldo del banco', 'Todavía no lo sé con certeza']],
 ];
-const valores = {}, vista = $('sim-vista'), panel = $('sim-panel');
+const valores = {}, hechos = {}, vista = $('sim-vista'), panel = $('sim-panel');
 let act = 'ganancia', D = { i: 0, r: [] }, ult = null;
 const leer = t => { let s = String(t).replace(/[^\d.,-]/g, ''); const dec = PAISES[pais][3];
   if (/[.,]\d{1,2}$/.test(s) && (dec || !/\.\d{3}/.test(s))) { const i = Math.max(s.lastIndexOf('.'), s.lastIndexOf(',')); s = s.slice(0, i).replace(/[.,]/g, '') + '.' + s.slice(i + 1); } else s = s.replace(/[.,]/g, '');
   const x = parseFloat(s); return isFinite(x) ? Math.max(0, x) : 0; };
 const escribir = (v, t) => t === '$' ? num(v, PAISES[pais][3]) : num(v, 2);
 
-function iniciarValores() { Object.entries(SIMS).forEach(([k, s]) => { valores[k] = Object.fromEntries(s.campos.map(c => [c[0], c[2] === '$' ? deCOP(c[3]) : c[3]])); }); }
+function iniciarValores() { Object.entries(SIMS).forEach(([k, s]) => { hechos[k] = new Set(); valores[k] = Object.fromEntries(s.campos.map(c => [c[0], c[2] === '$' ? deCOP(c[3]) : c[3]])); }); }
+// Avance de cada pestaña: cuántos datos del ejemplo ya cambió el visitante por los suyos
+function avance() {
+  $$('.tabs button').forEach(b => { const k = b.dataset.sim, dg = k === 'diagnostico', n = dg ? D.r.length : hechos[k].size, t = dg ? 5 : SIMS[k].campos.length;
+    b.classList.toggle('lleno', n >= t); b.querySelector('small').textContent = n >= t ? 'Completo' : `${n} de ${t} ${dg ? 'respuestas' : 'datos suyos'}`; b.querySelector('.av i').style.width = n / t * 100 + '%'; });
+}
+$$('.tabs button').forEach(b => b.insertAdjacentHTML('beforeend', '<small></small><span class="av"><i></i></span>'));
 function pintarSim() {
   const s = SIMS[act], sim = $m(1).replace(/[\d.,\s]/g, '');
   vista.innerHTML = `<div class="kpis" aria-live="polite" id="kpis"></div><div class="sim-c"><div class="campos"><p>${s.intro}</p>${s.campos.map(([k, l, t, , h]) =>
-    `<div class="campo"><label for="c-${k}">${l}</label><div class="ent">${t === '$' ? `<span>${sim}</span>` : ''}<input id="c-${k}" data-k="${k}" data-tipo="${t}" inputmode="decimal" autocomplete="off" value="${escribir(valores[act][k], t)}">${t === '%' ? '<span class="d">%</span>' : ''}</div>${h ? `<small>${h}</small>` : ''}</div>`).join('')}</div><div class="res" id="res"></div></div>`;
+    `<div class="campo${hechos[act].has(k) ? ' lleno' : ''}"><label for="c-${k}">${l}</label><div class="ent">${t === '$' ? `<span>${sim}</span>` : ''}<input id="c-${k}" data-k="${k}" data-tipo="${t}" inputmode="decimal" autocomplete="off" value="${escribir(valores[act][k], t)}">${t === '%' ? '<span class="d">%</span>' : ''}</div>${h ? `<small>${h}</small>` : ''}</div>`).join('')}</div><div class="res" id="res"></div></div>`;
   vista.querySelectorAll('input').forEach(i => {
-    i.oninput = () => { let v = leer(i.value); if (i.dataset.tipo === '%') v = Math.min(v, 100); valores[act][i.dataset.k] = v; calcular(); };
+    i.oninput = () => { let v = leer(i.value); if (i.dataset.tipo === '%') v = Math.min(v, 100); valores[act][i.dataset.k] = v; hechos[act].add(i.dataset.k); i.closest('.campo').classList.add('lleno'); avance(); calcular(); };
     i.onblur = () => { i.value = escribir(valores[act][i.dataset.k], i.dataset.tipo); };
     i.onfocus = () => i.select();
   });
-  calcular(); $('lead').hidden = false;
+  avance(); calcular(); $('lead').hidden = false;
 }
 function calcular() {
   const r = SIMS[act].calc(valores[act]);
@@ -233,6 +239,7 @@ function calcular() {
   ult = { sim: act, nombre: SIMS[act].nombre, resumen: r.resumen, datos: { ...valores[act], moneda: PAISES[pais][1] } };
 }
 function pintarDiag() {
+  avance();
   const { i, r } = D;
   if (i < 5) {
     $('lead').hidden = true;
@@ -268,11 +275,20 @@ $$('[data-abrir]').forEach(a => a.addEventListener('click', e => { e.preventDefa
 // Origen de la visita (?utm_source=instagram…): se guarda con el contacto para saber qué red trae clientes
 const utm = (() => { const q = new URLSearchParams(location.search), o = {}; ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(k => { if (q.get(k)) o[k] = q.get(k).slice(0, 80); });
   try { if (Object.keys(o).length) sessionStorage.setItem('dz_utm', JSON.stringify(o)); else return JSON.parse(sessionStorage.getItem('dz_utm') || '{}'); } catch (e) { /* sin almacenamiento */ } return o; })();
+// Abre el asesor virtual (widget de bot.dizgo.app). Con texto, lo envía como primer mensaje de la persona.
+function asesor(txt) {
+  const b = document.querySelector('.cw-btn'), pn = document.querySelector('.cw-panel');
+  if (!b || !pn) return window.open(`https://wa.me/${WA}${txt ? '?text=' + encodeURIComponent(txt) : ''}`, '_blank', 'noopener');
+  if (!txt || !pn.classList.contains('open')) b.click();
+  if (txt) { pn.querySelector('textarea').value = txt; pn.querySelector('.cw-send').click(); }
+}
 $('lead-form').addEventListener('submit', async e => {
   e.preventDefault();
   const n = $('l-nombre').value.trim(), av = $('l-aviso'), p = PAISES[pais]; let w = $('l-wa').value.replace(/\D/g, ''); av.textContent = '';
   if (n.length < 2) { av.textContent = 'Escriba su nombre.'; return $('l-nombre').focus(); }
-  if (w.length < 7) { av.textContent = 'Escriba su WhatsApp completo.'; return $('l-wa').focus(); }
+  const ap = $('l-apellidos').value.trim(); if (ap.length < 2) { av.textContent = 'Escriba sus apellidos.'; return $('l-apellidos').focus(); }
+  if (w.length < 7) { av.textContent = 'Escriba su número de celular completo.'; return $('l-wa').focus(); }
+  const co = $('l-correo').value.trim(); if (co && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(co)) { av.textContent = 'Revise el correo o déjelo vacío.'; return $('l-correo').focus(); }
   if (!$('l-ok').checked) { av.textContent = 'Marque la autorización para poder contactarle.'; return $('l-ok').focus(); }
   if (p[5] && w.length <= 10 && !w.startsWith(p[5] + p[5])) w = p[5] + w.replace(/^0/, '');
   const b = e.target.querySelector('button[type=submit]'), t0 = b.textContent, u = ult || {}; b.disabled = true; b.textContent = 'Enviando…';
@@ -280,17 +296,21 @@ $('lead-form').addEventListener('submit', async e => {
   try {
     const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 9000);
     const r = await fetch(`${API}/api/public/leads`, { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ nombre: n, whatsapp: w, pais: p[0], interes: 'consultoria', acepta: true, website: $('l-web').value, herramienta: u.sim, resumen: u.resumen, datos: u.datos, utm, pagina: location.pathname }) });
+      body: JSON.stringify({ nombre: `${n} ${ap}`, whatsapp: w, pais: p[0], interes: 'consultoria', acepta: true, website: $('l-web').value, herramienta: u.sim, resumen: [co && `Correo: ${co}`, u.resumen].filter(Boolean).join('. '), datos: co ? { correo: co, ...u.datos } : u.datos, utm, pagina: location.pathname }) });
     clearTimeout(tm); ok = r.ok && (await r.json()).ok === true;
   } catch (err) { ok = false; }
   b.disabled = false; b.textContent = t0;
-  const wa = `https://wa.me/${WA}?text=${encodeURIComponent(`Hola, Joan. Soy ${n}. Usé el simulador "${u.nombre}" de www.dizgo.app.\n${u.resumen || ''}\nQuiero recibir el informe en PDF con el detalle.`)}`;
+  const wa = `https://wa.me/${WA}?text=${encodeURIComponent(`Hola, Joan. Soy ${n} ${ap}. Usé el simulador "${u.nombre}" de www.dizgo.app.\n${u.resumen || ''}\nQuiero recibir el informe en PDF con el detalle.`)}`;
   $('lead-form').hidden = true; const caja = $('lead-ok'); caja.hidden = false;
   caja.innerHTML = ok
-    ? `<h3>Listo, ${esc(n.split(' ')[0])}. Su solicitud quedó guardada.</h3><p>Joan le escribe por WhatsApp para enviarle el informe. Si prefiere avanzar ya, elija una hora para la llamada gratuita.</p><div class="bs" style="margin-top:16px"><a class="b b-3" href="#agendar">Elegir hora</a><a class="b b-2" href="${wa}" target="_blank" rel="noopener">Escribirle ahora</a></div>`
+    ? `<h3>Listo, ${esc(n.split(' ')[0])}. Su solicitud quedó guardada.</h3><p>Joan le escribe por WhatsApp para enviarle el informe. Si prefiere avanzar ya, elija una hora para la llamada gratuita.</p><div class="bs" style="margin-top:16px"><a class="b b-3" href="#agendar">Elegir hora</a><button type="button" class="b b-2" data-bot>Hablar con el asesor virtual</button></div><p style="margin-top:14px;font-size:15px">También puede <a class="enl" href="${wa}" target="_blank" rel="noopener">escribirle a Joan por WhatsApp</a>.</p>`
     : `<h3>Falta un paso, ${esc(n.split(' ')[0])}</h3><p>Envíe el resultado por WhatsApp para que Joan lo reciba. El mensaje ya va escrito.</p><div class="bs" style="margin-top:16px"><a class="b b-3" href="${wa}" target="_blank" rel="noopener">Enviar por WhatsApp</a></div>`;
+  caja.insertAdjacentHTML('beforeend', '<div class="reco"><p><b>¿Conoce a otro comerciante que no sepa cuánto le queda?</b> Envíele el simulador; es gratuito y sus datos no se comparten.</p><button type="button" class="b b-2">Recomendar por WhatsApp</button></div>');
+  const bb = caja.querySelector('[data-bot]');
+  if (bb) bb.onclick = () => { bb.disabled = true; asesor(`Hola, soy ${n} ${ap}. Mi celular es +${w}. Usé el simulador "${u.nombre}" en la página: ${u.resumen || ''}. Ya pedí el informe en PDF y quiero que me orienten.`); };
+  caja.querySelector('.reco button').onclick = () => $('c-wa').click();
   caja.querySelector('h3').tabIndex = -1; caja.querySelector('h3').focus();
-  window.dzSim = u.resumen; if (!$('ag-nombre').value) { $('ag-nombre').value = n; $('ag-wa').value = '+' + w; }
+  window.dzSim = u.resumen; if (!$('ag-nombre').value) { $('ag-nombre').value = `${n} ${ap}`; $('ag-wa').value = '+' + w; if (co && $('ag-email')) $('ag-email').value = co; }
 });
 const urlC = s => `https://www.dizgo.app/?utm_source=${s}&utm_medium=compartir#${act === 'diagnostico' ? 'diagnostico' : 'sim-' + act}`;
 $('c-wa').onclick = () => window.open(`https://wa.me/?text=${encodeURIComponent('Calcule cuánto le queda a su negocio con este simulador gratuito: ' + urlC('whatsapp'))}`, '_blank', 'noopener');
@@ -322,7 +342,15 @@ function precios() {
 }
 const ops = Object.entries(PAISES).map(([k, p]) => `<option value="${k}">${p[0]}</option>`).join('');
 $('pais').innerHTML = ops; $('ag-pais').innerHTML = ops;
+// Botones de país: primero el del visitante (por la zona horaria del equipo) y luego los más frecuentes
+const MON = { COP: 'pesos colombianos', USD: 'dólares', MXN: 'pesos mexicanos', PEN: 'soles', CLP: 'pesos chilenos', ARS: 'pesos argentinos', CRC: 'colones', GTQ: 'quetzales', PYG: 'guaraníes', EUR: 'euros' };
+const suyo = PAISES[pais][5] ? pais : null;
+$('paises-b').innerHTML = [...new Set([suyo, 'COL', 'PER', 'MEX', 'ECU', 'CHL'])].filter(Boolean).slice(0, 5).map(k => `<button type="button" data-p="${k}">${PAISES[k][0]}</button>`).join('');
+$$('#paises-b button').forEach(b => { b.onclick = () => ponerPais(b.dataset.p, true); });
 function ponerPais(k, guardar) {
+  const [np, mo, , , , ind] = PAISES[k];
+  $('pais-hero').textContent = ind ? `Con valores para ${np}, en ${MON[mo]}. También funciona para otros países de Latinoamérica y España.` : `Funciona para negocios de cualquier país, con valores en ${MON[mo]}.`;
+  $$('#paises-b button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === k));
   pais = k; $('pais').value = k; if (!$('ag-pais').dataset.tocado) $('ag-pais').value = k;
   $('l-wa').placeholder = PAISES[k][5] ? '+' + PAISES[k][5] + ' …' : 'Con indicativo de país';
   if (guardar) try { localStorage.setItem('dz_pais', k); } catch (e) { /* sin almacenamiento */ }
@@ -349,5 +377,5 @@ document.addEventListener('click', e => { if (!ay.contains(e.target)) cerrar(); 
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { cerrar(); cerrarMenu(); tt.classList.remove('on'); } });
 ay.querySelectorAll('.ayuda-m a').forEach(a => a.addEventListener('click', cerrar));
 // El widget del bot carga desde el VPS; si no responde, la opción abre WhatsApp
-$('ay-bot').onclick = () => { cerrar(); const b = document.querySelector('.cw-btn'); if (b) b.click(); else window.open(`https://wa.me/${WA}`, '_blank', 'noopener'); };
+$('ay-bot').onclick = () => { cerrar(); asesor(); };
 })();
