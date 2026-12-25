@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/sitio.css?v=16">
+<link rel="stylesheet" href="/assets/css/sitio.css?v=17">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "DIZGO", "url": "https://www.dizgo.app/", "image": "https://www.dizgo.app/assets/img/joan-montana.jpg", "telephone": "+57 324 404 4773", "description": "Consultoría en rentabilidad, costos y procesos para tiendas en línea y físicas de Latinoamérica.", "founder": {"@type": "Person", "name": "Joan Torres", "sameAs": ["https://www.linkedin.com/in/joantorres9", "https://www.instagram.com/joan.torres.m/", "https://www.tiktok.com/@joan.torres.m"]}, "address": {"@type": "PostalAddress", "addressLocality": "Medellín", "addressCountry": "CO"}, "areaServed": ["Colombia", "Ecuador", "México", "Perú", "Chile", "Panamá"]}</script>
 </head>
 <body>
@@ -118,13 +118,16 @@
     <div class="caso">
       <div class="g a"><h3>Qué pasa con cada 100 pedidos</h3><p>Desde que el cliente compra</p><div id="g-estado"></div></div>
       <div class="g c"><h3>De la venta a lo que queda</h3><p>Pesos colombianos por cada 100 pedidos generados</p><div id="g-cascada"></div></div>
-      <div class="g d"><h3>Un pedido que entra hoy se cobra en 22 días</h3><p>Mientras el dinero llega, la publicidad, el equipo y el inventario se siguen pagando.</p>
-        <ol class="lt">
-          <li style="--x:0%"><b>Hoy</b><span>Entra el pedido y ya pagó la publicidad</span></li>
-          <li style="--x:5.94%"><b>Día 1,3</b><span>Se confirma y sale la guía</span></li>
-          <li style="--x:31.5%"><b>Día 6,9</b><span>El cliente recibe y paga a la transportadora</span></li>
-          <li style="--x:100%"><b>Día 21,9</b><span>El dinero llega a su cuenta</span></li>
-        </ol>
+      <div class="g d"><h3>Un pedido que entra hoy se cobra en 22 días</h3><p>Los colores son los mismos del embudo. Mientras el dinero llega, la publicidad, el equipo y el inventario se siguen pagando.</p>
+        <div class="lt">
+          <div class="lt-b" aria-hidden="true"><i style="width:4.6%;background:#7b5ea7"></i><i style="width:1.34%;background:#f58720"></i><i style="width:25.56%;background:#b9483a">En ruta: 5,6 días</i><i style="width:68.5%;background:#0f8060">Recaudo: 15 días</i></div>
+          <ol>
+            <li style="--x:0%;--c:#2f66b0;--n:linear-gradient(#7b5ea7 50%,#f58720 50%)"><em>Etapas 1 y 2: venta</em><b>Hoy</b><span>Meta reporta la compra y entra el pedido. La publicidad ya está pagada.</span></li>
+            <li style="--x:5.94%;--c:#f58720;--n:#b9483a"><em>Etapas 3 a 5: confirmación, bodega y despacho</em><b>Día 1,3</b><span>Se confirma, se alista y sale la guía</span></li>
+            <li style="--x:31.5%;--c:#b9483a;--n:#0f8060"><em>Etapa 6: en ruta</em><b>Día 6,9</b><span>El cliente recibe y paga a la transportadora</span></li>
+            <li style="--x:100%;--c:#0f8060"><em>Etapa 7: recaudo</em><b>Día 21,9</b><span>El dinero llega a su cuenta</span></li>
+          </ol>
+        </div>
         <div class="caja-n">
           <div class="f"><label for="lt-n">Si genera <output id="lt-v" for="lt-n">10</output> pedidos al día</label><input id="lt-n" type="range" min="5" max="200" step="5" value="10"></div>
           <p>Necesita <b id="lt-t">$1.971.000</b> solo para pagar la publicidad de esos 22 días, antes de cobrar el primer pedido.</p>
