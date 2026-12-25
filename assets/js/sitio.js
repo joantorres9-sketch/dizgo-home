@@ -324,7 +324,6 @@ function fijas() {
   $('g-cascada').innerHTML = `<svg viewBox="0 0 ${W} ${pasos.length * f}" width="100%">${pasos.map(([n, v, c], i) => { const a = i === 4 ? 0 : v < 0 ? ac + v : 0, l = Math.abs(v); if (i < 4) ac += v; const y = i * f + (chico ? 26 : 13), t = cop(v * 1000);
     return `${i && !chico ? `<line class="ej" x1="${X(i === 4 ? v : a + l)}" x2="${X(i === 4 ? v : a + l)}" y1="${y - f + bh}" y2="${y}"/>` : ''}<text x="0" y="${chico ? y - 8 : y + 11}" style="font-size:14px;fill:var(--texto)">${n}</text><rect ${mk(`${n}: ${t}`)} x="${X(a)}" y="${y}" width="${X(l) - X(0)}" height="${bh}" rx="3" fill="${c}"/><text class="v" x="${X(a + l) + 9}" y="${y + 11}" style="font-size:13.5px">${t}</text>`; }).join('')}</svg>`;
   $('g-col').innerHTML = columnas([{ n: '2019', v: 35.8, t: '35,8' }, { n: '2024', v: 130.9, t: '130,9' }, { n: '2025', v: 145.4, t: '145,4' }], { fT: x => `$${x.t} billones` });
-  $('g-pais').innerHTML = barras([['Ecuador', 22], ['Perú', 21.2], ['México', 20], ['Latinoamérica', 12.2], ['Colombia', 11.1]].map(([n, v], i) => ({ n: n + (i > 2 ? ' (2025)' : ' (2024)'), v, t: (n === 'México' ? 'más de ' : '') + pct(v), c: n === 'Colombia' ? C.gan : i === 3 ? C.otro : C.prod })));
   $('g-cour').innerHTML = barras([['Inter Rapidísimo', 1200], ['Coordinadora', 893], ['Servientrega', 727], ['Envía', 491], ['4-72', 464], ['TCC', 413]].map(([n, v], i) => ({ n, v, t: '$' + num(v), c: i ? C.prod : C.gan })));
   const db = [['Recomendación en ventas', 80, 94], ['Recomendación en talleres', 70, 85], ['Retornos en ventas', 15, 7], ['Retornos en talleres', 6, 2]], Wa = ancho('g-antes', 560), ch = Wa < 480, xa = ch ? 18 : 200, Xd = v => xa + v / 100 * (Wa - xa - 34), fa = ch ? 46 : 36, Ha = db.length * fa + 8;
   $('g-antes').innerHTML = `<div class="ley-l"><span><i class="pt" style="height:10px;width:10px;border-radius:50%;background:${C.otro}"></i>Antes</span><span><i style="height:10px;width:10px;border-radius:50%;background:${C.gan}"></i>Después</span></div><svg viewBox="0 0 ${Wa} ${Ha + 22}" width="100%">${[0, 25, 50, 75, 100].map(t => `<line class="gd" x1="${Xd(t)}" x2="${Xd(t)}" y1="4" y2="${Ha}"/><text x="${Xd(t)}" y="${Ha + 18}" text-anchor="middle">${t} %</text>`).join('')}${db.map(([n, a, b], i) => { const y = (ch ? 32 : 22) + i * fa, iz = a < b; return `<text x="0" y="${ch ? y - 14 : y + 5}" style="font-size:14px;fill:var(--texto);paint-order:stroke;stroke:#fff;stroke-width:4px">${n}</text><line x1="${Xd(a)}" x2="${Xd(b)}" y1="${y}" y2="${y}" stroke="var(--linea2)" stroke-width="2"/><circle ${mk(`${n}, antes: ${a} %`)} cx="${Xd(a)}" cy="${y}" r="5" fill="${C.otro}"/><circle ${mk(`${n}, después: ${b} %`)} cx="${Xd(b)}" cy="${y}" r="5" fill="${C.gan}"/><text x="${Xd(a) + (iz ? -10 : 10)}" y="${y + 5}" text-anchor="${iz ? 'end' : 'start'}">${a}</text><text class="v" x="${Xd(b) + (iz ? 10 : -10)}" y="${y + 5}" text-anchor="${iz ? 'start' : 'end'}">${b}</text>`; }).join('')}</svg>`;
@@ -360,8 +359,33 @@ function ponerPais(k, guardar) {
   pais = k; $('pais').value = k; if (!$('ag-pais').dataset.tocado) $('ag-pais').value = k;
   $('l-wa').placeholder = PAISES[k][5] ? '+' + PAISES[k][5] + ' …' : 'Con indicativo de país';
   if (guardar) try { localStorage.setItem('dz_pais', k); } catch (e) { /* sin almacenamiento */ }
-  iniciarValores(); precios(); if (SIMS[act]) pintarSim();
+  iniciarValores(); precios(); verMapa(k); if (SIMS[act]) pintarSim();
 }
+// Mapa: crecimiento de las ventas en línea en 2025. [cifra, qué mide, monto, fuente, enlace]
+const MAPA = {
+  COL: ['11,1 %', 'crecieron las ventas en línea en 2025', '$145,4 billones de pesos en el año', 'Cámara Colombiana de Comercio Electrónico', 'https://forbes.co/2026/02/19/tecnologia/comercio-electronico-en-colombia-alcanzo-1454-billones-en-ventas-en-2025'],
+  ECU: ['14 %', 'crecieron las ventas en línea en 2025, aproximadamente', 'USD 7.000 millones en el año', 'Cámara Ecuatoriana de Comercio Electrónico', 'https://www.forbes.com.ec/negocios/los-ecuatorianos-compran-us-8000-millones-linea-n104213'],
+  MEX: ['19,2 %', 'crecieron las ventas en línea en 2025', '941.000 millones de pesos mexicanos en el año', 'Asociación Mexicana de Venta Online', 'https://www.jornada.com.mx/2026/03/12/economia/020n2eco?partner=rss'],
+  PAN: ['Sin dato', 'oficial reciente del crecimiento', 'Las estimaciones privadas van de USD 1.200 a 2.600 millones al año', '', ''],
+  PER: ['18 %', 'crecieron las ventas en línea en el primer semestre de 2025', 'USD 8.700 millones en esos seis meses', 'Cámara Peruana de Comercio Electrónico', 'https://forbes.pe/economia-y-finanzas/2025-07-11/ventas-por-comercio-electronico-alcanzaron-los-us8-700-millones-durante-el-primer-semestre-segun-capece'],
+  CHL: ['9 %', 'crecieron las ventas en línea en 2025, sin contar la inflación', 'Cerca de USD 10.000 millones en el año', 'Cámara de Comercio de Santiago', 'https://www.ccs.cl/2026/03/26/comercio-electronico-bordeo-los-us-10-mil-millones-en-2025/'],
+  PRY: ['23 %', 'crecieron las ventas en línea en 2025, aproximadamente', 'Entre 7 y 10 % de las ventas del comercio minorista', 'Cámara Paraguaya de Comercio Electrónico', 'https://www.abc.com.py/economia/2026/01/07/comercio-electronico-crece-23-y-conquista-a-ocho-de-cada-10-consumidores/'],
+  VEN: ['125 %', 'creció el comercio en línea en 2025, según su gremio', 'El gremio no reporta el monto', 'Cámara Venezolana de Comercio Electrónico', 'https://sports.revistafactordeexito.com/posts/70150/comercio-electronico-crecio-un-125-durante-el-2025-en-venezuela'],
+  ARG: ['55 %', 'creció la facturación en línea en 2025, con inflación de 31 %', '$34 billones de pesos argentinos en el año', 'Cámara Argentina de Comercio Electrónico', 'https://mercado.com.ar/tendencias/comercio-electronico-el-estudio-anual-de-cace-midio-34-033-238-millones-en-2025'],
+  GTM: ['26 %', 'de crecimiento anual proyectado hasta 2027', 'USD 2.700 millones en 2024', 'Cámara de Comercio de Guatemala, vía ICEX', 'https://www.icex.es/es/radar-icex/comercio-digital/noticias/2025/11/el-comercio-electronico-en-guatemala-crece-a-doble-digito-y-se-consolida-como-motor-economico-digital'],
+  CRI: ['9 a 13 %', 'de crecimiento anual proyectado hasta 2029', 'USD 6.400 millones en 2024', 'Informe e-País de ICEX', 'https://www.icex.es/content/dam/icex/centros/costa-rica/documentos/2025/informe-epais-comercio-electronico-costa-rica-2025-resumen-ejecutivo.pdf'],
+  ESP: ['20,6 %', 'creció el comercio en línea en 2025', '114.800 millones de euros en el año', 'CNMC', 'https://www.cnmc.es/prensa/comercio-electronico-20260703'],
+};
+function verMapa(k) {
+  if (!MAPA[k]) k = 'COL';
+  const [c, q, m, f, u] = MAPA[k];
+  $('mp-d').innerHTML = `<h3>${PAISES[k][0]}</h3><p class="mp-c">${c}</p><p>${q}</p><p class="mp-m">${m}</p>${f ? `<p class="mp-s">Fuente: <a href="${u}" target="_blank" rel="noopener">${f}</a></p>` : ''}`;
+  $$('#mp-l button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === k));
+  const v = document.querySelector('.mapa-v svg');
+  v.querySelectorAll('.mp').forEach(g => g.classList.toggle('on', g.dataset.p === k)); v.append(v.querySelector(`.mp[data-p="${k}"]`));
+}
+$$('#mp-l button').forEach(b => { b.onclick = () => verMapa(b.dataset.p); });
+$$('.mapa-v .mp').forEach(g => { g.onclick = () => verMapa(g.dataset.p); });
 $('pais').onchange = e => ponerPais(e.target.value, true);
 $('ag-pais').onchange = e => { e.target.dataset.tocado = '1'; };
 fijas(); ponerPais(pais);
